@@ -63,3 +63,5 @@
 .v30-pet-tail{transform-origin:-14px -5px;animation:v30Tail 1.8s ease-in-out infinite}.v30-pet-eyes{transform-origin:0 -27px;animation:v30Blink 5s infinite}.v30-pet-rest .v30-pet-eyes{animation:none;transform:scaleY(.15)}@keyframes v30Tail{50%{transform:rotate(12deg)}}@keyframes v30Blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@media(prefers-reduced-motion:reduce){.v30-pet-tail,.v30-pet-eyes{animation:none}}
 
 .v30-active-companion .v30-pet-walk{animation-duration:8s}.v30-refreshed-pond .v30-pond-ripple{stroke-width:2}.v30-rested-companion .v30-pet-art{filter:drop-shadow(0 0 4px #e8c780)}
+
+.v30-sanctuary-paused .v30-pet-walk,.v30-sanctuary-paused .v30-pet-play,.v30-sanctuary-paused .v30-pet-tail{animation:none}.v30-sanctuary-paused .v30-pet-eyes{animation:none;transform:scaleY(.2)}
