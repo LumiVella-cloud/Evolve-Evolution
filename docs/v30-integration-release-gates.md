@@ -19,3 +19,10 @@ No main publication or payments until explicit owner approval.
 
 ## Evidence
 Record device/browser, account role, expected and observed result, date and commit for each test. Automated syntax/unit validation is not browser or production database evidence.
+
+## Consolidated installation order
+1. Run read-only pending-install preflight and staff preflight; review partial installations before any writes.
+2. Feature combined (9 tables), sanctuary combined (6 tables), media combined (3 tables plus existing content columns), then media engagement RPC. Never rerun individual components after combined installation.
+3. Run post-install verification; review grants, policies and security-definer functions. Test ordinary member and MFA admin sessions separately.
+4. Verify media drafts and scheduled releases, private bookmarks/playback, signed URLs, episode navigation, aggregate reporting denial for members.
+5. Record explicit pass/fail for every gate; no production release while critical gates fail or remain untested.
