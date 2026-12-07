@@ -54,6 +54,7 @@ if(lastWellnessAccess){try{const {mountEngagement}=await import("./v30-engagemen
 if(lastWellnessAccess){try{const {mountWellnessCentres}=await import("./v30-wellness-centres.js");mountWellnessCentres(sb,user)}catch{const c=$("v30WellnessCentres");if(c)c.textContent="Wellness centres unavailable."}}
 if(lastWellnessAccess){try{const {mountPersonalCentres}=await import("./v30-personal-centres.js");mountPersonalCentres(sb,user)}catch{const c=$("v30PersonalCentres");if(c)c.textContent="Personal centres unavailable."}}
 if(lastWellnessAccess){try{const {mountSavedProgramme}=await import("./v30-fitness.js");mountSavedProgramme(sb,user)}catch{}}
+if(lastWellnessAccess){try{const {mountCardio}=await import("./v30-cardio.js");mountCardio(sb,user)}catch{}}
 if(lastWellnessAccess){try{const {mountTrainingLog}=await import("./v30-training-log.js");mountTrainingLog(sb,user)}catch{const log=document.getElementById("v30TrainingLog");if(log)log.textContent="Workout log temporarily unavailable."}}
 if(lastWellnessAccess){try{const {mountFoodDiary}=await import("./v30-food-diary.js");mountFoodDiary(sb,user)}catch{const diary=$("v30FoodDiary");if(diary)diary.textContent="Food diary temporarily unavailable."}}
 window.addEventListener("focus",async()=>{try{const allowed=await checkWellnessAccess();if(allowed!==lastWellnessAccess){setWellnessVisibility(false);location.reload()}}catch{setWellnessVisibility(false)}});
