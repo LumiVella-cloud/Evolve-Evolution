@@ -1,0 +1,20 @@
+name: V30 local preview package
+on:
+  push:
+    branches: [v30-development]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p preview
+          git archive HEAD | tar -x -C preview
+          rm -rf preview/.github preview/docs preview/tests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-development-preview
+          path: preview/
+          retention-days: 3
