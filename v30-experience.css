@@ -25,3 +25,5 @@
 .portal .v30-cardio-chart{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px}.portal .v30-cardio-chart>div{display:grid;grid-template-columns:40px minmax(0,1fr) 65px;align-items:center;gap:10px}.portal .v30-cardio-chart progress{width:100%;accent-color:var(--gold)}
 
 .portal .v30-strength-trends{padding:16px;border:1px solid var(--line);border-radius:16px;margin:16px 0}.portal .v30-strength-trends select{margin-bottom:12px}.portal .v30-fitness-milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.portal .v30-fitness-milestones p{padding:10px;border:1px solid var(--line);border-radius:12px;margin:0}
+
+.portal .v30-portion-preview{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.portal .v30-meal-group{border:1px solid var(--line);border-radius:14px;padding:8px}.portal .v30-food-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line)}.portal .v30-portion-presets{display:flex;flex-wrap:wrap;gap:6px}.portal .v30-portion-presets button{min-width:44px}
