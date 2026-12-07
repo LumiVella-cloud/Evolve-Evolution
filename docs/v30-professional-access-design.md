@@ -9,11 +9,12 @@
 - 48 hours is a service target, not an emergency response guarantee.
 - Preserve access codes; no payments in this batch.
 
-## M.E Community Studio — Marketing and Community Manager
-- Owner-controlled staff invitation and revocation; verified account and MFA required for staff actions. No admin inheritance.
-- Allow media upload (images, video, audio, PDF), management of own content, community announcements, motivational posts and community challenge drafts. Validate MIME, size, storage ownership and publishing permission server-side; no arbitrary executable uploads.
-- Dedicated member messaging inbox with client search limited to permitted community contacts, unread counts, conversation history and general enquiry replies. Use explicit community conversation membership, authenticated sender identity, rate limits, member blocking/reporting and audit records. No access to private trainer/nutritionist threads or internal admin notes.
-- Aggregate community engagement and campaign metrics only; respect marketing opt-in. No private wellness records, payment administration, role changes or owner modification.
-- Test cross-role isolation, storage access, revocation, message delivery and moderation before enabling. These are approved design requirements, not deployed permissions.
-
-- All user-facing studio titles, navigation labels and community brand labels must use M.E, not Mia. Retain individual authenticated sender identity in private audit records.
+## M.E Coaching Studio — independent professional coaching division
+- M.E is a separate coaching role alongside fitness trainer and nutritionist, not a marketing or community manager role.
+- Scope: life coaching, empowerment, confidence building, mindset, personal development, motivational guidance and non-clinical wellbeing education. No diagnosis or psychotherapy claims.
+- Owner-controlled invitations, verified identity, MFA, explicit assigned-client scope and revocation. No admin inheritance.
+- Dedicated coaching inbox and private client messaging, coaching programmes, assigned exercises and tasks, appointments, progress and follow-ups. Apply assignment checks server-side; preserve authenticated sender identity in audit records.
+- Upload and manage M.E videos, audio, images, PDFs, worksheets, workshops, Academy lessons and personal development challenges. Validate storage ownership, MIME, size and publishing permissions. Owner retains oversight.
+- Member-facing M.E coaching destination and separate enquiry category, with 48-hour response target. No emergency service promise.
+- No private health journals, measurements, meal logs, private reflections or other professional threads without separate explicit consent. No banking, payments, role administration or owner changes.
+- Use M.E branding throughout user-facing studio and content. These are design requirements only; no permissions deployed.
