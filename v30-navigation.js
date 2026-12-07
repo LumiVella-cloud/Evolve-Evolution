@@ -1,10 +1,12 @@
 const portal=document.getElementById("portal"),nav=portal?.querySelector("nav.nav");
 if(nav){
-const supportLink=document.createElement("a");supportLink.href="#v30Support";supportLink.textContent="Help & Support";nav.append(supportLink);
-const links=[...nav.querySelectorAll('a[href^="#"]')];
-const sections=links.map(a=>document.getElementById(a.hash.slice(1))).filter(n=>n?.tagName==="SECTION"&&n.id!=="privacyControls");
-
-function route(){const target=document.getElementById(location.hash.slice(1));const active=sections.includes(target)?target:null;for(const section of sections)section.classList.toggle("v30-module-inactive",!!active&&section!==active);for(const a of links){if(a.hash===location.hash)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")}if(active&&!active.hidden&&active.style.display!=="none")active.scrollIntoView({block:"start"})}
-window.addEventListener("hashchange",route);route();
-const all=document.createElement("a");all.href="#all-centres";all.textContent="All centres";nav.prepend(all);
+const groups=[["Move",["fitness","assignedTraining","bookings"]],["Nourish",["nutrition"]],["Restore",["lifestyle"]],["Evolve",["progress"]],["Explore",["memberLibrary","privateSessions"]],["Profile",["profile","membership","contactPreferences","privacyControls","v30Support"]]];
+const originals=new Map([...nav.querySelectorAll('a[href^="#"]')].map(a=>[a.hash.slice(1),a.textContent.replace(/^\d+\s*/,"")]));
+originals.set("v30Support","Help & Support");
+const link=(id,label)=>{const a=document.createElement("a");a.href="#"+id;a.textContent=label;return a};
+nav.replaceChildren(link("overview","Home"),link("planner","Planner"));
+for(const [name,ids] of groups){const d=document.createElement("details");d.className="v30-nav-group";const summary=document.createElement("summary");summary.textContent=name;d.append(summary);for(const id of ids)d.append(link(id,originals.get(id)||id));nav.append(d);d.addEventListener("toggle",()=>{if(d.open)for(const other of nav.querySelectorAll("details"))if(other!==d)other.open=false})}
+const ids=["overview","planner",...groups.flatMap(g=>g[1])].filter(id=>id!=="privacyControls");
+function route(){const id=location.hash.slice(1)||"overview";const active=document.getElementById(id);const focused=ids.includes(id)&&active;for(const key of ids){const section=document.getElementById(key);if(section)section.classList.toggle("v30-module-inactive",!!focused&&key!==id)}for(const a of nav.querySelectorAll("a")){if(a.hash==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")}for(const d of nav.querySelectorAll("details"))d.open=false;if(focused&&!active.hidden&&active.style.display!=="none"&&location.hash)active.scrollIntoView({block:"start"})}
+window.addEventListener("hashchange",route);new MutationObserver(route).observe(portal,{childList:true});route();
 }
