@@ -1,0 +1,21 @@
+/* V30 member presentation. Never overrides hidden or consent visibility. */
+.portal{--gold:#e0c181;--muted:#b9c8bd;--panel:#15251c;--line:#46594b;background:#0c1712;color:#f8f3e8}
+.portal header{background:#15251c;padding:18px clamp(16px,4vw,48px)}
+.portal main{max-width:1440px;padding:24px clamp(16px,4vw,48px) 60px}
+.portal .hero{background:radial-gradient(ellipse at top right,#304a36,transparent 65%),#15251c;border-radius:28px;padding:clamp(24px,5vw,64px)}
+.portal .hero h1{font-size:clamp(32px,5vw,60px)}
+.portal .card{background:#15251c;border-radius:20px;border-color:#46594b}
+.portal button{border-radius:12px;min-height:44px}
+.portal .nav{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px;background:transparent;padding:0;margin:24px 0}
+.portal .nav a{background:#203529;border:1px solid #46594b;border-radius:14px;display:flex;align-items:center;gap:8px;min-height:60px;padding:12px;text-decoration:none;color:#f8f3e8}
+.portal .nav a:hover,.portal .nav a:focus-visible{border-color:#e0c181;background:#304a36}
+.portal .nav a span{color:#e0c181;font-size:11px;letter-spacing:.08em}
+.portal .v30-hub{margin-top:28px}
+.portal .v30-hub h2{margin-bottom:6px}
+.portal .v30-hub p{margin-top:0;color:var(--muted)}
+.portal #privacyControls button{margin:4px}
+.portal section{scroll-margin-top:20px}
+.portal progress{height:12px}
+.portal .timer{font-size:clamp(42px,7vw,64px)}
+@media(max-width:600px){.portal .nav{grid-template-columns:repeat(2,minmax(0,1fr))}.portal .nav a{justify-content:flex-start;font-size:14px;overflow-wrap:anywhere}.portal .hero{padding:24px 18px}.portal header>div{max-width:100%}}
+@media(max-width:340px){.portal .nav{grid-template-columns:1fr}}
