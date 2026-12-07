@@ -14,7 +14,7 @@ $("portal").hidden=false;$("logout").hidden=false;$("email").textContent=user.em
 $("logout").onclick=async()=>{const {error}=await sb.auth.signOut();if(error)status("Sign out failed. Try again.");else location.replace("./index.html")};
 sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||!session||(session.user.id!==user.id)){$("portal").replaceChildren();$("portal").hidden=true;location.replace("./index.html")}});
 const privacy=document.createElement("section");privacy.className="card";privacy.id="privacyControls";$("portal").prepend(privacy);
-const heading=document.createElement("h2");heading.textContent="Privacy & consent";privacy.append(heading);
+const heading=document.createElement("h2");heading.textContent="Terms & privacy";privacy.append(heading);
 const notice=document.createElement("p");notice.textContent="Legal acknowledgement and adult declaration are separate from optional wellness consent. Wellness consent covers storing your personal wellness goals, habits, plans, workouts, meals, measurements and lifestyle entries to provide your private dashboard. Withdrawal does not delete records. Request access or deletion below. Personal wellness tools require all three declarations. If access is restricted, your existing records remain stored and you may request access or deletion below.";privacy.append(notice);
 const link=document.createElement("a");link.href="./legal.html";link.textContent="Read the legal and privacy notice";privacy.append(link);
 const msg=document.createElement("p");msg.setAttribute("role","status");privacy.append(msg);
@@ -24,11 +24,28 @@ function setWellnessVisibility(allowed){for(const id of wellnessSections){const 
 setWellnessVisibility(false);
 const accessMessage=document.createElement("p");accessMessage.setAttribute("role","status");privacy.append(accessMessage);
 async function checkWellnessAccess(){const r=await sb.rpc("evolve_wellness_allowed");const allowed=!r.error&&r.data===true;setWellnessVisibility(allowed);accessMessage.textContent=r.error?"Wellness access cannot be verified. Please try again after database setup.":allowed?"Personal wellness tools are enabled.":"Personal wellness tools are restricted. Record all three declarations to enable them, or use privacy requests without granting consent.";return allowed}
-const buttons=[];function privacyButton(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.className="outline";b.onclick=async()=>{buttons.forEach(x=>x.disabled=true);try{await fn();await refreshPrivacy()}catch(e){msg.textContent=e.message||"Privacy operation unavailable."}finally{buttons.forEach(x=>x.disabled=false)}};buttons.push(b);privacy.append(b)}
+const buttons=[];
+const settings=document.createElement("details"),settingsTitle=document.createElement("summary");
+settingsTitle.textContent="Privacy & security settings";settings.append(settingsTitle);
+const onboarding=document.createElement("div");onboarding.hidden=true;privacy.append(onboarding,settings);
+function privacyButton(label,fn,parent=settings){const b=document.createElement("button");b.type="button";b.textContent=label;b.className="outline";b.onclick=async()=>{buttons.forEach(x=>x.disabled=true);try{await fn();await refreshPrivacy();await checkWellnessAccess()}catch(e){msg.textContent=e.message||"Privacy operation unavailable.";await checkWellnessAccess();}finally{buttons.forEach(x=>x.disabled=false)}};buttons.push(b);parent.append(b);return b}
 async function privacyRpc(name,args){const r=await sb.rpc(name,args);if(r.error)throw r.error}
-for(const [kind,label,accepted] of [["legal","Acknowledge current draft terms and privacy notice",true],["adult","I confirm I am at least 18",true],["wellness","I consent to optional wellness data processing",true],["wellness","Withdraw wellness consent",false]])privacyButton(label,async()=>{if(confirm(label+"?")){await privacyRpc("evolve_privacy_record",{p_kind:kind,p_version:version,p_accepted:accepted});setWellnessVisibility(false);location.reload()}});
+let recorded={};
+function choice(label){const wrap=document.createElement("label"),input=document.createElement("input");input.type="checkbox";wrap.style.display="block";wrap.append(input,document.createTextNode(" "+label));onboarding.append(wrap);return input}
+const adultChoice=choice("I confirm I am at least 18 years old.");
+const wellnessChoice=choice("Optional: I consent to processing my personal wellness information as described above.");
+const accept=privacyButton("I Accept All Terms & Conditions",async()=>{
+if(!adultChoice.checked){msg.textContent="Please confirm the age requirement.";return}
+setWellnessVisibility(false);
+for(const kind of ["legal","adult",...(wellnessChoice.checked?["wellness"]:[])]){
+if(recorded[kind]!==true)await privacyRpc("evolve_privacy_record",{p_kind:kind,p_version:version,p_accepted:true});
+}
+location.reload();
+},onboarding);
+privacyButton("Enable optional wellness consent",async()=>{if(confirm("Voluntarily consent to the wellness processing described above?")){await privacyRpc("evolve_privacy_record",{p_kind:"wellness",p_version:version,p_accepted:true});location.reload()}});
+privacyButton("Withdraw wellness consent",async()=>{if(confirm("Withdraw optional wellness consent?")){await privacyRpc("evolve_privacy_record",{p_kind:"wellness",p_version:version,p_accepted:false});setWellnessVisibility(false);location.reload()}});
 for(const [kind,label] of [["access","Request access to my data"],["correction","Request correction"],["deletion","Request account and data deletion"],["objection","Object to processing"],["other","Other privacy request"]])privacyButton(label,async()=>{if(confirm(label+"? This opens a request, not automatic deletion."))await privacyRpc("evolve_privacy_request",{p_kind:kind})});
-async function refreshPrivacy(){const [e,q]=await Promise.all([sb.from("evolve_privacy_events").select("kind,version,accepted,recorded_at").eq("user_id",user.id).eq("version",version).order("id",{ascending:false}),sb.from("evolve_privacy_requests").select("kind,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20)]);if(e.error||q.error){msg.textContent="Privacy controls await database setup or are temporarily unavailable.";return}msg.textContent=["legal","adult","wellness"].map(k=>k+": "+(e.data.find(x=>x.kind===k)?.accepted===true?"Recorded":e.data.find(x=>x.kind===k)?.accepted===false?"Withdrawn":"Not recorded")).join(" · ")+" | Recent requests: "+(q.data.map(x=>x.kind+" — "+x.status).join("; ")||"None")}
+async function refreshPrivacy(){const [e,q]=await Promise.all([sb.from("evolve_privacy_events").select("kind,version,accepted,recorded_at").eq("user_id",user.id).eq("version",version).order("id",{ascending:false}),sb.from("evolve_privacy_requests").select("kind,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20)]);if(e.error||q.error){msg.textContent="Privacy controls temporarily unavailable.";return}recorded=Object.fromEntries(["legal","adult","wellness"].map(k=>[k,e.data.find(x=>x.kind===k)?.accepted]));onboarding.hidden=recorded.legal===true&&recorded.adult===true;adultChoice.checked=recorded.adult===true;wellnessChoice.checked=recorded.wellness===true;msg.textContent=["legal","adult","wellness"].map(k=>k+": "+(recorded[k]===true?"Recorded":recorded[k]===false?"Withdrawn":"Not recorded")).join(" · ")+" | Recent requests: "+(q.data.map(x=>x.kind+" — "+x.status).join("; ")||"None")}
 refreshPrivacy().catch(()=>{msg.textContent="Privacy controls temporarily unavailable."});
 let lastWellnessAccess=await checkWellnessAccess();
 window.addEventListener("focus",async()=>{try{const allowed=await checkWellnessAccess();if(allowed!==lastWellnessAccess){setWellnessVisibility(false);location.reload()}}catch{setWellnessVisibility(false)}});
