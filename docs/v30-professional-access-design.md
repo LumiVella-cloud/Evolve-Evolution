@@ -8,3 +8,10 @@
 - Test cross-client and cross-role denial, revoked assignments, expired sessions, and client notification delivery before launch.
 - 48 hours is a service target, not an emergency response guarantee.
 - Preserve access codes; no payments in this batch.
+
+## Marketing and Community Manager (Mia)
+- Owner-controlled staff invitation and revocation; verified account and MFA required for staff actions. No admin inheritance.
+- Allow media upload (images, video, audio, PDF), management of own content, community announcements, motivational posts and community challenge drafts. Validate MIME, size, storage ownership and publishing permission server-side; no arbitrary executable uploads.
+- Dedicated member messaging inbox with client search limited to permitted community contacts, unread counts, conversation history and general enquiry replies. Use explicit community conversation membership, authenticated sender identity, rate limits, member blocking/reporting and audit records. No access to private trainer/nutritionist threads or internal admin notes.
+- Aggregate community engagement and campaign metrics only; respect marketing opt-in. No private wellness records, payment administration, role changes or owner modification.
+- Test cross-role isolation, storage access, revocation, message delivery and moderation before enabling. These are approved design requirements, not deployed permissions.
