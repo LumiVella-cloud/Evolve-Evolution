@@ -2,7 +2,7 @@
 -- Requires existing Evolution wellness and coin migrations.
 -- Do not run individual M.E migrations before or after this file.
 begin;
-do $$ begin if exists(select 1 from pg_catalog.pg_tables where schemaname='public' and tablename in ('evolve_me_coaches','evolve_me_assignments','evolve_me_programmes','evolve_me_messages','evolve_me_media','evolve_me_owners','evolve_me_tasks','evolve_me_appointments','evolve_me_learning','evolve_me_learning_progress','evolve_me_read_receipts')) then raise exception 'M.E tables already exist; stop and reconcile'; end if; if to_regprocedure('public.evolve_wellness_allowed()') is null or to_regclass('public.evolve_coin_ledger') is null then raise exception 'Required Evolution migrations missing'; end if; end $$;
+do $$ begin if exists(select 1 from pg_catalog.pg_tables where schemaname='public' and tablename in ('evolve_me_coaches','evolve_me_assignments','evolve_me_programmes','evolve_me_messages','evolve_me_media','evolve_me_owners','evolve_me_tasks','evolve_me_appointments','evolve_me_learning','evolve_me_learning_progress','evolve_me_read_receipts')) then raise exception 'M.E tables already exist; stop and reconcile'; end if; if to_regprocedure('public.evolve_wellness_allowed()') is null or to_regprocedure('public.evolve_verified()') is null or to_regprocedure('public.evolve_is_admin()') is null or to_regclass('public.evolve_coin_ledger') is null or exists(select 1 from storage.buckets where id='evolve-me-media') then raise exception 'Required Evolution migrations missing'; end if; end $$;
 -- coaching
 
 -- Independent M.E role; owner provisioning through trusted SQL only for now.
@@ -40,7 +40,7 @@ create policy me_media_insert on public.evolve_me_media for insert to authentica
 create policy me_media_update on public.evolve_me_media for update to authenticated using(coach_id=auth.uid() and public.evolve_me_is_coach()) with check(coach_id=auth.uid() and public.evolve_me_is_coach());
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('evolve-me-media','evolve-me-media',false,20971520,array['video/mp4','audio/mpeg','audio/mp4','image/jpeg','image/png','image/webp','application/pdf']);
 create policy me_upload on storage.objects for insert to authenticated with check(bucket_id='evolve-me-media' and (storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach());
-create policy me_media_object_read on storage.objects for select to authenticated using(bucket_id='evolve-me-media' and ((storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach() or exists(select 1 from public.evolve_me_media m where m.object_path=name and m.published and public.evolve_wellness_allowed())));
+create policy me_media_object_read on storage.objects for select to authenticated using(bucket_id='evolve-me-media' and ((storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach() or exists(select 1 from public.evolve_me_media m where m.object_path=storage.objects.name and m.published and public.evolve_wellness_allowed())));
 
 -- owner
 
@@ -101,7 +101,7 @@ create function public.evolve_me_moderate(p_kind text,p_id uuid) returns void la
 create function public.evolve_me_summary() returns jsonb language plpgsql stable security definer set search_path='' as $$ begin if not public.evolve_me_is_owner() then raise exception 'Owner required'; end if; return jsonb_build_object('published_media',(select count(*) from public.evolve_me_media where published),'published_learning',(select count(*) from public.evolve_me_learning where published),'active_assignments',(select count(*) from public.evolve_me_assignments a join public.evolve_me_coaches c on c.user_id=a.coach_id where a.active and c.active),'completed_activities',(select count(*) from public.evolve_me_tasks where completed),'learning_completions',(select count(*) from public.evolve_me_learning_progress)); end $$;
 revoke all on function public.evolve_me_moderate(text,uuid),public.evolve_me_summary() from public,anon,authenticated;
 grant execute on function public.evolve_me_moderate(text,uuid),public.evolve_me_summary() to authenticated;
-create policy me_media_cleanup on storage.objects for delete to authenticated using(bucket_id='evolve-me-media' and (storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach() and not exists(select 1 from public.evolve_me_media m where m.object_path=name and m.published));
+create policy me_media_cleanup on storage.objects for delete to authenticated using(bucket_id='evolve-me-media' and (storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach() and not exists(select 1 from public.evolve_me_media m where m.object_path=storage.objects.name and m.published));
 grant delete on public.evolve_me_media to authenticated;
 create policy me_media_delete on public.evolve_me_media for delete to authenticated using(coach_id=auth.uid() and public.evolve_me_is_coach() and not published);
 
@@ -140,6 +140,16 @@ if exists(select 1 from public.evolve_me_appointments a where a.id<>new.id and a
 return new; end $$;
 revoke all on function public.evolve_me_check_appointment_overlap() from public,anon,authenticated;
 create trigger me_appointment_overlap before insert or update on public.evolve_me_appointments for each row execute function public.evolve_me_check_appointment_overlap();
+
+-- Revocation also removes public member access to the coach's published resources.
+create function public.evolve_me_publisher_active(p_coach uuid) returns boolean language sql stable security definer set search_path='' as $ select exists(select 1 from public.evolve_me_coaches where user_id=p_coach and active) $;
+revoke all on function public.evolve_me_publisher_active(uuid) from public,anon,authenticated;
+grant execute on function public.evolve_me_publisher_active(uuid) to authenticated;
+create policy me_media_active_publisher on public.evolve_me_media as restrictive for select to authenticated using(public.evolve_me_is_owner() or public.evolve_me_publisher_active(coach_id));
+create policy me_learning_active_publisher on public.evolve_me_learning as restrictive for select to authenticated using(public.evolve_me_is_owner() or public.evolve_me_publisher_active(coach_id));
+create index me_messages_client_date on public.evolve_me_messages(client_id,created_at desc);
+create index me_assignments_client on public.evolve_me_assignments(client_id,active);
+create index me_progress_learning on public.evolve_me_learning_progress(learning_id);
 
 commit;
 select count(*) as installed_tables,count(*) filter(where rowsecurity) as rls_enabled_tables from pg_catalog.pg_tables where schemaname='public' and tablename in ('evolve_me_coaches','evolve_me_assignments','evolve_me_programmes','evolve_me_messages','evolve_me_media','evolve_me_owners','evolve_me_tasks','evolve_me_appointments','evolve_me_learning','evolve_me_learning_progress','evolve_me_read_receipts');
