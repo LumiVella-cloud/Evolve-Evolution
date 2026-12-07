@@ -23,3 +23,5 @@
 .portal .v30-muscle-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}.portal .v30-muscle-map svg{grid-column:1/-1;width:140px;max-width:100%;margin:auto}.portal .v30-performance-summary{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.portal .v30-performance-summary p{margin:.5rem 0}
 
 .portal .v30-cardio-chart{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px}.portal .v30-cardio-chart>div{display:grid;grid-template-columns:40px minmax(0,1fr) 65px;align-items:center;gap:10px}.portal .v30-cardio-chart progress{width:100%;accent-color:var(--gold)}
+
+.portal .v30-strength-trends{padding:16px;border:1px solid var(--line);border-radius:16px;margin:16px 0}.portal .v30-strength-trends select{margin-bottom:12px}.portal .v30-fitness-milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.portal .v30-fitness-milestones p{padding:10px;border:1px solid var(--line);border-radius:12px;margin:0}
