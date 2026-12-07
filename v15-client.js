@@ -22,7 +22,7 @@ const link=document.createElement("a");link.href="./legal.html";link.textContent
 const msg=document.createElement("p");msg.setAttribute("role","status");privacy.append(msg);
 const version="2026-11-v20c-draft";
 const wellnessSections=["overview","planner","fitness","nutrition","lifestyle","progress","profile"];
-function setWellnessVisibility(allowed){for(const id of wellnessSections){const el=$(id);if(el){el.hidden=!allowed;el.style.display=allowed?"":"none"}}}
+function setWellnessVisibility(allowed){for(const id of [...wellnessSections,"meCoaching"]){const el=$(id);if(el){el.hidden=!allowed;el.style.display=allowed?"":"none"}}}
 setWellnessVisibility(false);
 const accessMessage=document.createElement("p");accessMessage.setAttribute("role","status");privacy.append(accessMessage);
 async function checkWellnessAccess(){const r=await sb.rpc("evolve_wellness_allowed");const allowed=!r.error&&r.data===true;setWellnessVisibility(allowed);placePrivacy();accessMessage.textContent=r.error?"Wellness access cannot be verified. Please try again after database setup.":allowed?"Personal wellness tools are enabled.":"Personal wellness tools are restricted. Record all three declarations to enable them, or use privacy requests without granting consent.";return allowed}
