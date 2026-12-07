@@ -1,0 +1,16 @@
+begin;
+create table public.evolve_me_learning(id uuid primary key default gen_random_uuid(),coach_id uuid not null default auth.uid() references public.evolve_me_coaches(user_id),kind text not null check(kind in ('lesson','challenge','affirmation','self_love')),title text not null check(length(trim(title)) between 1 and 150),body text not null check(length(trim(body)) between 1 and 12000),published boolean not null default false,created_at timestamptz not null default now());
+create table public.evolve_me_learning_progress(user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,learning_id uuid not null references public.evolve_me_learning(id) on delete cascade,completed_at timestamptz not null default now(),primary key(user_id,learning_id));
+alter table public.evolve_me_learning enable row level security;
+alter table public.evolve_me_learning_progress enable row level security;
+revoke all on public.evolve_me_learning,public.evolve_me_learning_progress from public,anon,authenticated;
+grant select on public.evolve_me_learning,public.evolve_me_learning_progress to authenticated;
+grant insert(kind,title,body),update(title,body,published) on public.evolve_me_learning to authenticated;
+grant insert(learning_id),delete on public.evolve_me_learning_progress to authenticated;
+create policy me_learning_read on public.evolve_me_learning for select to authenticated using((coach_id=auth.uid() and public.evolve_me_is_coach()) or (published and public.evolve_wellness_allowed()));
+create policy me_learning_create on public.evolve_me_learning for insert to authenticated with check(coach_id=auth.uid() and public.evolve_me_is_coach() and not published);
+create policy me_learning_edit on public.evolve_me_learning for update to authenticated using(coach_id=auth.uid() and public.evolve_me_is_coach()) with check(coach_id=auth.uid() and public.evolve_me_is_coach());
+create policy me_progress_read on public.evolve_me_learning_progress for select to authenticated using(user_id=auth.uid() and public.evolve_wellness_allowed());
+create policy me_progress_add on public.evolve_me_learning_progress for insert to authenticated with check(user_id=auth.uid() and public.evolve_wellness_allowed() and exists(select 1 from public.evolve_me_learning l where l.id=learning_id and l.published));
+create policy me_progress_remove on public.evolve_me_learning_progress for delete to authenticated using(user_id=auth.uid() and public.evolve_wellness_allowed());
+commit;
