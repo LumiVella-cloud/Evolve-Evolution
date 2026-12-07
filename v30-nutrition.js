@@ -6,3 +6,11 @@ function render(){const q=$("v30RecipeSearch").value.trim().toLowerCase(),meal=$
 for(const id of ["v30RecipeSearch","v30RecipeMeal","v30RecipeDiet"])$(id).addEventListener("input",render);render();
 const macros=["v30Protein","v30Carbs","v30Fat"];
 function calculate(){const vals=macros.map(id=>$(id).valueAsNumber);if(vals.some(v=>!Number.isFinite(v)||v<0||v>1000)){$("v30MacroResult").textContent="Enter valid amounts from 0 to 1000 grams.";return;}const kcal=vals[0]*4+vals[1]*4+vals[2]*9;$("v30MacroResult").textContent="Estimated energy: "+Math.round(kcal).toLocaleString()+" kcal";}for(const id of macros)$(id).addEventListener("input",calculate);calculate();
+
+const planner=document.createElement("details");planner.className="v30-tool-panel";
+const make=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e};
+planner.append(make("summary","Weekly meal ideas and shopping checklist"),make("p","A rotating recipe idea plan, not a personalised diet. Check ingredients for allergies and dietary needs."));
+const dietChoice=make("select");dietChoice.setAttribute("aria-label","Weekly meal preference");for(const v of ["Mixed","Vegetarian","Plant-based"]){const o=make("option",v);o.value=v;dietChoice.append(o)}
+const out=make("div"),shopping=make("div"),generate=make("button","Generate seven-day meal ideas");generate.type="button";
+generate.onclick=()=>{out.replaceChildren();shopping.replaceChildren();const items=new Set();for(let day=0;day<7;day++){const section=make("details");section.append(make("summary","Day "+(day+1)));for(const meal of ["Breakfast","Lunch","Dinner","Snack"]){const pool=recipes.filter(r=>r[1]===meal&&(dietChoice.value==="Mixed"||r[2]==="Plant-based"||dietChoice.value==="Vegetarian"&&r[2]==="Vegetarian"));if(!pool.length)continue;const r=pool[day%pool.length];section.append(make("p",meal+" · "+r[0]));for(const i of r[3])items.add(i)}out.append(section)}shopping.append(make("h4","Shopping checklist · ingredients only"));for(const item of [...items].sort()){const label=make("label"),check=make("input");check.type="checkbox";label.append(check,document.createTextNode(" "+item));shopping.append(label)}};
+planner.append(dietChoice,generate,out,shopping);form.closest("section")?.append(planner);
