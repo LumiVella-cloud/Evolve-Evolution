@@ -61,3 +61,5 @@
 .v30-companion-controls,.v30-companion-care,.v30-companion-talk{padding:1rem;margin:.75rem 0;border:1px solid #8b805d;border-radius:14px}.v30-companion-controls,.v30-companion-care{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.v30-companion-care h4,.v30-companion-care p{flex-basis:100%}.v30-companion-talk button{margin:.25rem}.v30-pond-ripple{animation:v30Ripple 3s ease-in-out infinite}@keyframes v30Ripple{0%,100%{opacity:.25}50%{opacity:.9}}@media(prefers-reduced-motion:reduce){.v30-pond-ripple{animation:none}}
 
 .v30-pet-tail{transform-origin:-14px -5px;animation:v30Tail 1.8s ease-in-out infinite}.v30-pet-eyes{transform-origin:0 -27px;animation:v30Blink 5s infinite}.v30-pet-rest .v30-pet-eyes{animation:none;transform:scaleY(.15)}@keyframes v30Tail{50%{transform:rotate(12deg)}}@keyframes v30Blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@media(prefers-reduced-motion:reduce){.v30-pet-tail,.v30-pet-eyes{animation:none}}
+
+.v30-active-companion .v30-pet-walk{animation-duration:8s}.v30-refreshed-pond .v30-pond-ripple{stroke-width:2}.v30-rested-companion .v30-pet-art{filter:drop-shadow(0 0 4px #e8c780)}
