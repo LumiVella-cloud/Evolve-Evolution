@@ -131,6 +131,16 @@ create policy me_active_recipient_guard on public.evolve_me_messages as restrict
 create policy me_active_assignment_client_guard on public.evolve_me_assignments as restrictive for select to authenticated using(public.evolve_me_is_owner() or public.evolve_me_can_coach(coach_id,client_id) or public.evolve_me_active_pair(coach_id,client_id));
 
 do $$ begin if (select count(*) from pg_catalog.pg_tables where schemaname='public' and tablename in ('evolve_me_coaches','evolve_me_assignments','evolve_me_programmes','evolve_me_messages','evolve_me_media','evolve_me_owners','evolve_me_tasks','evolve_me_appointments','evolve_me_learning','evolve_me_learning_progress','evolve_me_read_receipts') and rowsecurity)<>11 then raise exception 'M.E RLS verification failed'; end if; end $$;
+-- Prevent overlapping active appointments for the same coach or client.
+create function public.evolve_me_check_appointment_overlap() returns trigger language plpgsql security definer set search_path='' as $$ begin
+if new.status not in ('proposed','confirmed') then return new; end if;
+perform pg_catalog.pg_advisory_xact_lock(least(pg_catalog.hashtextextended(new.coach_id::text,17),pg_catalog.hashtextextended(new.client_id::text,17)));
+perform pg_catalog.pg_advisory_xact_lock(greatest(pg_catalog.hashtextextended(new.coach_id::text,17),pg_catalog.hashtextextended(new.client_id::text,17)));
+if exists(select 1 from public.evolve_me_appointments a where a.id<>new.id and a.status in ('proposed','confirmed') and (a.coach_id=new.coach_id or a.client_id=new.client_id) and a.starts_at<new.starts_at+new.duration_minutes*interval '1 minute' and new.starts_at<a.starts_at+a.duration_minutes*interval '1 minute') then raise exception 'Appointment overlaps an existing booking'; end if;
+return new; end $$;
+revoke all on function public.evolve_me_check_appointment_overlap() from public,anon,authenticated;
+create trigger me_appointment_overlap before insert or update on public.evolve_me_appointments for each row execute function public.evolve_me_check_appointment_overlap();
+
 commit;
 select count(*) as installed_tables,count(*) filter(where rowsecurity) as rls_enabled_tables from pg_catalog.pg_tables where schemaname='public' and tablename in ('evolve_me_coaches','evolve_me_assignments','evolve_me_programmes','evolve_me_messages','evolve_me_media','evolve_me_owners','evolve_me_tasks','evolve_me_appointments','evolve_me_learning','evolve_me_learning_progress','evolve_me_read_receipts');
 -- Owner allowlist must be provisioned separately using a verified, confirmed owner UUID.
