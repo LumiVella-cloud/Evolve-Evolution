@@ -19,3 +19,5 @@
 .portal .timer{font-size:clamp(42px,7vw,64px)}
 @media(max-width:600px){.portal .nav{grid-template-columns:repeat(2,minmax(0,1fr))}.portal .nav a{justify-content:flex-start;font-size:14px;overflow-wrap:anywhere}.portal .hero{padding:24px 18px}.portal header>div{max-width:100%}}
 @media(max-width:340px){.portal .nav{grid-template-columns:1fr}}
+
+.portal .v30-exercise-results{display:flex;flex-wrap:wrap;gap:8px;max-height:280px;overflow:auto;padding:6px}.portal .v30-exercise-choice{text-align:left;font-size:14px}.portal .v30-rest-presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
