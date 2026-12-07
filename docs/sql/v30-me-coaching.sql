@@ -1,0 +1,24 @@
+begin;
+-- Independent M.E role; owner provisioning through trusted SQL only for now.
+create table public.evolve_me_coaches(user_id uuid primary key references auth.users(id) on delete cascade,active boolean not null default true);
+create table public.evolve_me_assignments(coach_id uuid references public.evolve_me_coaches(user_id) on delete cascade,client_id uuid references auth.users(id) on delete cascade,client_label text not null check(length(trim(client_label)) between 1 and 150),active boolean not null default true,primary key(coach_id,client_id),check(coach_id<>client_id));
+create function public.evolve_me_is_coach() returns boolean language sql stable security definer set search_path='' as $$ select coalesce(public.evolve_verified(),false) and coalesce(auth.jwt()->>'aal','')='aal2' and exists(select 1 from public.evolve_me_coaches where user_id=auth.uid() and active) $$;
+create function public.evolve_me_can_coach(p_coach uuid,p_client uuid) returns boolean language sql stable security definer set search_path='' as $$ select p_coach=auth.uid() and public.evolve_me_is_coach() and exists(select 1 from public.evolve_me_assignments where coach_id=p_coach and client_id=p_client and active) $$;
+revoke all on function public.evolve_me_is_coach(),public.evolve_me_can_coach(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.evolve_me_is_coach(),public.evolve_me_can_coach(uuid,uuid) to authenticated;
+create table public.evolve_me_programmes(id uuid primary key default gen_random_uuid(),coach_id uuid not null,client_id uuid not null,title text not null check(length(trim(title)) between 1 and 150),instructions text not null check(length(trim(instructions)) between 1 and 6000),created_at timestamptz not null default now(),foreign key(coach_id,client_id) references public.evolve_me_assignments(coach_id,client_id) on delete cascade);
+create table public.evolve_me_messages(id uuid primary key default gen_random_uuid(),coach_id uuid not null,client_id uuid not null,sender_id uuid not null default auth.uid(),body text not null check(length(trim(body)) between 1 and 4000),created_at timestamptz not null default now(),foreign key(coach_id,client_id) references public.evolve_me_assignments(coach_id,client_id) on delete cascade,check(sender_id in (coach_id,client_id)));
+alter table public.evolve_me_coaches enable row level security;
+alter table public.evolve_me_assignments enable row level security;
+alter table public.evolve_me_programmes enable row level security;
+alter table public.evolve_me_messages enable row level security;
+revoke all on public.evolve_me_coaches,public.evolve_me_assignments,public.evolve_me_programmes,public.evolve_me_messages from public,anon,authenticated;
+grant select on public.evolve_me_assignments,public.evolve_me_programmes,public.evolve_me_messages to authenticated;
+grant insert(coach_id,client_id,title,instructions) on public.evolve_me_programmes to authenticated;
+grant insert(coach_id,client_id,body) on public.evolve_me_messages to authenticated;
+create policy assignment_read on public.evolve_me_assignments for select to authenticated using(public.evolve_me_can_coach(coach_id,client_id) or (client_id=auth.uid() and public.evolve_wellness_allowed()));
+create policy programme_read on public.evolve_me_programmes for select to authenticated using(public.evolve_me_can_coach(coach_id,client_id) or (client_id=auth.uid() and public.evolve_wellness_allowed()));
+create policy programme_write on public.evolve_me_programmes for insert to authenticated with check(public.evolve_me_can_coach(coach_id,client_id));
+create policy message_read on public.evolve_me_messages for select to authenticated using(public.evolve_me_can_coach(coach_id,client_id) or (client_id=auth.uid() and public.evolve_wellness_allowed()));
+create policy message_write on public.evolve_me_messages for insert to authenticated with check(sender_id=auth.uid() and (public.evolve_me_can_coach(coach_id,client_id) or (client_id=auth.uid() and public.evolve_wellness_allowed() and exists(select 1 from public.evolve_me_assignments a where a.coach_id=evolve_me_messages.coach_id and a.client_id=evolve_me_messages.client_id and a.active))));
+commit;
