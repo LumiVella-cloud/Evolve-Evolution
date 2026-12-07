@@ -25,6 +25,9 @@ Deno.serve(async req=>{
  if(provider==="usda"&&!key)return reply({error:"USDA not configured"},503);
  if(Deno.env.get("EVOLVE_FOOD_SEARCH_ENABLED")!=="true")return reply({error:"Food search not enabled"},503);
  const admin=createClient(url,service,{auth:{persistSession:false}});
+ const memberBudget=await admin.rpc("evolve_food_take_member_budget",{p_user_id:user.id});
+ if(memberBudget.error)return reply({error:"Search temporarily unavailable"},503);
+ if(memberBudget.data!==true)return reply({error:"Personal search limit reached. Try again shortly."},429);
  const budget=await admin.rpc("evolve_food_take_budget",{p_provider:provider});
  if(budget.error)return reply({error:"Search temporarily unavailable"},503);
  if(budget.data!==true)return reply({error:"Search limit reached. Try again shortly."},429);
