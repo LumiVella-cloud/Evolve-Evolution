@@ -98,3 +98,5 @@
 #v30Academy .v30-vision-tile{padding:18px;border:1px solid #c4a66b66;border-radius:14px}#v30Academy .v30-vision-tile summary{font-weight:600;cursor:pointer}#v30Academy .v30-vision-tile button{display:block;width:100%;margin:8px 0;text-align:left;white-space:normal}#v30Academy progress{width:100%;accent-color:#c4a66b}#v30Academy input,#v30Academy select{margin:8px 0;width:100%}
 
 .v30-garden-scene.v30-reflective-companion .v30-pet-art{filter:drop-shadow(0 0 5px #c4a66b88)}
+
+.v30-goal-achieved{border:2px solid #c4a66b!important;box-shadow:0 0 16px #c4a66b22}.v30-goal-achieved h4::before{content:"✦ ";color:#c4a66b}
