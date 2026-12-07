@@ -88,3 +88,5 @@
 .v30-garden-scene[data-evolution="legendary"] .v30-pet-art{filter:drop-shadow(0 0 5px #e8c780)}.v30-garden-scene[data-species="rabbit"] .v30-pet-play{animation-duration:.55s}.v30-garden-scene[data-species="owl"] .v30-pet-play{animation-duration:1.6s}.v30-garden-scene[data-species="puppy"] .v30-pet-tail{animation-duration:.45s}.v30-garden-scene[data-species="cat"] .v30-pet-tail{animation-duration:2s}
 
 .v30-garden-scene[data-season="autumn"] .v30-garden-plant{filter:sepia(.55)}.v30-garden-scene[data-season="winter"] .v30-garden-plant{filter:saturate(.65)}.v30-garden-scene[data-season="spring"] .v30-garden-plant{filter:saturate(1.25)}.v30-companion-greeting{font-weight:600;text-align:center}
+
+.v30-pet-track{transform:translate(300px,225px);transition:transform 1.2s ease-in-out}@media(prefers-reduced-motion:reduce){.v30-pet-track{transition:none}}
