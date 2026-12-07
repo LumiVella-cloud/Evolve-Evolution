@@ -41,3 +41,5 @@
 #portal section[id]{scroll-margin-top:1.5rem}
 #portal nav.nav a:focus-visible{outline:2px solid #bca16b;outline-offset:3px}
 @media(max-width:600px){#portal nav.nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.75rem}#portal nav.nav a{flex:0 0 auto;scroll-snap-align:start;min-height:44px}}
+
+#v30FoodDiary .v30-macro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}#v30FoodDiary .v30-macro-tile{display:flex;flex-direction:column;gap:.3rem;padding:1rem;border:1px solid #c4a66b66;border-radius:14px}#v30FoodDiary .v30-macro-tile strong{font-size:1.35rem}#v30FoodDiary .v30-macro-tile small{font-size:.75rem} @media(min-width:850px){#v30FoodDiary .v30-macro-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
