@@ -59,7 +59,7 @@ if(lastWellnessAccess){try{const {mountCardio}=await import("./v30-cardio.js");m
 if(lastWellnessAccess){try{const {mountTrainingLog}=await import("./v30-training-log.js");mountTrainingLog(sb,user)}catch{const log=document.getElementById("v30TrainingLog");if(log)log.textContent="Workout log temporarily unavailable."}}
 if(lastWellnessAccess){try{const {mountMagazine}=await import("./v30-magazine.js");mountMagazine(sb,document.getElementById("memberLibrary"),user)}catch{}}
 if(lastWellnessAccess){try{const {mountAnnouncements}=await import('./v30-announcements.js');mountAnnouncements(sb,document.getElementById('memberLibrary'))}catch{}}
-if(lastWellnessAccess){try{const {mountME}=await import("./v30-me-coaching.js");mountME()}catch{}}
+if(lastWellnessAccess){try{const {mountME}=await import("./v30-me-coaching.js");mountME(sb,user)}catch{}}
 if(lastWellnessAccess){try{const {mountAcademy}=await import("./v30-academy.js");mountAcademy(sb,user)}catch{}}
 if(lastWellnessAccess){try{const {mountHealthSchedule}=await import("./v30-health-schedule.js");mountHealthSchedule(sb,user)}catch{}}
 if(lastWellnessAccess){try{const {mountHealthJournal}=await import("./v30-health-journal.js");mountHealthJournal(sb,user)}catch{}}
