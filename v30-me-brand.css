@@ -13,3 +13,7 @@ body.portal .v30-hub{border-top:1px solid #c4a66b66;padding-top:24px}
 .v30-centre-grid a:hover,.v30-centre-grid a:focus-visible{border-color:#c4a66b;background:#12382b}
 .v30-centre-grid a span{font-size:11px;color:#d8c49a;letter-spacing:.12em}
 @media(max-width:480px){.v30-brand{gap:10px}.v30-brand strong{font-size:25px}.v30-brand .me-wordmark{font-size:28px}.v30-centre-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v30-centre-grid a{padding:14px}}
+
+.v30-daily-dashboard{background:linear-gradient(130deg,#080808,#12382b);border-color:#c4a66b88}
+.v30-habit-ring{width:110px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#101713 59%,transparent 60%),conic-gradient(#c4a66b var(--completion,0%),#36463e 0);font:28px Georgia,serif;color:#f7f3e9}
+.v30-daily-metrics .v30-centre-grid a{min-height:64px;justify-content:center}
