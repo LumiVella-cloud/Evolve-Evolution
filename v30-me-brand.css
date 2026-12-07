@@ -37,3 +37,7 @@ body.portal.v30-light :focus-visible{outline-color:#70551e}
 #portal .v30-nav-group summary{cursor:pointer;color:var(--gold);min-height:28px;line-height:28px}
 #portal .v30-nav-group a{display:block;margin:5px 0;white-space:normal}
 #portal nav.nav>a{min-height:44px;display:flex;align-items:center}
+
+.v30-tool-panel{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.v30-tool-panel>summary{padding:16px 20px;cursor:pointer;font:400 20px Georgia,serif;color:var(--gold);min-height:48px}
+.v30-tool-panel>section.card{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px;box-shadow:none}
