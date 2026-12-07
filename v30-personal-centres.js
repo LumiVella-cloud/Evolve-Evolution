@@ -2,7 +2,7 @@ export function mountPersonalCentres(sb,user){
 const root=document.getElementById("v30PersonalCentres");if(!root||root.dataset.mounted)return;root.dataset.mounted="1";
 const el=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e};
 const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
-function card(title){const c=el("section");c.className="card";c.append(el("h3",title));root.append(c);return c}
+function card(title){const c=el("section");c.className="card";if(title.startsWith("My Evolution")){c.append(el("h3",title));root.append(c)}else{const panel=el("details");panel.className="v30-tool-panel";panel.append(el("summary",title),c);root.append(panel)}return c}
 function field(c,label,type="text",options=[]){const l=el("label",label),i=el(options.length?"select":type==="textarea"?"textarea":"input");if(options.length){for(const v of options){const o=el("option",v);o.value=v;i.append(o)}}else if(type!=="textarea")i.type=type;l.append(i);c.append(l);return i}
 function button(c,t,fn){const b=el("button",t);b.type="button";b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn()}catch{notice.textContent="Operation unavailable. Please try again."}finally{b.disabled=false}};c.append(b);return b}
 const notice=el("p");notice.setAttribute("role","status");root.append(notice);
