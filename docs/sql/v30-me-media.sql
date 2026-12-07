@@ -1,0 +1,13 @@
+begin;
+create table public.evolve_me_media(id uuid primary key default gen_random_uuid(),coach_id uuid not null default auth.uid() references public.evolve_me_coaches(user_id),title text not null check(length(trim(title)) between 1 and 150),description text not null default '' check(length(description)<=2000),object_path text not null unique,media_type text not null check(media_type in ('video','audio','image','pdf')),published boolean not null default false,created_at timestamptz not null default now(),check(split_part(object_path,'/',1)=coach_id::text));
+alter table public.evolve_me_media enable row level security;
+revoke all on public.evolve_me_media from public,anon,authenticated;
+grant select on public.evolve_me_media to authenticated;
+grant insert(title,description,object_path,media_type),update(title,description,published) on public.evolve_me_media to authenticated;
+create policy me_media_read on public.evolve_me_media for select to authenticated using((coach_id=auth.uid() and public.evolve_me_is_coach()) or (published and public.evolve_wellness_allowed()));
+create policy me_media_insert on public.evolve_me_media for insert to authenticated with check(coach_id=auth.uid() and public.evolve_me_is_coach() and not published);
+create policy me_media_update on public.evolve_me_media for update to authenticated using(coach_id=auth.uid() and public.evolve_me_is_coach()) with check(coach_id=auth.uid() and public.evolve_me_is_coach());
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('evolve-me-media','evolve-me-media',false,20971520,array['video/mp4','audio/mpeg','audio/mp4','image/jpeg','image/png','image/webp','application/pdf']);
+create policy me_upload on storage.objects for insert to authenticated with check(bucket_id='evolve-me-media' and (storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach());
+create policy me_media_object_read on storage.objects for select to authenticated using(bucket_id='evolve-me-media' and ((storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach() or exists(select 1 from public.evolve_me_media m where m.object_path=name and m.published and public.evolve_wellness_allowed())));
+commit;
