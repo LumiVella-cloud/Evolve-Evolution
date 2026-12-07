@@ -34,3 +34,10 @@
 #v30FoodDiary progress,#v30FoodDiary meter { width:100%; accent-color:#b89a58; height:1rem; }
 #v30FoodDiary video { width:100%; max-width:420px; border-radius:12px; }
 #v30FoodDiary :focus-visible { outline:2px solid #b89a58; outline-offset:3px; }
+
+/* Focused module navigation */
+.v30-module-inactive{display:none!important}
+#portal nav.nav a[aria-current="location"]{background:#153c32;color:#fff;border-color:#bca16b;box-shadow:inset 0 -2px #bca16b}
+#portal section[id]{scroll-margin-top:1.5rem}
+#portal nav.nav a:focus-visible{outline:2px solid #bca16b;outline-offset:3px}
+@media(max-width:600px){#portal nav.nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.75rem}#portal nav.nav a{flex:0 0 auto;scroll-snap-align:start;min-height:44px}}
