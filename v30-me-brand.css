@@ -17,3 +17,5 @@ body.portal .v30-hub{border-top:1px solid #c4a66b66;padding-top:24px}
 .v30-daily-dashboard{background:linear-gradient(130deg,#080808,#12382b);border-color:#c4a66b88}
 .v30-habit-ring{width:110px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#101713 59%,transparent 60%),conic-gradient(#c4a66b var(--completion,0%),#36463e 0);font:28px Georgia,serif;color:#f7f3e9}
 .v30-daily-metrics .v30-centre-grid a{min-height:64px;justify-content:center}
+
+.v30-weekly-summary{border-top:1px solid #c4a66b55;margin-top:20px;padding-top:12px}.v30-weekly-summary h4{font:400 21px Georgia,serif;color:#e4cc98}.v30-weekly-summary progress{accent-color:#c4a66b}
