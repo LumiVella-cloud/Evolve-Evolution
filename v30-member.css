@@ -21,3 +21,5 @@
 @media(max-width:340px){.portal .nav{grid-template-columns:1fr}}
 
 .portal .v30-exercise-results{display:flex;flex-wrap:wrap;gap:8px;max-height:280px;overflow:auto;padding:6px}.portal .v30-exercise-choice{text-align:left;font-size:14px}.portal .v30-rest-presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+
+.portal .v30-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:8px 0}.portal .v30-calendar-day{padding:4px;min-width:0;min-height:44px}.portal .v30-calendar-day[aria-pressed=true]{background:var(--gold);color:#15251c}.portal .v30-calendar-day[aria-current=date]{border-width:2px}.portal .v30-calendar-labels{font-size:12px;color:var(--muted)}
