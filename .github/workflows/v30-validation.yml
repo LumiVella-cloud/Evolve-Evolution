@@ -1,0 +1,25 @@
+name: V30 development validation
+on:
+  push:
+    branches: [v30-development]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/v30-development'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check module syntax
+        run: |
+          set -eu
+          for f in v30-*.js v30-*.mjs v15-client.js v15-admin-studio.js; do
+            node --input-type=module --check < "$f"
+          done
+      - name: Run nutrition and training unit tests
+        run: node --test tests/v30-*.test.mjs
