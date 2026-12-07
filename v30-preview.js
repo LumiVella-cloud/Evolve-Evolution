@@ -1,0 +1,1 @@
+const button=document.getElementById('theme');button.addEventListener('click',()=>{const light=document.body.dataset.theme!=='light';document.body.dataset.theme=light?'light':'dark';button.textContent=light?'Dark theme':'Light theme';button.setAttribute('aria-pressed',String(light));});
