@@ -1,0 +1,35 @@
+/* V30 public presentation layer. Existing IDs and event handlers remain intact. */
+.public-site{--bg:#0c1712;--panel:#15251c;--panel2:#203529;--gold:#e0c181;--ivory:#f8f3e8;--muted:#b9c8bd;--line:#46594b;background:var(--bg);color:var(--ivory)}
+.public-site .wrap{max-width:1320px}
+.public-site header{background:#0c1712f5;border-color:#46594b}
+.public-site header .wrap{min-height:76px}
+.public-site .brand-logo{filter:none}
+.public-site .nav{gap:12px}
+.public-site .btn{border-radius:12px;min-height:44px}
+.public-site .hero{background:radial-gradient(ellipse at 85% 10%,#304a36,transparent 55%),#0c1712;padding:clamp(48px,7vw,104px) 0 32px}
+.public-site .hero-grid{grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px)}
+.public-site .hero h1{font-size:clamp(44px,6.4vw,88px);line-height:1.04;letter-spacing:-.045em}
+.public-site .hero-art{border-radius:28px;min-height:clamp(340px,42vw,580px);box-shadow:0 24px 70px #0005}
+.public-site .hero-art:after{border-radius:10px}
+.public-site .hero-seal{display:none}
+.public-site .hero-lead{font-size:clamp(16px,1.5vw,19px);line-height:1.7}
+.public-site .section{padding:clamp(48px,7vw,96px) 0}
+.public-site .v30-experience{background:#f8f5ed;color:#182c21}
+.public-site .v30-experience .eyebrow{color:#78571e}
+.public-site .v30-experience p{color:#4b6052}
+.public-site .v30-experience h2{max-width:760px;font-size:clamp(32px,5vw,58px)}
+.public-site .v30-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.public-site .v30-pillar{display:flex;flex-direction:column;align-items:start;min-width:0;background:#fffdf8;border:1px solid #c7d1c5;border-radius:20px;padding:24px;text-decoration:none;color:#182c21;transition:transform .18s,box-shadow .18s}
+.public-site .v30-pillar:hover{transform:translateY(-3px);box-shadow:0 12px 32px #263b2018}
+.public-site .v30-pillar:focus-visible{outline-color:#78571e!important}
+.public-site .v30-pillar span{color:#78571e;font-size:12px;font-weight:700;letter-spacing:.12em}
+.public-site .v30-pillar h3{font-size:26px;margin:18px 0 8px}
+.public-site .v30-pillar p{font-size:14px;flex:1}
+.public-site .v30-pillar strong{color:#78571e;font-size:13px}
+.public-site .card,.public-site .service,.public-site .step,.public-site .contact-details,.public-site .contact-lux-form{border-radius:20px}
+.public-site .modal{border-radius:24px}
+.public-site .about-image,.public-site .about-visual:before{border-radius:28px}
+@media(max-width:1000px){.public-site .v30-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.public-site .hero-grid{grid-template-columns:1fr}.public-site .hero-art{min-height:340px}}
+@media(max-width:480px){.public-site .v30-pillars{grid-template-columns:1fr}.public-site .hero h1{font-size:clamp(40px,11vw,54px)}.public-site .hero-art{min-height:280px}.public-site .v30-pillar{padding:20px}}
+@media(prefers-reduced-motion:reduce){.public-site .v30-pillar{transition:none}.public-site .v30-pillar:hover{transform:none}}
