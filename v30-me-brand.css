@@ -31,3 +31,9 @@ body.portal.v30-light .v30-centre-grid a span,body.portal.v30-light .v30-weekly-
 body.portal.v30-light button:not(.outline){background:#70551e;color:white}
 body.portal.v30-light header a,body.portal.v30-light header .outline{color:#e4cc98}
 body.portal.v30-light :focus-visible{outline-color:#70551e}
+
+#portal nav.nav{display:flex;flex-wrap:wrap;overflow:visible;align-items:flex-start;gap:8px;position:relative}
+#portal .v30-nav-group{flex:0 1 auto;border:1px solid var(--line);border-radius:8px;padding:7px 12px;max-width:100%}
+#portal .v30-nav-group summary{cursor:pointer;color:var(--gold);min-height:28px;line-height:28px}
+#portal .v30-nav-group a{display:block;margin:5px 0;white-space:normal}
+#portal nav.nav>a{min-height:44px;display:flex;align-items:center}
