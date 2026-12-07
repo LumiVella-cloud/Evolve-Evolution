@@ -2,7 +2,7 @@ export function mountWellnessCentres(sb,user){
 const root=document.getElementById("v30WellnessCentres");if(!root||root.dataset.mounted)return;root.dataset.mounted="1";
 const el=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e},now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
 const status=el("p");status.setAttribute("role","status");root.append(status);
-function card(t){const c=el("section");c.className="card";c.append(el("h3",t));root.append(c);return c}
+function card(t){const c=el("section");c.className="card";const d=el("details");d.className="v30-tool-panel";d.append(el("summary",t),c);root.append(d);return c}
 function field(c,t,type="text",opts=[]){const l=el("label",t),i=el(opts.length?"select":type==="textarea"?"textarea":"input");if(opts.length){for(const v of opts){const o=el("option",v||"Not recorded");o.value=v;i.append(o)}}else if(type!=="textarea")i.type=type;l.append(i);c.append(l);return i}
 function button(c,t,fn){const b=el("button",t);b.type="button";b.onclick=async()=>{b.disabled=true;try{await fn()}catch{status.textContent="Unable to complete this operation."}finally{b.disabled=false}};c.append(b);return b}
 function check(r){if(r.error)throw Error("Storage unavailable");return r.data}
