@@ -19,3 +19,15 @@ body.portal .v30-hub{border-top:1px solid #c4a66b66;padding-top:24px}
 .v30-daily-metrics .v30-centre-grid a{min-height:64px;justify-content:center}
 
 .v30-weekly-summary{border-top:1px solid #c4a66b55;margin-top:20px;padding-top:12px}.v30-weekly-summary h4{font:400 21px Georgia,serif;color:#e4cc98}.v30-weekly-summary progress{accent-color:#c4a66b}
+
+body.portal.v30-light{color-scheme:light;--gold:#70551e;--muted:#47574e;--panel:#fffdf8;--line:#c9c5b7;background:#f7f3e9;color:#172c23}
+body.portal.v30-light .card,body.portal.v30-light .hero,body.portal.v30-light .v30-daily-dashboard{background:#fffdf8;color:#172c23;border-color:#b8aa89}
+body.portal.v30-light .nav{background:#f7f3e9}
+body.portal.v30-light .nav a{color:#234335}
+body.portal.v30-light .nav a[aria-current="location"]{color:white}
+body.portal.v30-light input:not([type=checkbox]),body.portal.v30-light textarea,body.portal.v30-light select{background:white;color:#172c23;border-color:#829087}
+body.portal.v30-light .v30-centre-grid a{background:#fffdf8;color:#172c23;border-color:#b8aa89}
+body.portal.v30-light .v30-centre-grid a span,body.portal.v30-light .v30-weekly-summary h4{color:#70551e}
+body.portal.v30-light button:not(.outline){background:#70551e;color:white}
+body.portal.v30-light header a,body.portal.v30-light header .outline{color:#e4cc98}
+body.portal.v30-light :focus-visible{outline-color:#70551e}
