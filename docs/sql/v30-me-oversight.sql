@@ -1,0 +1,11 @@
+begin;
+create policy me_owner_media_read on public.evolve_me_media for select to authenticated using(public.evolve_me_is_owner());
+create policy me_owner_learning_read on public.evolve_me_learning for select to authenticated using(public.evolve_me_is_owner());
+create function public.evolve_me_moderate(p_kind text,p_id uuid) returns void language plpgsql security definer set search_path='' as $$ begin if not public.evolve_me_is_owner() then raise exception 'Owner required'; end if; if p_kind='media' then update public.evolve_me_media set published=false where id=p_id; elsif p_kind='learning' then update public.evolve_me_learning set published=false where id=p_id; else raise exception 'Invalid resource'; end if; end $$;
+create function public.evolve_me_summary() returns jsonb language plpgsql stable security definer set search_path='' as $$ begin if not public.evolve_me_is_owner() then raise exception 'Owner required'; end if; return jsonb_build_object('published_media',(select count(*) from public.evolve_me_media where published),'published_learning',(select count(*) from public.evolve_me_learning where published),'active_assignments',(select count(*) from public.evolve_me_assignments a join public.evolve_me_coaches c on c.user_id=a.coach_id where a.active and c.active),'completed_activities',(select count(*) from public.evolve_me_tasks where completed),'learning_completions',(select count(*) from public.evolve_me_learning_progress)); end $$;
+revoke all on function public.evolve_me_moderate(text,uuid),public.evolve_me_summary() from public,anon,authenticated;
+grant execute on function public.evolve_me_moderate(text,uuid),public.evolve_me_summary() to authenticated;
+create policy me_media_cleanup on storage.objects for delete to authenticated using(bucket_id='evolve-me-media' and (storage.foldername(name))[1]=auth.uid()::text and public.evolve_me_is_coach() and not exists(select 1 from public.evolve_me_media m where m.object_path=name and m.published));
+grant delete on public.evolve_me_media to authenticated;
+create policy me_media_delete on public.evolve_me_media for delete to authenticated using(coach_id=auth.uid() and public.evolve_me_is_coach() and not published);
+commit;
