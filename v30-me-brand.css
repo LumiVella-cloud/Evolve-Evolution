@@ -1,0 +1,15 @@
+/* Collaboration concept: retain Evolve ownership and existing access gates. */
+body.portal{background:#090d0b}
+body.portal header{background:#080808;border-bottom:1px solid #c4a66b55}
+.v30-brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.v30-brand strong{font:400 30px Georgia,serif;color:#c4a66b}
+.v30-brand .me-wordmark{font:400 34px/1 system-ui,sans-serif;letter-spacing:.15em;color:#fff;border-left:1px solid #c4a66b;padding-left:16px}
+.v30-brand small{display:block;letter-spacing:.16em;font-size:10px;color:#e5d9c0}
+body.portal .hero{background:linear-gradient(115deg,#080808 15%,#12382b 100%);border-color:#c4a66b66;border-radius:8px}
+body.portal .v30-hub{border-top:1px solid #c4a66b66;padding-top:24px}
+.v30-editorial{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c4a66b}
+.v30-centre-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:20px 0}
+.v30-centre-grid a{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid #c4a66b55;background:#101713;color:#f7f3e9;text-decoration:none;border-radius:8px;min-height:108px}
+.v30-centre-grid a:hover,.v30-centre-grid a:focus-visible{border-color:#c4a66b;background:#12382b}
+.v30-centre-grid a span{font-size:11px;color:#d8c49a;letter-spacing:.12em}
+@media(max-width:480px){.v30-brand{gap:10px}.v30-brand strong{font-size:25px}.v30-brand .me-wordmark{font-size:28px}.v30-centre-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v30-centre-grid a{padding:14px}}
