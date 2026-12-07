@@ -71,3 +71,5 @@
 .v30-reward-bow .v30-collect-bow,.v30-reward-crown .v30-collect-crown,.v30-reward-lantern .v30-collect-lantern,.v30-reward-stars .v30-collect-stars{opacity:1}.v30-reward-stars .v30-collect-stars{animation:v30Ripple 3s infinite}@media(prefers-reduced-motion:reduce){.v30-reward-stars .v30-collect-stars{animation:none}}
 
 .v30-adventure-tile{border:1px solid #8b805d;border-radius:12px;padding:.8rem;margin:.5rem 0}.v30-adventure-tile strong{color:inherit}.v30-adventure-tile p{margin:.35rem 0 0}
+
+[data-world="forest"] .v30-world-tree,[data-world="orchard"] .v30-world-tree,[data-world="orchard"] .v30-world-fruit,[data-world="kingdom"] .v30-world-palace{opacity:1}[data-world="lagoon"] .v30-world-sky{fill:#376f82}[data-world="moon"] .v30-world-sky{fill:#18243f}[data-world="meadow"] .v30-world-sky{fill:#9a8b9e}[data-world="orchard"] .v30-world-sky{fill:#a17d48}[data-world="kingdom"] .v30-world-sky{fill:#78664a}[data-world="lagoon"] .v30-world-pond{transform-origin:300px 188px;transform:scale(1.5)}[data-world="meadow"] .v30-garden-plant{filter:drop-shadow(0 0 5px #f1c5dc)}
