@@ -37,3 +37,18 @@
 .portal .v30-vision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:16px}.portal .v30-vision-tile{border:1px solid #c4a66b66;border-top:4px solid #c4a66b;border-radius:18px;padding:16px;overflow-wrap:anywhere}.portal .v30-vision-tile[data-category=fitness]{border-top-color:#82a9d7}.portal .v30-vision-tile[data-category=wellness]{border-top-color:#91bd91}.portal .v30-vision-tile[data-category=career]{border-top-color:#b6a0d8}.portal .v30-vision-tile progress{width:100%;accent-color:#c4a66b}.portal .v30-vision-tile small{text-transform:uppercase;letter-spacing:.08em}
 
 .portal .v30-ritual-day.has-ritual strong{color:#c4a66b;display:inline-block;animation:v30-ritual-bloom .6s ease-out both}.portal .v30-ritual-row small{color:inherit;opacity:.8}@keyframes v30-ritual-bloom{from{transform:scale(.6) rotate(-25deg);opacity:.4}to{transform:scale(1) rotate(0);opacity:1}}@media(prefers-reduced-motion:reduce){.portal .v30-ritual-day.has-ritual strong{animation:none}}
+
+/* Responsive finishing pass: preserve native controls and consent visibility. */
+.portal #portal :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.portal #portal button:disabled{cursor:not-allowed;opacity:.65}
+.portal #portal progress{max-width:100%;accent-color:var(--gold)}
+.portal #portal :is(.v30-vision-tile,.v30-adventure-tile,.v30-discovery-tile){min-width:0;overflow-wrap:anywhere}
+.portal #portal .v30-tool-panel>summary{font-weight:600;line-height:1.4}
+.portal #portal .v30-studio-action{transition:border-color .2s,background .2s}
+.portal #portal .v30-studio-action:hover{background:#c4a66b12}
+.portal #v30Academy .v30-academy-progress{padding:18px;border:1px solid var(--line);border-radius:16px;margin:16px 0;background:linear-gradient(125deg,#c4a66b14,transparent)}
+.portal #v30Academy .v30-academy-progress progress{width:100%}
+.portal #v30Academy .v30-vision-tile[data-completed=true]{border-color:var(--gold)}
+.portal #v30Academy .v30-vision-tile button{display:block;width:100%;white-space:normal;margin:8px 0;text-align:left}
+@media(max-width:600px){.portal #portal .v30-calendar-controls{display:flex;flex-wrap:wrap;gap:6px}.portal #portal .v30-calendar-controls button{min-height:44px;flex:1 1 auto}.portal #portal .v30-life-calendar:not(.v30-year-grid){grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.portal #portal .v30-calendar-day{min-width:0;padding:6px 2px;font-size:.85rem}.portal #portal .v30-grocery-row{flex-wrap:wrap}.portal #portal .v30-grocery-row button{min-height:44px}.portal #portal .v30-studio-actions{grid-template-columns:1fr}.portal #portal .v30-studio-action{min-height:96px}.portal #portal .v30-cardio-chart{padding:10px}}
+@media(prefers-reduced-motion:reduce){.portal #portal .v30-studio-action{transition:none}}
