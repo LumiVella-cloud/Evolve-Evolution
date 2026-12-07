@@ -90,3 +90,5 @@
 .v30-garden-scene[data-season="autumn"] .v30-garden-plant{filter:sepia(.55)}.v30-garden-scene[data-season="winter"] .v30-garden-plant{filter:saturate(.65)}.v30-garden-scene[data-season="spring"] .v30-garden-plant{filter:saturate(1.25)}.v30-companion-greeting{font-weight:600;text-align:center}
 
 .v30-pet-track{transform:translate(300px,225px);transition:transform 1.2s ease-in-out}@media(prefers-reduced-motion:reduce){.v30-pet-track{transition:none}}
+
+.v30-garden-scene[data-pet-mood=affection] .v30-pet-affection{opacity:1;animation:v30-affection-float 1.8s ease-in-out infinite}.v30-garden-scene[data-pet-mood=rest] .v30-pet-sleep{opacity:1;animation:v30-affection-float 3s ease-in-out infinite}.v30-garden-scene[data-pet-mood=rest] .v30-pet-eyes{transform-box:fill-box;transform-origin:center;transform:scaleY(.15);animation:none}.v30-garden-scene[data-pet-mood=play] .v30-pet-cheeks,.v30-garden-scene[data-pet-mood=affection] .v30-pet-cheeks{opacity:1}@keyframes v30-affection-float{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-5px);opacity:1}}@media(prefers-reduced-motion:reduce){.v30-pet-affection,.v30-pet-sleep{animation:none!important}}
