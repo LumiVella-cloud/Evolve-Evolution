@@ -31,3 +31,5 @@
 .portal .v30-grocery-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}.portal .v30-grocery-row label{flex:1;overflow-wrap:anywhere}.portal .v30-grocery-row label:has(input:checked){text-decoration:line-through;color:var(--muted)}
 
 .portal .v30-breath-orb{width:100px;height:100px;border-radius:50%;margin:48px auto;background:radial-gradient(circle,#e4c98d,#719b82);box-shadow:0 0 32px #c4a66b55;transition:transform 4s ease-in-out}.portal .v30-breath-orb[data-phase=in]{transform:scale(1.45)}.portal .v30-breath-orb[data-phase=out]{transform:scale(.85)}.portal .v30-restoration select{margin-bottom:10px}.portal .v30-restoration p[role=status]{text-align:center}@media(prefers-reduced-motion:reduce){.portal .v30-breath-orb{transition:none;transform:none!important}}
+
+.portal .v30-life-calendar.v30-year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.portal .v30-year-grid .v30-calendar-day{min-height:76px;white-space:normal;display:flex;flex-direction:column;justify-content:center;gap:5px}.portal .v30-year-grid small{font-size:.75rem}
