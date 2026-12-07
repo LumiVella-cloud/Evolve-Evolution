@@ -1,0 +1,17 @@
+/* Member experience refresh; presentation only, consent gates remain authoritative. */
+.portal .v30-centre-banner{padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:22px;margin:18px 0;background:radial-gradient(ellipse at 95% 0,#c4a66b22,transparent 60%),var(--panel);color:inherit}
+.portal .v30-centre-banner small{letter-spacing:.16em;color:var(--gold);font-size:.72rem}
+.portal .v30-centre-banner h2{font-size:clamp(26px,4vw,42px);margin:.4rem 0}
+.portal .v30-centre-banner p{margin:0;color:var(--muted)}
+.portal .v30-current-group>summary{box-shadow:inset 0 -3px #c4a66b}
+.portal #portal .card{min-width:0;overflow-wrap:anywhere}
+.portal #portal .card h3{letter-spacing:-.02em}
+.portal #portal .v30-tool-panel>summary{min-height:48px;padding:12px 14px;cursor:pointer;border-radius:12px}
+.portal #portal .v30-tool-panel[open]>summary{border-bottom:1px solid var(--line)}
+.portal #portal .v30-tool-panel{margin:12px 0}
+.portal #portal button{transition:transform .15s ease,filter .15s ease}
+.portal #portal button:not(:disabled):active{transform:scale(.98)}
+.portal #portal input,.portal #portal select,.portal #portal textarea{max-width:100%;font-size:16px}
+.portal #portal .grid>*{min-width:0}
+@media(max-width:600px){.portal main{padding-inline:14px}.portal #portal .card{padding:16px}.portal .v30-centre-banner{border-radius:16px}.portal #portal .nav{gap:6px}.portal #portal .nav a,.portal #portal .nav summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.portal #portal button{transition:none}}
