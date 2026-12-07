@@ -1,0 +1,11 @@
+import {calculatePortion,dailyTotals} from "../v30-food-calculations.mjs";
+import assert from "node:assert/strict";
+const row={amount:150,unit:"g",basis_confirmed:true,kcal_per100:200,protein_per100:20,fat_per100:0};
+assert.equal(calculatePortion(row,150).kcal,300);
+assert.equal(calculatePortion(row,150).protein,30);
+assert.equal(calculatePortion(row,150).fat,0);
+assert.equal(calculatePortion(row,150).fiber,null);
+assert.deepEqual(dailyTotals([row,{...row,kcal_per100:null}]).kcal,{known:300,missing:1});
+assert.throws(()=>calculatePortion(row,0));
+assert.throws(()=>dailyTotals([{...row,basis_confirmed:false}]));
+console.log("Food calculation tests passed");
