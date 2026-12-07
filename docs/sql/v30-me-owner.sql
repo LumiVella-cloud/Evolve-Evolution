@@ -1,0 +1,14 @@
+begin;
+-- Explicit owner allowlist, provisioned only through trusted SQL.
+create table public.evolve_me_owners(user_id uuid primary key references auth.users(id) on delete cascade);
+alter table public.evolve_me_owners enable row level security;
+revoke all on public.evolve_me_owners from public,anon,authenticated;
+create function public.evolve_me_is_owner() returns boolean language sql stable security definer set search_path='' as $$ select coalesce(public.evolve_is_admin(),false) and coalesce(auth.jwt()->>'aal','')='aal2' and exists(select 1 from public.evolve_me_owners where user_id=auth.uid()) $$;
+create function public.evolve_me_manage_coach(p_user uuid,p_active boolean) returns void language plpgsql security definer set search_path='' as $$ begin if not public.evolve_me_is_owner() then raise exception 'Owner access required'; end if; if not exists(select 1 from auth.users where id=p_user and email_confirmed_at is not null) then raise exception 'Verified account required'; end if; insert into public.evolve_me_coaches(user_id,active) values(p_user,p_active) on conflict(user_id) do update set active=excluded.active; end $$;
+create function public.evolve_me_manage_assignment(p_coach uuid,p_client uuid,p_label text,p_active boolean) returns void language plpgsql security definer set search_path='' as $$ begin if not public.evolve_me_is_owner() then raise exception 'Owner access required'; end if; if not exists(select 1 from auth.users where id=p_client and email_confirmed_at is not null) then raise exception 'Verified client required'; end if; if p_active and not exists(select 1 from public.evolve_me_coaches where user_id=p_coach and active) then raise exception 'Active coach required'; end if; insert into public.evolve_me_assignments(coach_id,client_id,client_label,active) values(p_coach,p_client,trim(p_label),p_active) on conflict(coach_id,client_id) do update set client_label=excluded.client_label,active=excluded.active; end $$;
+revoke all on function public.evolve_me_is_owner(),public.evolve_me_manage_coach(uuid,boolean),public.evolve_me_manage_assignment(uuid,uuid,text,boolean) from public,anon,authenticated;
+grant execute on function public.evolve_me_is_owner(),public.evolve_me_manage_coach(uuid,boolean),public.evolve_me_manage_assignment(uuid,uuid,text,boolean) to authenticated;
+grant select on public.evolve_me_coaches to authenticated;
+create policy me_owner_coach_read on public.evolve_me_coaches for select to authenticated using(public.evolve_me_is_owner());
+create policy me_owner_assignment_read on public.evolve_me_assignments for select to authenticated using(public.evolve_me_is_owner());
+commit;
