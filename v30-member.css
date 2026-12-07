@@ -65,3 +65,5 @@
 .v30-active-companion .v30-pet-walk{animation-duration:8s}.v30-refreshed-pond .v30-pond-ripple{stroke-width:2}.v30-rested-companion .v30-pet-art{filter:drop-shadow(0 0 4px #e8c780)}
 
 .v30-sanctuary-paused .v30-pet-walk,.v30-sanctuary-paused .v30-pet-play,.v30-sanctuary-paused .v30-pet-tail{animation:none}.v30-sanctuary-paused .v30-pet-eyes{animation:none;transform:scaleY(.2)}
+
+.v30-garden-scene .v30-pet-art{transform:scale(var(--v30-nourish-scale,1));transform-origin:0 0;transition:transform .6s ease}.v30-active-companion .v30-pet-walk{animation-duration:var(--v30-walk-duration,8s)}.v30-ritual-companion .v30-pet-tail{animation-duration:.9s}.v30-quiet-garden:not(.v30-sanctuary-paused) .v30-pet-walk{animation-duration:24s}.v30-quiet-garden .v30-garden-plant{opacity:.75}.v30-sanctuary-paused .v30-pet-tail{animation:none}.v30-companion-care progress{display:block;width:100%;margin:.35rem 0 .7rem}@media(prefers-reduced-motion:reduce){.v30-garden-scene .v30-pet-art{transition:none}}
