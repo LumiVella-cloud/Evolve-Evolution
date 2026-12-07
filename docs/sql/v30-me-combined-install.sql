@@ -142,7 +142,7 @@ revoke all on function public.evolve_me_check_appointment_overlap() from public,
 create trigger me_appointment_overlap before insert or update on public.evolve_me_appointments for each row execute function public.evolve_me_check_appointment_overlap();
 
 -- Revocation also removes public member access to the coach's published resources.
-create function public.evolve_me_publisher_active(p_coach uuid) returns boolean language sql stable security definer set search_path='' as $ select exists(select 1 from public.evolve_me_coaches where user_id=p_coach and active) $;
+create function public.evolve_me_publisher_active(p_coach uuid) returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.evolve_me_coaches where user_id=p_coach and active) $$;
 revoke all on function public.evolve_me_publisher_active(uuid) from public,anon,authenticated;
 grant execute on function public.evolve_me_publisher_active(uuid) to authenticated;
 create policy me_media_active_publisher on public.evolve_me_media as restrictive for select to authenticated using(public.evolve_me_is_owner() or public.evolve_me_publisher_active(coach_id));
