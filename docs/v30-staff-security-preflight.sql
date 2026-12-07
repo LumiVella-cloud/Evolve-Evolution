@@ -1,0 +1,5 @@
+-- Read-only schema inspection before changing staff privileges. No account data.
+select table_name,column_name,data_type from information_schema.columns where table_schema='public' and table_name in ('evolve_admins','evolve_staff_roles','evolve_trainer_assignments','evolve_enquiries') order by table_name,ordinal_position;
+select conrelid::regclass as relation,conname,pg_get_constraintdef(oid) as definition from pg_constraint where conrelid in (to_regclass('public.evolve_admins'),to_regclass('public.evolve_staff_roles'),to_regclass('public.evolve_trainer_assignments'));
+select schemaname,tablename,policyname,roles,cmd,qual,with_check from pg_policies where schemaname='public' and tablename in ('evolve_admins','evolve_staff_roles','evolve_trainer_assignments','evolve_enquiries','evolve_enquiry_messages');
+select p.oid::regprocedure as signature,pg_get_functiondef(p.oid) as definition from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('evolve_is_admin','evolve_has_admin_role','evolve_admin_trainer','evolve_admin_users','evolve_admin_enquiry_reply','evolve_admin_assign_enquiry');
