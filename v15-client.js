@@ -21,7 +21,7 @@ const notice=document.createElement("p");notice.textContent="Legal acknowledgeme
 const link=document.createElement("a");link.href="./legal.html";link.textContent="Read the legal and privacy notice";privacy.append(link);
 const msg=document.createElement("p");msg.setAttribute("role","status");privacy.append(msg);
 const version="2026-11-v20c-draft";
-const wellnessSections=["overview","planner","fitness","nutrition","lifestyle","progress","profile"];
+const wellnessSections=["overview","planner","fitness","nutrition","lifestyle","progress","profile","sanctuary"];
 function setWellnessVisibility(allowed){for(const id of [...wellnessSections,"meCoaching"]){const el=$(id);if(el){el.hidden=!allowed;el.style.display=allowed?"":"none"}}}
 setWellnessVisibility(false);
 const accessMessage=document.createElement("p");accessMessage.setAttribute("role","status");privacy.append(accessMessage);
