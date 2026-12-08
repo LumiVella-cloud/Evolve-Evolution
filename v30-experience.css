@@ -64,3 +64,41 @@
 
 /* Launch polish: flexible controls, readable narrow screens and consistent gold accents. */
 .portal #portal :is(button,summary){overflow-wrap:anywhere;white-space:normal}.portal #portal :is(video,audio,img,svg){max-width:100%}.portal #portal :is(input,select,textarea){min-width:0}.portal #portal .card{border-radius:18px}.portal #portal .v30-centre-banner{box-shadow:0 8px 24px #0002}.portal #portal .v30-onboarding label{display:flex!important;align-items:flex-start;gap:10px}.portal #portal .v30-onboarding input[type=checkbox]{flex:0 0 18px;margin-top:4px}.portal #portal .v30-onboarding button{background:var(--gold);color:#10251b}.portal #portal :is(.v30-tool-panel,.v30-centre-banner){scroll-margin-top:90px}@media(max-width:600px){.portal #portal :is(button,summary){min-height:44px}.portal #portal .v30-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal #portal .v30-nav-group{max-width:100%}.portal #portal :is(.v30-centre-banner,.v30-tool-panel){scroll-margin-top:16px}}
+
+/* V31 visual refresh: presentation only, no changes to access or stored data. */
+.portal #portal .v30-daily-dashboard,.portal #portal .v30-tool-panel{box-shadow:none}
+.portal #portal .v30-challenge-hero,.portal #portal .v30-studio-intro,.portal #portal .v30-centre-banner{padding:18px 22px;margin:10px 0 16px;min-height:0;background:linear-gradient(90deg,#10291ff5 15%,#10291f80 70%),url('./v30-botanical-art.svg') center right/cover;color:#f8f2e5;border:1px solid #c4a66b70}
+.portal #portal .v30-challenge-hero h3,.portal #portal .v30-studio-intro h3,.portal #portal .v30-centre-banner h2{font-size:clamp(22px,3vw,32px);margin:5px 0}
+.portal #portal .v30-challenge-hero p,.portal #portal .v30-studio-intro p,.portal #portal .v30-centre-banner p{margin:5px 0;color:#e1e9dd}
+.portal #portal .v30-daily-dashboard .v30-challenge-hero{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:4px 12px}
+.portal #portal .v30-daily-dashboard .v30-challenge-hero>:not(.v30-daily-ring){grid-column:1}
+.portal #portal .v30-daily-ring{grid-column:2;grid-row:1/4;width:86px;margin:0;padding:5px}
+.portal #portal .v30-daily-ring strong{font-size:24px}
+.portal #portal .v30-daily-ring small{font-size:9px}
+.portal #portal .v30-daily-dashboard .v30-challenge-catalog{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.portal #portal .v30-daily-dashboard .v30-challenge-tile{padding:12px;min-height:0;border-radius:12px}
+.portal #portal .v30-daily-dashboard .v30-challenge-tile h4,.portal #portal .v30-daily-dashboard .v30-challenge-tile p{margin:4px 0}
+.portal #portal .v30-daily-dashboard .v30-daily-mission>span{font-size:24px;color:var(--gold)}
+.portal #portal .v30-centre-grid a,.portal #portal .v30-daily-dashboard .v30-sanctuary-shortcut{background:linear-gradient(135deg,#e7ce96,#bfa063);color:#15291e;border:1px solid #d9bd80;font-weight:700;box-shadow:0 4px 10px #0003;text-decoration:none;border-radius:12px;min-height:44px;padding:12px}
+.portal #portal .v30-centre-grid a span{color:#263d2e}
+.portal #portal .v30-journey-map{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,26%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;padding:8px 0 14px;background:none}
+.portal #portal .v30-journey-map:before{display:none}
+.portal #portal .v30-journey-stop{width:auto;justify-self:stretch;scroll-snap-align:start;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.portal #portal .v30-journey-stop:before,.portal #portal .v30-vision-tile[data-category]:before{content:"";display:block;width:100%;height:82px;border-radius:9px;background:url('./v30-botanical-art.svg') center/cover}
+.portal #portal .v30-journey-stop:nth-child(2n):before{background-position:right}
+.portal #portal .v30-journey-stop h4,.portal #portal .v30-journey-stop p{margin:2px 0}
+.portal #portal .v30-journey-stop a,.portal #portal .v30-journey-stop button{margin-top:auto;display:inline-block;padding:8px 10px;border-radius:8px;background:#d9bd80;color:#10291f;text-decoration:none;font-weight:600}
+.portal #portal .v30-vision-tile[data-category]{padding:12px}
+.portal #portal .v30-vision-tile[data-category=fitness]:before{filter:hue-rotate(35deg)}
+.portal #portal .v30-vision-tile[data-category=career]:before{filter:hue-rotate(65deg)}
+.portal #portal .v30-ritual-row{padding:10px;margin:6px 0;gap:8px}
+.portal #portal .v30-ritual-row.is-complete{background:#c4a66b18}
+.portal #portal .v30-ritual-row.is-complete strong:before{content:"✓ ";color:var(--gold)}
+.portal #portal .v30-studio-actions{gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.portal #portal button.v30-studio-action{min-height:88px;padding:12px;background:#10291fe8;color:#f8f2e5;border-color:#c4a66b70}
+.portal #portal button.v30-studio-action span{color:#c4d3c8}
+.portal #portal .v30-tool-panel>summary{background:#c4a66b12;border:1px solid #c4a66b40;border-radius:12px}
+.portal #portal .v30-tool-panel[open]>summary{border-radius:12px 12px 0 0}
+.portal #portal .v30-centre-grid a:hover,.portal #portal .v30-journey-stop:hover,.portal #portal .v30-vision-tile:hover{transform:translateY(-2px);transition:transform .18s ease}
+@media(max-width:600px){.portal #portal .v30-daily-dashboard .v30-challenge-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.portal #portal .v30-journey-map{grid-auto-columns:78%}.portal #portal .v30-studio-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.portal #portal .v30-challenge-hero,.portal #portal .v30-studio-intro,.portal #portal .v30-centre-banner{padding:14px}.portal #portal .v30-daily-dashboard .v30-challenge-hero{grid-template-columns:minmax(0,1fr) 76px}.portal #portal .v30-daily-ring{width:72px}}
+@media(prefers-reduced-motion:reduce){.portal #portal .v30-centre-grid a,.portal #portal .v30-journey-stop,.portal #portal .v30-vision-tile{transform:none!important;transition:none!important}}
