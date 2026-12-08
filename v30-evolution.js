@@ -63,13 +63,25 @@
   }
   const labels = {
     admin: ['Members', 'Classes', 'Library', 'Access codes', 'Client CRM', 'Appointments'],
-    trainer: ['Clients', 'Programmes'],
+    trainer: ['Clients', 'Client workspace', 'Programmes'],
     coaching: ['Clients', 'Messages', 'Programmes']
   }[experience];
   const sections = screens.map((section, index) => {
     section.id ||= 'studio-' + labels[index].toLowerCase().replaceAll(' ', '-');
     return {id: section.id, label: labels[index], nodes: [section]};
   });
+  if (experience === 'admin') {
+    const shortcuts = document.createElement('div');
+    shortcuts.className = 'admin-shortcuts';
+    for (const screen of sections) {
+      const link = document.createElement('a');
+      link.href = '#' + screen.id;
+      link.textContent = screen.label;
+      shortcuts.append(link);
+    }
+    studio.prepend(shortcuts);
+    overview.unshift(shortcuts);
+  }
   if (experience === 'admin') sections.unshift({id: 'studio-overview', label: 'Overview', nodes: overview});
   const links = sections.map(({id, label}) => {
     const link = document.createElement('a');
