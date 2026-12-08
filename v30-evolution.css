@@ -288,3 +288,38 @@ body[data-experience="member"] .evolve-centre-menu { display: contents; }
     padding-inline: .8rem;
   }
 }
+
+/* Photography, compact tools and activity labels across the portals. */
+body[data-experience="member"] .v30-centre-banner {
+  --centre-photo: var(--evolve-woods);
+  background:linear-gradient(90deg,#10372cf5 8%,#123e33c9 57%,#102d254d),var(--centre-photo) center 44%/cover;
+  padding:clamp(.95rem,3vw,1.8rem);color:#fffaf1;
+}
+body[data-experience="member"] .v30-centre-banner:is([data-centre="fitness"],[data-centre="assignedTraining"],[data-centre="bookings"]){--centre-photo:var(--evolve-motion)}
+body[data-experience="member"] .v30-centre-banner[data-centre="nutrition"]{--centre-photo:var(--evolve-food)}
+body[data-experience="member"] .v30-centre-banner :is(h2,p,small){color:inherit}
+body[data-experience="member"] .v30-centre-banner small {color:#f4d591}
+body[data-experience="member"] .v30-journey-map{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:.35rem .25rem .8rem}
+body[data-experience="member"] .v30-journey-stop{flex:0 0 clamp(10.5rem,22vw,14rem);scroll-snap-align:start}
+body[data-experience="member"] .v31-personal-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.55rem}
+body[data-experience="member"] .v31-personal-tile{background:linear-gradient(135deg,#27654d,#113e32);color:#fff4d8;border:1px solid #85a68c;text-align:left;padding:.85rem 1rem;border-radius:.8rem;min-height:3.5rem}
+body[data-experience="member"] .v31-personal-tile[aria-expanded="true"]{box-shadow:inset 0 -3px #efcb80}
+.v30-calendar-day .event-caption{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem}
+.v30-life-calendar{grid-template-columns:repeat(7,minmax(0,1fr))}
+.v30-calendar-day{min-width:0}
+.shop-item-art{display:grid;place-items:center;min-height:3rem;font-size:2.1rem;background:radial-gradient(ellipse,#b6ce8f44,transparent 70%)}
+body[data-experience="trainer"] main>.hero,body[data-experience="admin"] main>.hero{background:linear-gradient(90deg,#123428f5,#123428b5 60%,#12342840),var(--evolve-motion) center 46%/cover}
+body[data-experience="admin"] main>.hero{background-image:linear-gradient(90deg,#123428f5,#123428ba 60%,#12342840),var(--evolve-woods)}
+body[data-experience] .evolve-workspace-nav a[aria-current]{background:#e6c889;color:#12271c}
+@media(prefers-reduced-motion:no-preference){
+ body[data-experience] :is(.v31-personal-tile,.evolve-workspace-nav a,.membership-actions button){transition:transform .16s ease,box-shadow .16s ease}
+ body[data-experience] :is(.v31-personal-tile,.evolve-workspace-nav a,.membership-actions button):hover{transform:translateY(-2px)}
+}
+.portal-tool-body{display:grid;gap:.65rem;padding:1rem}
+.portal-tool-body>button{justify-self:start}
+.portal-tool-body article{padding:.65rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.portal-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem}
+.portal-gallery article strong{display:block}.portal-gallery :is(img,video){display:block;width:100%;max-height:18rem;object-fit:contain}
+.admin-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.65rem;margin-block:.8rem}
+.admin-shortcuts a{display:flex;align-items:end;min-height:5rem;padding:1rem;background:linear-gradient(130deg,#205444,#153527);border:1px solid #749b84;color:#fff5df;border-radius:.75rem;text-decoration:none;font-weight:650}
+.admin-shortcuts a:nth-child(3n){background:linear-gradient(130deg,#364439,#23382f)}
