@@ -1,4 +1,5 @@
-import {loadMemberBookings,mountToday} from "./v31-today.js";
+import {mountWeekTools} from "./v32-week.js";
+import {loadMemberBookings,mountToday} from "./v31-today.js?v=32";
 import {mediaArtwork} from "./v30-media-art.mjs";
 
 const $=id=>document.getElementById(id),status=m=>$("status").textContent=m;
@@ -141,6 +142,8 @@ const planner=$("plannerForm"),pd=$("plannerDate"),ps=$("plannerStatus"),pb=plan
 async function loadPlan(){const seq=++revision,date=pd.value;pb.disabled=true;keys.forEach(k=>planner.elements[k].value="");ps.textContent="Loading daily plan…";if(!date){ps.textContent="Choose a date.";return}try{const {data,error}=await sb.from("evolve_client_planner").select(keys.join(",")).eq("user_id",user.id).eq("day",date).maybeSingle();if(seq!==revision)return;if(error)throw error;keys.forEach(k=>planner.elements[k].value=data?.[k]||"");pb.disabled=false;ps.textContent="Ready to plan."}catch{if(seq===revision)ps.textContent="Planner storage is not available yet. Existing profile and habit tracking are unaffected."}}
 pd.onchange=loadPlan;planner.onsubmit=async e=>{e.preventDefault();const date=pd.value,seq=revision;pb.disabled=true;pd.disabled=true;try{const row={user_id:user.id,day:date,...Object.fromEntries(keys.map(k=>[k,planner.elements[k].value]))};const {error}=await sb.from("evolve_client_planner").upsert(row,{onConflict:"user_id,day"});if(error)throw error;ps.textContent="Daily plan saved."}catch{ps.textContent="Unable to save your plan. Please try again."}finally{pd.disabled=false;if(seq===revision)pb.disabled=false}};
 window.v30PlannerApi={
+ move:async(id,day)=>{const {error}=await sb.from("evolve_personal_events").update({day}).eq("user_id",user.id).eq("id",id);if(error)throw error},
+ addWeek:async items=>{const {error}=await sb.from("evolve_personal_events").insert(items.map(item=>({...item,user_id:user.id,completed:false})));if(error)throw error},
  bookings:()=>loadMemberBookings(sb,user.id),
  load:async(from,to)=>{const {data,error}=await sb.from("evolve_personal_events").select("id,title,day,start_time,category,completed").eq("user_id",user.id).gte("day",from).lte("day",to).order("day").order("start_time");if(error)throw error;return data||[]},
  add:async item=>{const {error}=await sb.from("evolve_personal_events").insert({user_id:user.id,title:item.title,day:item.day,start_time:item.start_time||null,category:item.category,completed:false});if(error)throw error},
@@ -149,6 +152,7 @@ window.v30PlannerApi={
 };
 window.dispatchEvent(new Event("v30-planner-ready"));
 mountToday(sb,user.id,window.v30PlannerApi);
+mountWeekTools(window.v30PlannerApi,user.id);
 window.v30NutritionTargetApi={
  load:async()=>{const {data,error}=await sb.from("evolve_food_goals").select("age_years,weight_kg,height_cm,sex_equation,ree_kcal,ree_source,activity_level,goal_type,kcal,protein,carbs,fat").eq("user_id",user.id).maybeSingle();if(error)throw error;return data},
  save:async t=>{const row={user_id:user.id,age_years:t.age_years,weight_kg:t.weight_kg,height_cm:t.height_cm,sex_equation:t.sex_equation,ree_kcal:t.ree_kcal,ree_source:t.ree_source,activity_level:t.activity_level,goal_type:t.goal_type,kcal:t.kcal,protein:t.protein,carbs:t.carbs,fat:t.fat,updated_at:new Date().toISOString()};const {error}=await sb.from("evolve_food_goals").upsert(row,{onConflict:"user_id"});if(error)throw error}
