@@ -1,4 +1,4 @@
-import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=56";
+import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=57";
 import {rewardExpansion} from "./v43-sanctuary-catalog.js";
 import {mountWellnessMilestones} from "./v39-wellness-milestones.js?v=45";
 import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=45";

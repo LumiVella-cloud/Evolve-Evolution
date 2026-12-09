@@ -1,4 +1,4 @@
-import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=56";
+import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=57";
 import {shopExpansion,collections} from "./v43-sanctuary-catalog.js";
 import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=45";
 const catalog=[["butterfly","Butterfly decoration",50,4],["flower","Golden flower",75,5],["bench","Garden bench",150,6],["bed","Companion bed",200,7],["fountain","Garden fountain",350,8],["cottage","Companion cottage",750,9],["tree","Enchanted golden tree",1000,10],["windchime","Bamboo wind chime",60],["pond","Lotus pond",125],["greenhouse","Garden greenhouse",275],["gazebo","Moonlit gazebo",500],["waterfall","Crystal waterfall",900], ...shopExpansion.map(([id,name,cost,,collection])=>[id,name,cost,null,collection])].sort((a,b)=>a[2]-b[2]);
