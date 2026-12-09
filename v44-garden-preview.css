@@ -1,0 +1,22 @@
+#sanctuary .v30-garden-scene { position:relative; }
+.v44-garden-preview {
+ position:absolute; z-index:8; inset:auto 4% 6%; width:fit-content; max-width:92%;
+ display:grid; grid-template-columns:auto 1fr; align-items:center; gap:.35rem .65rem;
+ border:1px solid #d9bd82; border-radius:.85rem; padding:.45rem .6rem;
+ background:#10271ff5; color:#fff3d3; box-shadow:0 6px 24px #07130e99;
+}
+#sanctuary .v44-garden-preview > :is(.v30-sanctuary-item-art,.v43-trophy-art) {
+ grid-row:span 2; display:grid; place-items:center; width:clamp(3rem,11vw,5rem);
+ min-height:0; height:auto; aspect-ratio:1; margin:0; border-radius:.6rem;
+}
+.v44-garden-preview .v34-collectible-icon { font-size:clamp(1.6rem,6vw,3rem); }
+.v44-preview-caption { display:grid; min-width:0; overflow-wrap:anywhere; }
+.v44-preview-caption small { color:#e0cba4; }
+#sanctuary .v44-garden-preview button { justify-self:start; margin:0; }
+.v44-garden-preview .v43-trophy-medal { width:2rem;height:2rem;font-size:1.2rem; }
+.v44-garden-preview [data-colour=sage] { --medal-light:#ddf4ba; --medal-dark:#678551; --medal-glow:#3a604c; }
+.v44-garden-preview [data-colour=gold] { --medal-light:#ffe7a1; --medal-dark:#a3652b; --medal-glow:#6a522e; }
+.v44-garden-preview [data-colour=sky] { --medal-light:#d3efff; --medal-dark:#467f9b; --medal-glow:#2e546b; }
+.v44-garden-preview [data-colour=rose] { --medal-light:#ffdced; --medal-dark:#a65c78; --medal-glow:#683d53; }
+.v44-garden-preview [data-colour=emerald] { --medal-light:#d8ffe0; --medal-dark:#2b7c62; --medal-glow:#245d4c; }
+.v44-garden-preview [data-colour=violet] { --medal-light:#eedcff; --medal-dark:#73529b; --medal-glow:#53456f; }

@@ -1,3 +1,4 @@
+import {gardenPreviewButton} from "./v44-garden-preview.js";
 const trophies=[
  {name:"First steps",xp:10,label:"10 XP",symbol:"✦",colour:"sage"},
  {name:"Golden beginnings",xp:50,label:"50 XP",symbol:"☀",colour:"gold"},
@@ -29,11 +30,12 @@ export function mountAchievements(root){
    card.dataset.earned=String(earned);
    card.dataset.colour=trophy.colour;
    const art=element("div","v43-trophy-art");
+   art.dataset.colour=trophy.colour;
    art.setAttribute("aria-hidden","true");
    const medal=element("span","v43-trophy-medal",trophy.symbol);
    art.append(medal);
    card.append(art,element("strong","",trophy.name),
-    element("small","",trophy.label),element("small","v43-trophy-status",earned?"Earned":"Locked"));
+    element("small","",trophy.label),element("small","v43-trophy-status",earned?"Earned":"Locked"),gardenPreviewButton(root,trophy.name,art));
    list.append(card);
   }
   summary.textContent=earnedCount+" of "+trophies.length+" trophies earned";
