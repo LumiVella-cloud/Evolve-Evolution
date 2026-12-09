@@ -186,3 +186,67 @@ body[data-experience="member"] #portal .v30-daily-mission:focus-within {
     transform: none;
   }
 }
+
+
+/* Today dashboard: reduce empty space and clarify daily actions. */
+body[data-experience="member"] #overview > .grid {
+  align-items: start;
+  gap: clamp(12px, 2vw, 22px);
+}
+
+body[data-experience="member"] #overview > .grid > .card {
+  min-width: 0;
+  align-self: start;
+}
+
+body[data-experience="member"] #overview #habits label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  margin: .45rem 0;
+  padding: .4rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: linear-gradient(110deg, #ffffff08, transparent 75%), var(--panel);
+  transition: border-color .18s ease, background .18s ease;
+}
+
+body[data-experience="member"] #overview #habits label:has(input:checked) {
+  border-color: var(--gold);
+  background: linear-gradient(110deg, #dfbf7622, transparent 85%), var(--panel);
+}
+
+body[data-experience="member"] #overview #goal + a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: .5rem;
+  padding: .6rem 1rem;
+  border: 1px solid #d9bd80;
+  border-radius: .75rem;
+  background: linear-gradient(135deg, #e7ce96, #bfa063);
+  color: #15291e;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+body[data-experience="member"] #overview #goal + a:hover,
+body[data-experience="member"] #overview #goal + a:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #0003;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-experience="member"] #overview #habits label,
+  body[data-experience="member"] #overview #goal + a {
+    transition: none;
+  }
+
+  body[data-experience="member"] #overview #goal + a:hover,
+  body[data-experience="member"] #overview #goal + a:focus-visible {
+    transform: none;
+  }
+}
