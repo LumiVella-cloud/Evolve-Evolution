@@ -1,0 +1,1 @@
+alter table public.evolve_online_group_classes alter column join_url drop not null;
