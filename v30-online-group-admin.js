@@ -8,7 +8,7 @@ export async function mountOnlineGroupAdmin(sb,trainers){
  if(!form.dataset.bound){form.dataset.bound="1";form.addEventListener("submit",async e=>{
   e.preventDefault();const f=form.elements,button=form.querySelector('button[type="submit"]');button.disabled=true;status.textContent="Saving class…";
   try{const price=Math.round(Number(f.price_rands.value)*100);if(!Number.isFinite(price)||price<100)throw Error("Enter a class price of at least R1.");
-   await result(sb.from("evolve_online_group_classes").insert({title:f.title.value.trim(),description:f.description.value.trim(),trainer_id:f.trainer_id.value,trainer_name:f.trainer_name.value.trim(),starts_at:new Date(f.starts_at.value).toISOString(),duration_minutes:Number(f.duration_minutes.value),capacity:Number(f.capacity.value),price_cents:price,payment_url:f.payment_url.value.trim(),platform:f.platform.value,join_url:f.join_url.value.trim(),active:true}));
+   await result(sb.from("evolve_online_group_classes").insert({title:f.title.value.trim(),description:f.description.value.trim(),trainer_id:f.trainer_id.value,trainer_name:f.trainer_name.value.trim(),starts_at:new Date(f.starts_at.value+"+02:00").toISOString(),duration_minutes:Number(f.duration_minutes.value),capacity:Number(f.capacity.value),price_cents:price,payment_url:f.payment_url.value.trim(),platform:f.platform.value,join_url:f.join_url.value.trim()||null,active:true}));
    form.reset();status.textContent="Online group class published.";await refresh();
   }catch(error){status.textContent=error.message||"Class could not be saved."}finally{button.disabled=false}
  })}
@@ -23,10 +23,33 @@ export async function mountOnlineGroupAdmin(sb,trainers){
    if(!classes.length)sessionsEl.textContent="No online group classes have been uploaded.";
    for(const x of classes){
     const row=document.createElement("article");row.className="exercise-row";
-    const info=document.createElement("span");info.textContent=x.title+" · "+x.trainer_name+" ("+(trainerById.get(x.trainer_id)||"trainer account")+ ") · "+new Date(x.starts_at).toLocaleString()+" · "+x.duration_minutes+" min · "+x.capacity+" places · "+new Intl.NumberFormat(undefined,{style:"currency",currency:"ZAR"}).format(x.price_cents/100)+" · "+(x.platform==="zoom"?"Zoom":"WhatsApp video")+" · "+(x.active?"Published":"Unpublished");
+    const info=document.createElement("span");info.textContent=x.title+" · "+x.trainer_name+" ("+(trainerById.get(x.trainer_id)||"trainer account")+ ") · "+new Date(x.starts_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})+" SAST"+" · "+x.duration_minutes+" min · "+x.capacity+" places · "+new Intl.NumberFormat(undefined,{style:"currency",currency:"ZAR"}).format(x.price_cents/100)+" · "+(x.platform==="zoom"?"Zoom":"WhatsApp video")+" · "+(x.active?"Published":"Unpublished");
     const pay=document.createElement("a");pay.href=x.payment_url;pay.target="_blank";pay.rel="noopener noreferrer";pay.textContent="Paystack link";pay.className="outline";
     const toggle=document.createElement("button");toggle.type="button";toggle.className="outline";toggle.textContent=x.active?"Unpublish":"Publish";toggle.onclick=async()=>{toggle.disabled=true;try{await result(sb.from("evolve_online_group_classes").update({active:!x.active}).eq("id",x.id));await refresh()}catch(e){status.textContent=e.message||"Could not update class."}finally{toggle.disabled=false}};
-    row.append(info,pay,toggle);sessionsEl.append(row);
+    const linkForm=document.createElement("form");
+    const label=document.createElement("label");
+    label.textContent="Joining link";
+    const linkInput=document.createElement("input");
+    linkInput.type="url";
+    linkInput.value=x.join_url||"";
+    linkInput.placeholder="Link pending";
+    label.append(linkInput);
+    const save=document.createElement("button");
+    save.type="submit";
+    save.className="outline";
+    save.textContent="Save joining link";
+    linkForm.append(label,save);
+    linkForm.onsubmit=async event=>{
+     event.preventDefault();
+     save.disabled=true;
+     try{
+      await result(sb.from("evolve_online_group_classes").update({join_url:linkInput.value.trim()||null}).eq("id",x.id));
+      status.textContent="Joining link updated.";
+      await refresh();
+     }catch(error){status.textContent=error.message||"Could not save joining link."}
+     finally{save.disabled=false}
+    };
+    row.append(info,pay,toggle,linkForm);sessionsEl.append(row);
    }
    if(!bookings.length)bookingsEl.textContent="No payment requests yet.";
    for(const b of bookings){
@@ -40,8 +63,8 @@ export async function mountOnlineGroupAdmin(sb,trainers){
      const confirm=document.createElement("button");confirm.type="button";confirm.textContent="Confirm paid & book";confirm.onclick=async()=>{if(!window.confirm("Confirm only after checking this payment in Paystack."))return;confirm.disabled=true;try{await result(sb.rpc("evolve_admin_confirm_online_group_payment",{p_booking:b.id}));status.textContent="Payment confirmed and class place booked.";await refresh()}catch(e){status.textContent=e.message||"Could not confirm payment."}finally{confirm.disabled=false}};
      const cancel=document.createElement("button");cancel.type="button";cancel.className="outline";cancel.textContent="Cancel request";cancel.onclick=async()=>{if(!window.confirm("Cancel this pending payment request?"))return;cancel.disabled=true;try{await result(sb.rpc("evolve_admin_cancel_online_group_request",{p_booking:b.id}));await refresh()}catch(e){status.textContent=e.message||"Could not cancel request."}finally{cancel.disabled=false}};
      row.append(confirm,cancel);
-    }else if(b.status==="booked"&&b.payment_status==="paid"){
-     const message=document.createElement("a");message.className="outline";message.target="_blank";message.rel="noopener noreferrer";message.textContent="Send class link on WhatsApp";const digits=b.phone.replace(/\D/g,"");const body="Your payment is confirmed for "+session.title+" on "+new Date(session.starts_at).toLocaleString()+". Join using this "+(session.platform==="zoom"?"Zoom":"WhatsApp video")+" link: "+session.join_url;message.href="https://wa.me/"+digits+"?text="+encodeURIComponent(body);row.append(message);
+    }else if(b.status==="booked"&&b.payment_status==="paid"&&session.join_url){
+     const message=document.createElement("a");message.className="outline";message.target="_blank";message.rel="noopener noreferrer";message.textContent="Send class link on WhatsApp";const digits=b.phone.replace(/\D/g,"");const body="Your payment is confirmed for "+session.title+" on "+new Date(session.starts_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})+" SAST"+". Join using this "+(session.platform==="zoom"?"Zoom":"WhatsApp video")+" link: "+session.join_url;message.href="https://wa.me/"+digits+"?text="+encodeURIComponent(body);row.append(message);
     }
     bookingsEl.append(row);
    }
