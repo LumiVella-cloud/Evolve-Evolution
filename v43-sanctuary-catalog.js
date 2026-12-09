@@ -32,84 +32,84 @@ export const rewardExpansion=[
     "fern",
     "Silver fern",
     110,
-    "shell",
+    "leaf",
     "botanical"
   ],
   [
     "shell",
     "Pearl shell",
     125,
-    "bird",
+    "shell",
     "lagoon"
   ],
   [
     "robin",
     "Garden robin",
     175,
-    "leaf",
+    "bird",
     "woodland"
   ],
   [
     "ivy",
     "Ivy wreath",
     225,
-    "moon",
+    "leaf",
     "botanical"
   ],
   [
     "opal",
     "Opal moon",
     250,
-    "fox",
+    "moon",
     "celestial"
   ],
   [
     "fox",
     "Woodland fox",
     300,
-    "flower",
+    "fox",
     "woodland"
   ],
   [
     "orchid",
     "Midnight orchid",
     375,
-    "star",
+    "flower",
     "botanical"
   ],
   [
     "comet",
     "Golden comet",
     425,
-    "stag",
+    "star",
     "celestial"
   ],
   [
     "stag",
     "Silver stag",
     550,
-    "lantern",
+    "stag",
     "woodland"
   ],
   [
     "aurora",
     "Aurora lantern",
     600,
-    "bird",
+    "lantern",
     "celestial"
   ],
   [
     "swan",
     "Crystal swan",
     650,
-    "tree",
+    "bird",
     "lagoon"
   ],
   [
     "willow",
     "Wishing willow",
     850,
-    "mushroom",
+    "tree",
     "woodland"
   ]
 ];
@@ -118,91 +118,91 @@ export const shopExpansion=[
     "mushroom",
     "Mushroom patch",
     35,
-    "stone",
+    "mushroom",
     "woodland"
   ],
   [
     "pebbles",
     "River pebbles",
     45,
-    "bee",
+    "stone",
     "lagoon"
   ],
   [
     "bee",
     "Bee hotel",
     85,
-    "pool",
+    "bee",
     "botanical"
   ],
   [
     "birdbath",
     "Bird bath",
     110,
-    "planter",
+    "pool",
     "woodland"
   ],
   [
     "herbbox",
     "Herb planter",
     135,
-    "stone",
+    "planter",
     "botanical"
   ],
   [
     "stepping",
     "Stepping stones",
     165,
-    "swing",
+    "stone",
     "lagoon"
   ],
   [
     "swing",
     "Garden swing",
     225,
-    "bridge",
+    "swing",
     "woodland"
   ],
   [
     "bridge",
     "Woodland bridge",
     300,
-    "moon",
+    "bridge",
     "woodland"
   ],
   [
     "moonpool",
     "Moon pool",
     400,
-    "arch",
+    "moon",
     "celestial"
   ],
   [
     "pergola",
     "Rose pergola",
     450,
-    "tower",
+    "arch",
     "botanical"
   ],
   [
     "observatory",
     "Stargazer tower",
     600,
-    "pool",
+    "tower",
     "celestial"
   ],
   [
     "pavilion",
     "Water garden pavilion",
     800,
-    "palace",
+    "pool",
     "lagoon"
   ],
   [
     "palace",
     "Crystal garden palace",
     1200,
-    undefined,
+    "palace",
     "celestial"
   ]
 ];
