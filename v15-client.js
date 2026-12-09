@@ -13,7 +13,7 @@ const sb=createClient("https://hcatisdfrdnbnsjfgycm.supabase.co","sb_publishable
 const {data:{user},error}=await sb.auth.getUser();
 if(error||!user||!user.email_confirmed_at){$("gate").hidden=false;status("A verified member account is required.");}
 else{
-$("portal").hidden=false;$("logout").hidden=false;$("email").textContent=user.email||"";$("welcome").textContent="Welcome to your evolution.";
+$("portal").hidden=false;$("logout").hidden=false;$("email").textContent=user.app_metadata?.managed_member?(user.app_metadata.member_profile_type==="me"?"M.E member":"Evolve–Evolution member")+" · "+user.app_metadata.member_username:user.email||"";$("welcome").textContent="Welcome to your evolution.";
 $("logout").onclick=async()=>{const {error}=await sb.auth.signOut();if(error)status("Sign out failed. Try again.");else location.replace("./index.html")};
 sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||!session||(session.user.id!==user.id)){$("portal").replaceChildren();$("portal").hidden=true;location.replace("./index.html")}});
 const passwordForm = $("changePassword");
