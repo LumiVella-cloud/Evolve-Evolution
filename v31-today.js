@@ -41,7 +41,7 @@ export function mountToday(sb,userId,planner) {
   const root=document.getElementById("myTodayCards");
   function card(title,action,href) {
     const article=document.createElement("article");
-    article.className="card";
+    article.className=title==="Next session"?"card today-feature":"card";
     const heading=document.createElement("h3");
     heading.textContent=title;
     const detail=document.createElement("p");

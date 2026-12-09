@@ -1,7 +1,8 @@
-import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=59";
-import {rewardExpansion} from "./v43-sanctuary-catalog.js";
-import {mountWellnessMilestones} from "./v39-wellness-milestones.js?v=45";
-import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=59";
+import {sanctuaryArt} from "./v60-sanctuary-art.js";
+import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=60";
+import {rewardExpansion} from "./v43-sanctuary-catalog.js?v=60";
+import {mountWellnessMilestones} from "./v39-wellness-milestones.js?v=60";
+import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=60";
 const artPositions={bow:"0% 0%",lantern:"33.333% 0%",crown:"66.667% 0%",stars:"100% 0%"};
 export const rewards=[{id:"bow",name:"Golden bow",xp:50},{id:"crown",name:"Royal crown",xp:200},{id:"lantern",name:"Garden lantern",xp:100},{id:"stars",name:"Starlight garden",xp:350},
   {id:"seedling",name:"Jade seedling",xp:75},
@@ -17,7 +18,7 @@ if(sb&&user)sb.from("evolve_me_course_awards").select("course_title").eq("member
     tile.className="v30-sanctuary-item-card";
     const art=document.createElement("span");
     art.className="v30-sanctuary-item-art v34-collectible-icon";
-    art.textContent="🏅";
+    art.append(sanctuaryArt("medal"));
     art.setAttribute("aria-hidden","true");
     const title=document.createElement("strong");
     title.textContent=award.course_title;
