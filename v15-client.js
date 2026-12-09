@@ -144,6 +144,10 @@ Promise.all([loadPrivate(),loadPrivateSlots()]);
 const planner=$("plannerForm"),pd=$("plannerDate"),ps=$("plannerStatus"),pb=planner.querySelector("button"),keys=["intention","movement_plan","meal_plan","reflection"];let revision=0;pd.value=day;
 async function loadPlan(){const seq=++revision,date=pd.value;pb.disabled=true;keys.forEach(k=>planner.elements[k].value="");ps.textContent="Loading daily plan…";if(!date){ps.textContent="Choose a date.";return}try{const {data,error}=await sb.from("evolve_client_planner").select(keys.join(",")).eq("user_id",user.id).eq("day",date).maybeSingle();if(seq!==revision)return;if(error)throw error;keys.forEach(k=>planner.elements[k].value=data?.[k]||"");pb.disabled=false;ps.textContent="Ready to plan."}catch{if(seq===revision)ps.textContent="Planner storage is not available yet. Existing profile and habit tracking are unaffected."}}
 pd.onchange=loadPlan;planner.onsubmit=async e=>{e.preventDefault();const date=pd.value,seq=revision;pb.disabled=true;pd.disabled=true;try{const row={user_id:user.id,day:date,...Object.fromEntries(keys.map(k=>[k,planner.elements[k].value]))};const {error}=await sb.from("evolve_client_planner").upsert(row,{onConflict:"user_id,day"});if(error)throw error;ps.textContent="Daily plan saved."}catch{ps.textContent="Unable to save your plan. Please try again."}finally{pd.disabled=false;if(seq===revision)pb.disabled=false}};
+if(lastWellnessAccess)void (async()=>{
+ const {data,error}=await sb.from("evolve_published_recipes").select("title,meal_type,preference,ingredients,instructions").eq("published",true).order("created_at",{ascending:false}).limit(200);
+ if(!error){window.v52PublishedRecipes=data;window.dispatchEvent(new Event("published-recipes-ready"));}
+})().catch(()=>{});
 window.v30PlannerApi={
  move:async(id,day)=>{const {error}=await sb.from("evolve_personal_events").update({day}).eq("user_id",user.id).eq("id",id);if(error)throw error},
  addWeek:async items=>{const {error}=await sb.from("evolve_personal_events").insert(items.map(item=>({...item,user_id:user.id,completed:false})));if(error)throw error},
