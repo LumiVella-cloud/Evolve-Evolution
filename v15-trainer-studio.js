@@ -1,5 +1,5 @@
 import {mountTrainerTools} from "./portal-tools.mjs";
-import {mountProviderSchedule} from "./v30-provider-schedule.js";
+import {mountProviderSchedule} from "./v30-provider-schedule.js?v=36";
 
 import {movementLibrary} from "./movement-library.mjs";
 const $=id=>document.getElementById(id),status=m=>$("status").textContent=m,form=$("programme"),sel=$("client");let sb,user,editing=null,busy=false,ready=false,seq=0;const gatePanel=$("gate"),studioPanel=$("studio");
