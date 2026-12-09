@@ -80,7 +80,6 @@ form.addEventListener("submit",async event=>{
  catch{status.textContent="Your targets could not be saved. Please try again."}
  finally{busy=false;form.querySelector('button[type="submit"]').disabled=false}
 });
-document.addEventListener("v30-planner-ready",()=>{}); // planner readiness is unrelated; keep modules independent
 document.addEventListener("v30-food-diary-totals",event=>{if(event.detail?.macros){lastFoodLog=event.detail;renderProgress(lastFoodLog)}});
 window.addEventListener("v30-nutrition-targets-ready",loadSaved);
 if(window.v30NutritionTargetApi)loadSaved();
