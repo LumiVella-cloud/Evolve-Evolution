@@ -27,7 +27,7 @@ export function mountTrainerConversation(sb, user, root) {
   let assignments = [];
   let busy = false;
 
-  function messageCard(trainerId, rows) {
+  function messageCard(trainerId) {
     const conversation = document.createElement("div");
     conversation.className = "trainer-conversation";
     conversation.style.borderTop = "1px solid var(--line)";
@@ -45,34 +45,6 @@ export function mountTrainerConversation(sb, user, root) {
     thread.style.padding = "12px";
     thread.style.border = "1px solid var(--line)";
     thread.style.borderRadius = "10px";
-
-    if (!rows.length) {
-      const empty = document.createElement("p");
-      empty.textContent = "No messages yet. Send your trainer a message below.";
-      thread.append(empty);
-    }
-
-    for (const row of rows) {
-      const article = document.createElement("article");
-      article.style.padding = "10px 0";
-      article.style.borderBottom = "1px solid var(--line)";
-
-      const meta = document.createElement("p");
-      meta.style.margin = "0 0 4px";
-      const sender = document.createElement("strong");
-      sender.textContent = row.sender_id === user.id ? "You" : "Your trainer";
-      const time = document.createElement("small");
-      const sentAt = new Date(row.created_at);
-      time.textContent = Number.isNaN(sentAt.getTime()) ? "" : " · " + sentAt.toLocaleString();
-      meta.append(sender, time);
-
-      const body = document.createElement("p");
-      body.style.margin = "0";
-      body.style.whiteSpace = "pre-wrap";
-      body.textContent = row.body;
-      article.append(meta, body);
-      thread.append(article);
-    }
 
     const form = document.createElement("form");
     form.className = "trainer-message-form";
@@ -216,7 +188,7 @@ export function mountTrainerConversation(sb, user, root) {
       }
 
       for (const assignment of assignments) {
-        const conversation = messageCard(assignment.trainer_id, []);
+        const conversation = messageCard(assignment.trainer_id);
         conversations.append(conversation);
         await loadConversation(assignment.trainer_id, conversation);
       }
