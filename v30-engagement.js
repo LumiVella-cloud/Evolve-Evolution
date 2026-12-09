@@ -1,11 +1,11 @@
-import {mountSanctuaryRewards} from "./v30-sanctuary-rewards.js?v=44";
+import {mountSanctuaryRewards} from "./v30-sanctuary-rewards.js?v=45";
 import {mountSanctuaryAdventures} from "./v30-sanctuary-adventures.js";
 import {mountWorlds} from "./v30-sanctuary-worlds.js";
-import {mountAchievements} from "./v30-sanctuary-achievements.js?v=44";
+import {mountAchievements} from "./v30-sanctuary-achievements.js?v=45";
 import {mountCoinWallet} from "./v30-sanctuary-coins.js";
-import {mountSanctuaryShop} from "./v30-sanctuary-shop.js?v=44";
+import {mountSanctuaryShop} from "./v30-sanctuary-shop.js?v=45";
 import {mountDiscoveries} from "./v30-sanctuary-discoveries.js";
-import {createGarden} from "./v30-garden.js";
+import {createGarden} from "./v30-garden.js?v=45";
 import {mountSanctuaryActivity} from "./v30-sanctuary-activity.js";
 export function mountEngagement(sb,user){
 const root=document.getElementById("v30Engagement");if(!root||root.dataset.mounted)return;root.dataset.mounted="1";

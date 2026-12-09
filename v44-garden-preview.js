@@ -20,7 +20,8 @@ export function gardenPreviewButton(root,name,art){
   clearGardenPreview(root);
   if(repeat)return;
   const scene=root.querySelector(".v30-garden-scene");
-  if(!scene)return;
+  const stage=scene?.closest(".v45-garden-stage");
+  if(!stage)return;
   const panel=document.createElement("div");
   panel.className="v44-garden-preview";
   panel.setAttribute("aria-label","Garden preview");
@@ -42,12 +43,12 @@ export function gardenPreviewButton(root,name,art){
   };
   caption.append(label,note);
   panel.append(artwork,caption,close);
-  scene.append(panel);
+  stage.append(panel);
   previews.set(root,{button,panel});
   button.textContent="End garden preview";
   button.setAttribute("aria-pressed","true");
   close.focus({preventScroll:true});
-  scene.scrollIntoView({block:"nearest"});
+  stage.scrollIntoView({block:"center"});
  };
  return button;
 }

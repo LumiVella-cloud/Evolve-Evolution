@@ -29,13 +29,14 @@ function element(tag,text,parent){
 }
 export function mountGardenBloom(sb,user,sanctuary){
  const scene=sanctuary?.querySelector(".v30-garden-scene");
- if(!scene)return ()=>{};
+ const stage=scene?.closest(".v45-garden-stage");
+ if(!stage)return ()=>{};
  const marker=document.createElement("div");
  marker.className="v40-garden-bloom";
- scene.append(marker);
+ stage.append(marker);
  const panel=document.createElement("section");
  panel.className="v40-bloom-panel";
- scene.after(panel);
+ stage.after(panel);
  element("h4","Your Reset Bloom",panel);
  const growth=element("p","Loading bloom progress…",panel);
  const form=element("form","",panel);

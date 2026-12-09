@@ -1,6 +1,6 @@
-import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js";
+import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=45";
 import {shopExpansion,collections} from "./v43-sanctuary-catalog.js";
-import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=43";
+import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=45";
 const catalog=[["butterfly","Butterfly decoration",50,4],["flower","Golden flower",75,5],["bench","Garden bench",150,6],["bed","Companion bed",200,7],["fountain","Garden fountain",350,8],["cottage","Companion cottage",750,9],["tree","Enchanted golden tree",1000,10],["windchime","Bamboo wind chime",60],["pond","Lotus pond",125],["greenhouse","Garden greenhouse",275],["gazebo","Moonlit gazebo",500],["waterfall","Crystal waterfall",900], ...shopExpansion.map(([id,name,cost,,collection])=>[id,name,cost,null,collection])].sort((a,b)=>a[2]-b[2]);
 const artPositions=["0% 0%","33.333% 0%","66.667% 0%","100% 0%","0% 50%","33.333% 50%","66.667% 50%","100% 50%","0% 100%","33.333% 100%","66.667% 100%","100% 100%"];
 export function mountSanctuaryShop(sb,user,root){const panel=document.createElement("section");panel.className="v30-companion-care";const h=document.createElement("h4");h.textContent="Evolution shop";const note=document.createElement("p");note.textContent="Use earned virtual coins to decorate your garden. Your wishlist is saved on this device.";const status=document.createElement("p");status.className="v30-sanctuary-status";status.setAttribute("role","status");const list=document.createElement("div");list.className="v30-sanctuary-collectibles v30-sanctuary-shop-grid";const filter=document.createElement("select");

@@ -18,12 +18,14 @@ export function decorateCollectible(art,id){
 
 export function placeCollectible(scene,id,name,visible){
   if(!scene||(!collectibleIcons[id]&&!expansion.has(id)))return;
-  let shelf=scene.querySelector(".v34-garden-collectibles");
+  const stage=scene.closest(".v45-garden-stage");
+  if(!stage)return;
+  let shelf=stage.querySelector(".v34-garden-collectibles");
   if(!shelf){
     if(!visible)return;
     shelf=document.createElement("div");
     shelf.className="v34-garden-collectibles";
-    scene.append(shelf);
+    stage.append(shelf);
   }
   const existing=shelf.querySelector('[data-collectible="'+id+'"]');
   if(!visible){
