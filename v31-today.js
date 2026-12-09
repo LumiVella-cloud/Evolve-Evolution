@@ -86,13 +86,6 @@ export function mountToday(sb,userId,planner) {
         if(token===revision) card.detail.textContent="Temporarily unavailable.";
       }
     }
-    show(course,read(sb.rpc("evolve_me_learning_summary")),courses=>{
-      const active=courses.find(item=>item.next_lesson);
-      course.link.href=active?"./me-courses.html?lesson="+encodeURIComponent(active.next_lesson):"./me-courses.html";
-      course.link.textContent=active?"Continue lesson":"Open M.E Courses";
-      if(active)return active.course_title+" · "+active.next_title+" · "+active.done_count+" of "+active.lesson_count+" complete";
-      return courses.length?"You’re caught up on your courses.":"Your next lesson will appear here after you unlock a course.";
-    });
     show(next,planner.bookings(),({items,partial})=>{
       const item=items.find(booking=>booking.timestamp>=Date.now());
       next.link.href=item?.href||"#planner";

@@ -2,7 +2,7 @@ import {mountFirstSteps} from "./v54-first-steps.js";
 import {mountGuidedReset} from "./v39-guided-reset.js?v=40";
 import {mountMemberActions} from "./v38-action-inbox.js";
 import {mountWeekTools} from "./v32-week.js";
-import {loadMemberBookings,mountToday} from "./v31-today.js?v=46";
+import {loadMemberBookings,mountToday} from "./v31-today.js?v=55";
 import {mediaArtwork} from "./v30-media-art.mjs";
 
 const $=id=>document.getElementById(id),status=m=>$("status").textContent=m;
