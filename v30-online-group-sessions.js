@@ -1,3 +1,4 @@
+import {whatsAppNumber} from "./v53-whatsapp-number.js";
 const $=id=>document.getElementById(id);
 const root=$("onlineGroupSessions"),list=$("onlineGroupSessionList"),status=$("onlineGroupSessionStatus");
 let api=null,busy=false;
@@ -22,6 +23,7 @@ function render(sessions){
   }else if(session.my_status==="awaiting_payment"&&session.payment_url){
    const pending=node("p","Your spot is held for 30 minutes while you pay. The booking is confirmed after the admin verifies your Paystack payment.");
    const pay=safeLink(session.payment_url,"Continue to Paystack");
+   if(pay)pay.dataset.payForSession=session.id;
    card.append(pending);if(pay)card.append(pay);
   }else{
    if(session.my_status==="payment_expired")card.append(node("p","Your 30-minute payment hold expired. If you already paid, contact us; otherwise request a fresh hold."));
@@ -33,9 +35,28 @@ function render(sessions){
    button.type="submit";button.disabled=busy||Number(session.spaces)<1;form.append(label,button);
    form.addEventListener("submit",async event=>{
     event.preventDefault();if(busy||!api)return;busy=true;button.disabled=true;
-    try{const result=await api.request(session.id,input.value.trim());if(!result?.payment_url)throw Error("Payment link is unavailable for this class.");status.textContent="Your 30-minute spot hold is ready. Complete payment on Paystack; the admin will confirm your booking after checking payment.";await refresh()}
-    catch(error){status.textContent=error.message||"Unable to request a place. Please try again."}
-    finally{busy=false;await refresh()}
+    let reserved=false;
+    let message="";
+    try{
+     const digits=whatsAppNumber(input.value);
+     if(!digits)throw Error("Enter a valid South African number or a number with its country code.");
+     const result=await api.request(session.id,"+"+digits);
+     if(!result?.payment_url)throw Error("Payment link is unavailable for this class.");
+     reserved=true;
+     message="Your spot is held for 30 minutes. Continue to Paystack to pay.";
+    }catch(error){message=error.message||"Unable to request a place. Please try again."}
+    finally{
+     busy=false;
+     if(reserved){
+      await refresh();
+      const pay=Array.from(list.querySelectorAll("[data-pay-for-session]")).find(link=>link.dataset.payForSession===session.id);
+      if(pay){status.textContent=message;pay.focus()}
+     }else{
+      button.disabled=false;
+      status.textContent=message;
+     }
+     window.dispatchEvent(new Event("member-bookings-changed"));
+    }
    });
    card.append(form);
   }

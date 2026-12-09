@@ -1,3 +1,4 @@
+import {whatsAppNumber} from "./v53-whatsapp-number.js";
 export async function mountOnlineGroupAdmin(sb,trainers){
  const $=id=>document.getElementById(id),form=$("onlineGroupSessionForm"),sessionsEl=$("onlineGroupSessionsAdmin"),bookingsEl=$("onlineGroupBookingsAdmin"),status=$("onlineGroupAdminStatus");
  if(!form||!sessionsEl||!bookingsEl)return;
@@ -64,7 +65,7 @@ export async function mountOnlineGroupAdmin(sb,trainers){
      const cancel=document.createElement("button");cancel.type="button";cancel.className="outline";cancel.textContent="Cancel request";cancel.onclick=async()=>{if(!window.confirm("Cancel this pending payment request?"))return;cancel.disabled=true;try{await result(sb.rpc("evolve_admin_cancel_online_group_request",{p_booking:b.id}));await refresh()}catch(e){status.textContent=e.message||"Could not cancel request."}finally{cancel.disabled=false}};
      row.append(confirm,cancel);
     }else if(b.status==="booked"&&b.payment_status==="paid"&&session.join_url){
-     const message=document.createElement("a");message.className="outline";message.target="_blank";message.rel="noopener noreferrer";message.textContent="Send class link on WhatsApp";const digits=b.phone.replace(/\D/g,"");const body="Your payment is confirmed for "+session.title+" on "+new Date(session.starts_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})+" SAST"+". Join using this "+(session.platform==="zoom"?"Zoom":"WhatsApp video")+" link: "+session.join_url;message.href="https://wa.me/"+digits+"?text="+encodeURIComponent(body);row.append(message);
+     const message=document.createElement("a");message.className="outline";message.target="_blank";message.rel="noopener noreferrer";message.textContent="Send class link on WhatsApp";const digits=whatsAppNumber(b.phone);const body="Your payment is confirmed for "+session.title+" on "+new Date(session.starts_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})+" SAST"+". Join using this "+(session.platform==="zoom"?"Zoom":"WhatsApp video")+" link: "+session.join_url;message.href="https://wa.me/"+digits+"?text="+encodeURIComponent(body);if(digits)row.append(message);else row.append(document.createTextNode("Check the client’s WhatsApp number before sending the link."));
     }
     bookingsEl.append(row);
    }
