@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>M.E Courses | Evolve–Evolution</title>
+<link rel="stylesheet" href="./v30-evolution.css">
+<link rel="stylesheet" href="./me-courses.css">
+<script type="module" src="./me-courses.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="./client.html">Member portal</a> · <a href="./index.html#membership">Sign in</a> · <a href="./account-security.html">Account security</a></nav>
+<h1>M.E Courses</h1>
+<p id="courseStatus" role="status">Checking member access…</p>
+<section id="courseAdmin" hidden>
+<h2>Manage courses</h2>
+<form id="createCourse">
+<label>Course title<input name="title" required maxlength="150"></label>
+<label>Description<textarea name="description" maxlength="4000"></textarea></label>
+<label>Price or payment instructions<input name="priceNote" maxlength="180" placeholder="e.g. R350, contact M.E to arrange payment"></label><button>Create course</button>
+</form>
+<div id="courseAdminRows"></div>
+</section>
+<section id="courseMember" hidden>
+<h2>Browse M.E courses</h2><div id="courseCatalogue"></div><h2>My unlocked courses</h2>
+<form id="unlockCourse">
+<label>Course code<input name="code" required minlength="32" maxlength="32" spellcheck="false" autocomplete="off"></label>
+<button>Unlock course</button>
+</form>
+<div id="courseMemberRows"></div>
+</section>
+</main>
+</body>
+</html>
