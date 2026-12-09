@@ -4,6 +4,7 @@ export function clearGardenPreview(root){
  const preview=previews.get(root);
  if(!preview)return;
  preview.panel.remove();
+ preview.placement.remove();
  preview.button.textContent="Preview in garden";
  preview.button.setAttribute("aria-pressed","false");
  previews.delete(root);
@@ -20,13 +21,24 @@ export function gardenPreviewButton(root,name,art){
   clearGardenPreview(root);
   if(repeat)return;
   const scene=root.querySelector(".v30-garden-scene");
-  const stage=scene?.closest(".v45-garden-stage");
-  if(!stage)return;
+  if(!scene)return;
+  let stage=scene.closest(".v45-garden-stage");
+  if(!stage){
+   stage=document.createElement("div");
+   stage.className="v45-garden-stage";
+   scene.before(stage);
+   stage.append(scene);
+  }
+
+  const placement=document.createElement("div");
+  placement.className="v56-preview-placement";
+  const artwork=art.cloneNode(true);
+  artwork.setAttribute("aria-hidden","true");
+  placement.setAttribute("aria-hidden","true");
+  placement.append(artwork);
   const panel=document.createElement("div");
   panel.className="v44-garden-preview";
   panel.setAttribute("aria-label","Garden preview");
-  const artwork=art.cloneNode(true);
-  artwork.setAttribute("aria-hidden","true");
   const caption=document.createElement("span");
   caption.className="v44-preview-caption";
   const label=document.createElement("strong");
@@ -40,13 +52,17 @@ export function gardenPreviewButton(root,name,art){
   close.onclick=()=>{
    clearGardenPreview(root);
    if(button.isConnected&&!button.closest("[hidden]"))button.focus();
+   else scene.scrollIntoView({block:"center"});
   };
   caption.append(label,note);
-  panel.append(artwork,caption,close);
-  stage.append(panel);
-  previews.set(root,{button,panel});
+  panel.append(caption,close);
+  stage.append(placement,panel);
+  previews.set(root,{button,panel,placement});
   button.textContent="End garden preview";
   button.setAttribute("aria-pressed","true");
+  for(let parent=stage.parentElement;parent;parent=parent.parentElement){
+   if(parent.tagName==="DETAILS")parent.open=true;
+  }
   close.focus({preventScroll:true});
   stage.scrollIntoView({block:"center"});
  };
