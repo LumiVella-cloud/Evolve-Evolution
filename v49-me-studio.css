@@ -1,0 +1,38 @@
+.me-studio-shell{max-width:1180px;margin:auto;padding:clamp(1rem,4vw,2.5rem);color:#f7f3e9}
+.me-studio-shell nav{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;align-items:center;margin-bottom:1.15rem}
+.me-studio-shell nav a,.me-studio-shell a{color:#edd29a;text-underline-offset:.22em}
+.me-studio-shell .me-studio-hero{padding:clamp(1.5rem,6vw,4rem);border-radius:1.5rem;border:1px solid #c7ae7955;background:linear-gradient(90deg,#0f281ff7 10%,#0f281f9e),url("./assets/sanctuary-forest.webp") center/cover}
+.me-studio-shell .me-studio-hero h1{font:clamp(2.65rem,7vw,5.4rem)/1 Georgia,serif;margin:0;color:#f8efda;letter-spacing:-.045em}
+.me-studio-shell .me-studio-hero p{max-width:36rem;font-size:clamp(1rem,2.4vw,1.2rem);margin:.8rem 0 0}
+.me-studio-shell #studio{display:flex;flex-direction:column;gap:1rem}
+.me-studio-shell #studio>section{margin:0;border:1px solid #b7cbae35;border-radius:1.2rem;background:#132820;padding:clamp(.95rem,3vw,1.65rem)}
+.me-studio-shell #meMediaStudio{order:-2}
+.me-studio-shell #meCalendar{order:-1}
+.me-studio-shell :is(h2,h3),.me-client-library h3{margin:.25rem 0 .65rem;color:#f1d6a3}
+.me-studio-shell label{display:grid;gap:.3rem;margin:.55rem 0}
+.me-studio-shell :is(input,textarea,select){width:100%;box-sizing:border-box;background:#0c2119;color:#f7f3e9;border:1px solid #92af9380;border-radius:.65rem;padding:.72rem;font:inherit}
+.me-studio-shell textarea{min-height:4.5rem}
+.me-studio-shell :is(button,#meAccessActions a){padding:.65rem .9rem;border-radius:.65rem;border:1px solid #e6c789;background:#e6c789;color:#17241b;font:inherit;font-weight:650;cursor:pointer;min-height:2.55rem}
+.me-studio-shell .me-secondary{background:transparent;color:#f0d6a5}
+.me-studio-shell button:disabled{opacity:.6;cursor:default}
+.me-studio-shell :focus-visible{outline:2px solid #fcdf9c;outline-offset:3px}
+.me-studio-shell p,.me-resource p{white-space:pre-wrap;overflow-wrap:anywhere}
+.me-studio-shell[hidden],.me-studio-shell [hidden]{display:none!important}
+.me-studio-actions,.me-library-filters,.me-calendar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.me-studio-library-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem}
+.me-upload-panel{align-self:start;padding:1rem;background:#0e211a;border:1px solid #c9b37a40;border-radius:1rem}
+.me-media-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}
+.me-resource.card{padding:1rem;min-width:0;background:linear-gradient(140deg,#254638,#162d24);border:1px solid #b7cbae43;color:#f7f3e9}
+.me-resource-icon{display:grid;place-items:center;min-height:3.5rem;margin-bottom:.6rem;border-radius:.75rem;background:radial-gradient(ellipse at bottom,#577853,#19392b 75%);color:#f0d39b;font-size:1.85rem}
+.me-resource :is(video,audio){max-width:100%}
+.me-resource h3{overflow-wrap:anywhere}
+.me-resource details{margin-top:.65rem}
+.me-client-library{margin-top:1rem;padding:.8rem;border:1px solid #9fbba445;border-radius:1rem}
+.me-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;margin:.7rem 0}
+.me-calendar-grid button{text-align:left;min-width:0;padding:.45rem .3rem;background:#173227;color:#eadbbc;border-color:#6c937c77}
+.me-calendar-grid button[aria-pressed=true]{background:#e6c789;color:#13251a}
+.me-calendar-grid small{display:block;overflow:hidden;text-overflow:ellipsis}
+.me-calendar-list{display:grid;gap:.45rem;margin:.6rem 0}
+.me-calendar-list article{padding:.65rem .8rem;border-left:3px solid #d0af6f;background:#11271e;border-radius:.4rem}
+.me-calendar-controls button[aria-pressed=true]{background:#e6c789;color:#14231b}
+@media(max-width:680px){.me-studio-library-grid{grid-template-columns:1fr}.me-calendar-grid button{padding:.32rem .18rem;font-size:.82rem}.me-studio-shell nav{gap:.5rem .85rem}}

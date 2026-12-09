@@ -1,0 +1,155 @@
+const tz="Africa/Johannesburg";
+const localDate=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"});
+const timeLabel=new Intl.DateTimeFormat("en-ZA",{timeZone:tz,hour:"2-digit",minute:"2-digit"});
+const fullLabel=new Intl.DateTimeFormat("en-ZA",{timeZone:tz,dateStyle:"full"});
+const ymd=d=>d.toISOString().slice(0,10);
+const next=(s,days)=>new Date(Date.parse(s+"T00:00:00Z")+days*86400000);
+const midnight=day=>new Date(day+"T00:00:00+02:00").toISOString();
+function element(tag,text,parent){
+ const node=document.createElement(tag);node.textContent=text;parent?.append(node);return node;
+}
+function btn(text,host,fn){
+ const node=element("button",text,host);node.type="button";node.className="me-secondary";node.onclick=fn;return node;
+}
+async function get(query){
+ const r=await query;if(r.error)throw Error(r.error.message);return r.data;
+}
+export function mountMECalendar(sb,user,host,clientSelect){
+ const root=element("section","",host);root.id="meCalendar";
+ element("h2","M.E Calendar",root);
+ element("p","Set your availability and see your coaching appointments. All times are South Africa time.",root);
+ const controls=element("div","",root);controls.className="me-calendar-controls";
+ let selected=localDate.format(new Date()),view="week",revision=0;
+ const tabs=new Map();
+ for(const key of ["day","week","month"])tabs.set(key,btn(key[0].toUpperCase()+key.slice(1),controls,()=>{view=key;void load()}));
+ const date=element("input","",element("label","Calendar date",controls));
+ date.type="date";date.value=selected;
+ date.onchange=()=>{if(date.value){selected=date.value;void load()}};
+ function step(direction){
+  if(view==="month"){
+   const start=next(selected,0);start.setUTCDate(1);start.setUTCMonth(start.getUTCMonth()+direction);
+   selected=ymd(start);
+  }else selected=ymd(next(selected,direction*(view==="week"?7:1)));
+  date.value=selected;void load();
+ }
+ btn("Previous",controls,()=>step(-1));btn("Next",controls,()=>step(1));
+ btn("Today",controls,()=>{selected=localDate.format(new Date());date.value=selected;void load()});
+ const days=element("div","",root);days.className="me-calendar-grid";
+ const list=element("div","",root);list.className="me-calendar-list";
+ const status=element("p","",root);status.setAttribute("role","status");
+ const form=element("form","",root);
+ element("h3","Offer a booking time",form);
+ const start=element("input","",element("label","Date and time (SAST)",form));start.type="datetime-local";start.required=true;
+ const duration=element("input","",element("label","Duration (minutes)",form));duration.type="number";duration.min="15";duration.max="120";duration.value="45";duration.required=true;
+ const save=element("button","Add availability",form);
+ const feedback=element("p","",form);feedback.setAttribute("role","status");
+ form.onsubmit=async event=>{
+  event.preventDefault();save.disabled=true;
+  try{
+   const instant=new Date(start.value+"+02:00");
+   if(!Number.isFinite(instant.getTime())||instant<=new Date())throw Error("Choose a future time.");
+   await get(sb.from("evolve_me_calendar_slots").upsert({coach_id:user.id,starts_at:instant.toISOString(),duration_minutes:Number(duration.value),active:true},{onConflict:"coach_id,starts_at",ignoreDuplicates:true}).select("id")).then(rows=>{if(!rows.length)throw Error("A time already exists at this start. Reactivate it from the calendar if needed.")});
+   selected=localDate.format(instant);date.value=selected;
+   start.value="";feedback.textContent="Booking time added.";
+   await load();
+  }catch(error){feedback.textContent=error.message||"Could not add availability."}
+  finally{save.disabled=false}
+ };
+
+ function range(){
+  if(view==="day")return [selected,ymd(next(selected,1))];
+  const picked=next(selected,0);
+  if(view==="week"){
+   const first=ymd(next(selected,-((picked.getUTCDay()+6)%7)));
+   return [first,ymd(next(first,7))];
+  }
+  picked.setUTCDate(1);
+  const first=ymd(picked);
+  picked.setUTCMonth(picked.getUTCMonth()+1);
+  return [first,ymd(picked)];
+ }
+ async function load(){
+  const token=++revision;
+  for(const [key,tab] of tabs)tab.setAttribute("aria-pressed",String(view===key));
+  const [from,to]=range();
+  status.textContent="Loading calendar…";
+  try{
+   const [appointments,slots]=await Promise.all([
+    get(sb.from("evolve_me_appointments").select("id,title,client_id,starts_at,duration_minutes,status").eq("coach_id",user.id).gte("starts_at",midnight(from)).lt("starts_at",midnight(to)).order("starts_at")),
+    get(sb.from("evolve_me_calendar_slots").select("id,starts_at,duration_minutes,active").eq("coach_id",user.id).gte("starts_at",midnight(from)).lt("starts_at",midnight(to)).order("starts_at"))
+   ]);
+   if(token!==revision)return;
+   const labels=new Map(Array.from(clientSelect.options,option=>[option.value,option.textContent]));
+   const blocked=slot=>appointments.some(item=>{
+    if(!["confirmed","proposed"].includes(item.status))return false;
+    const startA=Date.parse(item.starts_at),startS=Date.parse(slot.starts_at);
+    return startA<startS+slot.duration_minutes*60000&&startS<startA+item.duration_minutes*60000;
+   });
+   const items=[
+    ...appointments.map(row=>({...row,label:row.title+" · "+(labels.get(row.client_id)||"Assigned client")+" · "+row.status})),
+    ...slots.filter(slot=>!blocked(slot)).map(row=>({...row,slot:true,label:row.active?"Available to book":"Availability paused"}))
+   ].sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
+   days.replaceChildren();list.replaceChildren();
+   if(view==="month")for(let i=0;i<(next(from,0).getUTCDay()+6)%7;i++)element("span","",days);
+   if(view!=="day")for(let day=from;day<to;day=ymd(next(day,1))){
+    const cell=btn(String(next(day,0).getUTCDate()),days,()=>{selected=day;date.value=day;void load()});
+    cell.setAttribute("aria-label",fullLabel.format(next(day,0)));
+    cell.setAttribute("aria-pressed",String(day===selected));
+    const count=items.filter(item=>localDate.format(new Date(item.starts_at))===day).length;
+    if(count)element("small",count===1?"1 item":count+" items",cell);
+   }
+   element("h3",fullLabel.format(next(selected,0)),list);
+   const today=items.filter(item=>localDate.format(new Date(item.starts_at))===selected);
+   if(!today.length)element("p","No appointments or available times for this date.",list);
+   for(const item of today){
+    const row=element("article","",list);
+    element("strong",timeLabel.format(new Date(item.starts_at))+" · "+item.label,row);
+    element("p",item.duration_minutes+" min",row);
+    if(item.slot&&Date.parse(item.starts_at)>Date.now()){
+     const toggle=btn(item.active?"Pause booking":"Reopen booking",row,async()=>{
+      toggle.disabled=true;
+      try{await get(sb.from("evolve_me_calendar_slots").update({active:!item.active}).eq("id",item.id));await load()}
+      catch(error){status.textContent=error.message;toggle.disabled=false}
+     });
+    }
+   }
+   status.textContent="";
+  }catch(error){if(token===revision)status.textContent="Calendar unavailable. "+error.message}
+ }
+ window.addEventListener("me-appointment-changed",()=>{if(root.isConnected)void load()});
+ window.addEventListener("focus",()=>{if(root.isConnected)void load()});
+ void load();
+}
+export function mountMEBooking(sb,host,onBooked){
+ const box=element("section","",host);box.className="me-client-library";
+ element("h3","Book a coaching time",box);
+ const status=element("p","",box);status.setAttribute("role","status");
+ const times=element("select","",element("label","Available times (SAST)",box));
+ let revision=0;
+ async function load(){
+  const token=++revision;
+  times.disabled=true;book.disabled=true;
+  try{
+   const slots=await get(sb.rpc("evolve_me_calendar_open_slots"));
+   if(token!==revision)return;
+   times.replaceChildren(new Option(slots.length?"Choose a time":"No times available",""));
+   for(const slot of slots){
+    const date=new Date(slot.starts_at);
+    times.add(new Option(fullLabel.format(date)+" · "+timeLabel.format(date)+" · "+slot.duration_minutes+" min · "+slot.coach_label,slot.id));
+   }
+   times.disabled=!slots.length;
+  }catch{if(token===revision)status.textContent="Available times could not be loaded."}
+ }
+ const book=btn("Confirm coaching time",box,async()=>{
+  if(!times.value)return;
+  book.disabled=true;
+  try{await get(sb.rpc("evolve_me_book_calendar_slot",{p_slot:times.value}));await load();onBooked();status.textContent="Your coaching session is confirmed."}
+  catch(error){await load();status.textContent=error.message}
+ });
+ book.disabled=true;
+ times.onchange=()=>{book.disabled=!times.value};
+ btn("Refresh available times",box,()=>void load());
+ if(host.tagName==="DETAILS")host.addEventListener("toggle",()=>{if(host.open)void load()});
+ window.addEventListener("me-appointment-changed",()=>{if(box.isConnected&&host.open)void load()});
+ if(host.open)void load();
+}
