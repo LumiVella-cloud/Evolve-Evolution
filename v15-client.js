@@ -1,3 +1,4 @@
+import {mountFirstSteps} from "./v54-first-steps.js";
 import {mountGuidedReset} from "./v39-guided-reset.js?v=40";
 import {mountMemberActions} from "./v38-action-inbox.js";
 import {mountWeekTools} from "./v32-week.js";
@@ -159,6 +160,7 @@ window.v30PlannerApi={
 };
 window.dispatchEvent(new Event("v30-planner-ready"));
 mountToday(sb,user.id,window.v30PlannerApi);
+mountFirstSteps(sb,user);
 mountMemberActions(sb,user.id);
 mountWeekTools(window.v30PlannerApi,user.id);
 void mountGuidedReset(sb,user,window.v30PlannerApi);

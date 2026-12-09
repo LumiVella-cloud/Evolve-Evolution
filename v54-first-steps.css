@@ -1,0 +1,28 @@
+.v54-first-steps{margin:0 0 1rem}
+.v54-first-steps h2{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
+.v54-first-steps p{margin:.35rem 0 .8rem}
+.v54-first-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+#overview .v54-first-actions>*{display:grid;align-content:center;gap:.2rem;min-width:0;padding:.75rem .85rem;text-align:left;font:inherit;text-decoration:none;border-radius:.7rem;border:1px solid #d9c08475;background:#163c2d;color:#fff0cb}
+#overview .v54-first-actions>*:hover{border-color:#e6ca90;background:#224c3b}
+.v54-first-actions span{font-size:.86rem;color:#c5d7c9}
+#firstWeekFeedback[hidden]{display:none!important}
+#firstWeekFeedback textarea{width:100%;max-width:100%;box-sizing:border-box}
+.v54-booking-help{align-self:flex-start;text-underline-offset:.22em;margin-top:.4rem}
+.v54-showcase .wrap{max-width:1120px}
+.v54-showcase header{max-width:43rem;margin-bottom:1.2rem}
+.v54-showcase h2{font-size:clamp(2rem,5vw,3.3rem)}
+.v54-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,3vw,1.5rem)}
+.v54-preview-grid figure{margin:0;min-width:0}
+.v54-preview-grid figcaption{margin:.55rem 0;text-align:center;color:#ead5a7;font-weight:650}
+.v54-phone{display:flex;flex-direction:column;min-height:17rem;gap:.55rem;padding:clamp(.8rem,2vw,1.15rem);border:.25rem solid #84977d;border-radius:1.2rem;background:linear-gradient(145deg,#223e30,#0e251c);box-shadow:0 18px 34px #07150d66;color:#fff4d7}
+.v54-phone>strong{font-family:Georgia,serif;font-size:1.2rem}
+.v54-phone-label{font-size:.68rem;letter-spacing:.065em;color:#eace91}
+.v54-phone-row{display:grid;gap:.1rem;background:#173e2f;border:1px solid #a9c5a449;border-radius:.6rem;padding:.55rem .65rem;font-size:.85rem}
+.v54-phone-row small{color:#bfd0c0;font-size:.74rem}
+.v54-phone-row.v54-sample-workout{border-left:3px solid #accf8f}
+.v54-phone-row.v54-sample-task{border-left:3px solid #edba79}
+.v54-phone-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;text-align:center;color:#f1d6a2;font-size:.76rem}
+.v54-phone-week span{padding:.25rem .05rem;background:#102a21;border-radius:.3rem}
+.v54-phone-week span:first-child{background:#d8ba81;color:#15291e}
+.v54-phone-garden{min-height:7.4rem;border-radius:.62rem;background:linear-gradient(0deg,#10251b55,transparent),url("./assets/sanctuary-forest.webp") center/cover}
+@media(max-width:720px){.v54-first-actions{grid-template-columns:1fr}.v54-preview-grid{grid-template-columns:1fr}.v54-preview-grid figure{max-width:23rem;width:100%;margin-inline:auto}}
