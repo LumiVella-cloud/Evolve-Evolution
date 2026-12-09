@@ -141,6 +141,12 @@ window.v30PlannerApi={
  remove:async id=>{const {error}=await sb.from("evolve_personal_events").delete().eq("user_id",user.id).eq("id",id);if(error)throw error}
 };
 window.dispatchEvent(new Event("v30-planner-ready"));
+window.v30NutritionTargetApi={
+ load:async()=>{const {data,error}=await sb.from("evolve_food_goals").select("age_years,weight_kg,height_cm,sex_equation,ree_kcal,ree_source,activity_level,goal_type,kcal,protein,carbs,fat").eq("user_id",user.id).maybeSingle();if(error)throw error;return data},
+ save:async t=>{const row={user_id:user.id,age_years:t.age_years,weight_kg:t.weight_kg,height_cm:t.height_cm,sex_equation:t.sex_equation,ree_kcal:t.ree_kcal,ree_source:t.ree_source,activity_level:t.activity_level,goal_type:t.goal_type,kcal:t.kcal,protein:t.protein,carbs:t.carbs,fat:t.fat,updated_at:new Date().toISOString()};const {error}=await sb.from("evolve_food_goals").upsert(row,{onConflict:"user_id"});if(error)throw error}
+};
+window.dispatchEvent(new Event("v30-nutrition-targets-ready"));
+
 loadPlan();
 const [p,h]=await Promise.all([sb.from("evolve_client_profiles").select("display_name,wellness_goal").eq("user_id",user.id).maybeSingle(),sb.from("evolve_client_habits").select("day,movement,hydration,nourishment,rest").eq("user_id",user.id).order("day",{ascending:false}).limit(7)]);
 if(p.error||h.error){status("Your account is verified. Personal data storage is not ready or is temporarily unavailable. Saving is disabled until the database is configured.");}
