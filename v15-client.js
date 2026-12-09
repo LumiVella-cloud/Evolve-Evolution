@@ -1,7 +1,7 @@
 import {mountGuidedReset} from "./v39-guided-reset.js?v=40";
 import {mountMemberActions} from "./v38-action-inbox.js";
 import {mountWeekTools} from "./v32-week.js";
-import {loadMemberBookings,mountToday} from "./v31-today.js?v=36";
+import {loadMemberBookings,mountToday} from "./v31-today.js?v=46";
 import {mediaArtwork} from "./v30-media-art.mjs";
 
 const $=id=>document.getElementById(id),status=m=>$("status").textContent=m;
@@ -85,7 +85,7 @@ if(lastWellnessAccess){try{const {mountCardio}=await import("./v30-cardio.js");m
 if(lastWellnessAccess){try{const {mountTrainingLog}=await import("./v30-training-log.js");mountTrainingLog(sb,user)}catch{const log=document.getElementById("v30TrainingLog");if(log)log.textContent="Workout log temporarily unavailable."}}
 if(lastWellnessAccess){try{const {mountMagazine}=await import("./v30-magazine.js");mountMagazine(sb,document.getElementById("memberLibrary"),user)}catch{}}
 if(lastWellnessAccess){try{const {mountAnnouncements}=await import('./v30-announcements.js');mountAnnouncements(sb,document.getElementById('memberLibrary'))}catch{}}
-if(lastWellnessAccess){try{const {mountME}=await import("./v30-me-coaching.js");mountME(sb,user)}catch{}}
+if(lastWellnessAccess){try{const {mountME}=await import("./v30-me-coaching.js?v=46");mountME(sb,user)}catch{}}
 if(lastWellnessAccess){try{const {mountAcademy}=await import("./v30-academy.js");mountAcademy(sb,user)}catch{}}
 if(lastWellnessAccess){try{const {mountHealthSchedule}=await import("./v30-health-schedule.js");mountHealthSchedule(sb,user)}catch{}}
 if(lastWellnessAccess){try{const {mountHealthJournal}=await import("./v30-health-journal.js");mountHealthJournal(sb,user)}catch{}}

@@ -53,7 +53,6 @@ export function mountToday(sb,userId,planner) {
     root.append(article);
     return {detail,link};
   }
-  const course=card("Continue my M.E course","Open M.E Courses","./me-courses.html");
   const next=card("Next session","Open planner","#planner");
   const tasks=card("Today's tasks","Open today's plan","#planner");
   const food=card("Food diary","Open nutrition","#nutrition");
