@@ -23,7 +23,6 @@ Deno.serve(async req=>{
  if(!["off_search","off_barcode","usda"].includes(provider)||q.length<2||q.length>100||(provider==="off_barcode"&&!/^\d{8,14}$/.test(q)))return reply({error:"Invalid search"},400);
  const key=Deno.env.get("USDA_FDC_API_KEY");
  if(provider==="usda"&&!key)return reply({error:"USDA not configured"},503);
- if(Deno.env.get("EVOLVE_FOOD_SEARCH_ENABLED")!=="true")return reply({error:"Food search not enabled"},503);
  const admin=createClient(url,service,{auth:{persistSession:false}});
  const memberBudget=await admin.rpc("evolve_food_take_member_budget",{p_user_id:user.id});
  if(memberBudget.error)return reply({error:"Search temporarily unavailable"},503);
@@ -32,7 +31,7 @@ Deno.serve(async req=>{
  if(budget.error)return reply({error:"Search temporarily unavailable"},503);
  if(budget.data!==true)return reply({error:"Search limit reached. Try again shortly."},429);
  const fields="code,product_name,brands,nutriments,nutrition_data_per";
- const offHost=Deno.env.get("EVOLVE_OFF_PRODUCTION")==="true"?"https://world.openfoodfacts.org":"https://world.openfoodfacts.net";
+ const offHost="https://world.openfoodfacts.org";
  const h:Record<string,string>={"User-Agent":"Evolve-Evolution/30 (info@evolve-evolution.co.za)"};
  if(offHost.endsWith(".net"))h.Authorization="Basic "+btoa("off:off");
  let endpoint:URL;
