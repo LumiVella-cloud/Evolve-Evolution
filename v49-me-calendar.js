@@ -16,13 +16,21 @@ async function get(query){
 }
 export function mountMECalendar(sb,user,host,clientSelect){
  const root=element("section","",host);root.id="meCalendar";
- element("h2","M.E Calendar",root);
- element("p","Set your availability and see your coaching appointments. All times are South Africa time.",root);
- const controls=element("div","",root);controls.className="me-calendar-controls";
+ const header=element("header","",root);header.className="me-calendar-heading";
+ element("h2","M.E Calendar",header);
+ element("span","SAST",header).className="me-calendar-zone";
+ const controls=element("div","",root);controls.className="me-calendar-view";
+ controls.setAttribute("role","group");controls.setAttribute("aria-label","Calendar view");
+ const toolbar=element("div","",root);toolbar.className="me-calendar-toolbar";
+ const navigation=element("div","",toolbar);navigation.className="me-calendar-period";
+ const period=element("strong","",navigation);period.setAttribute("aria-live","polite");
+ const arrows=element("div","",toolbar);arrows.className="me-calendar-arrows";
+ const extras=element("div","",root);extras.className="me-calendar-extras";
  let selected=localDate.format(new Date()),view="week",revision=0;
  const tabs=new Map();
  for(const key of ["day","week","month"])tabs.set(key,btn(key[0].toUpperCase()+key.slice(1),controls,()=>{view=key;void load()}));
- const date=element("input","",element("label","Calendar date",controls));
+ const jump=element("label","Jump to date",extras);
+ const date=element("input","",jump);
  date.type="date";date.value=selected;
  date.onchange=()=>{if(date.value){selected=date.value;void load()}};
  function step(direction){
@@ -32,13 +40,20 @@ export function mountMECalendar(sb,user,host,clientSelect){
   }else selected=ymd(next(selected,direction*(view==="week"?7:1)));
   date.value=selected;void load();
  }
- btn("Previous",controls,()=>step(-1));btn("Next",controls,()=>step(1));
- btn("Today",controls,()=>{selected=localDate.format(new Date());date.value=selected;void load()});
+ const previous=btn("‹",arrows,()=>step(-1));previous.setAttribute("aria-label","Previous period");
+ const forward=btn("›",arrows,()=>step(1));forward.setAttribute("aria-label","Next period");
+ btn("Today",extras,()=>{selected=localDate.format(new Date());date.value=selected;void load()});
+ const weekdays=element("div","",root);weekdays.className="me-calendar-weekdays";
+ weekdays.setAttribute("aria-hidden","true");
+ for(const name of ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"])element("span",name,weekdays);
  const days=element("div","",root);days.className="me-calendar-grid";
  const list=element("div","",root);list.className="me-calendar-list";
  const status=element("p","",root);status.setAttribute("role","status");
- const form=element("form","",root);
- element("h3","Offer a booking time",form);
+ const availability=element("div","",root);availability.className="me-calendar-availability";
+ element("h3","Availability",availability);
+ const single=element("details","",availability);
+ element("summary","Offer one booking time",single);
+ const form=element("form","",single);
  const start=element("input","",element("label","Date and time (SAST)",form));start.type="datetime-local";start.required=true;
  const duration=element("input","",element("label","Duration (minutes)",form));duration.type="number";duration.min="15";duration.max="120";duration.value="45";duration.required=true;
  const save=element("button","Add availability",form);
@@ -56,7 +71,7 @@ export function mountMECalendar(sb,user,host,clientSelect){
   finally{save.disabled=false}
  };
 
- const recurring=element("details","",root);
+ const recurring=element("details","",availability);
  element("summary","Add weekly availability",recurring);
  const repeatForm=element("form","",recurring);
  const recurringField=(label,type,value,min,max)=>{
@@ -102,6 +117,11 @@ export function mountMECalendar(sb,user,host,clientSelect){
   const token=++revision;
   for(const [key,tab] of tabs)tab.setAttribute("aria-pressed",String(view===key));
   const [from,to]=range();
+  const monthLabel=new Intl.DateTimeFormat("en-ZA",{timeZone:"UTC",month:"long",year:"numeric"});
+  const shortDate=new Intl.DateTimeFormat("en-ZA",{timeZone:"UTC",day:"numeric",month:"short"});
+  period.textContent=view==="month"?monthLabel.format(next(selected,0)):
+   view==="week"?shortDate.format(next(from,0))+" – "+shortDate.format(next(to,-1)):shortDate.format(next(selected,0));
+  weekdays.hidden=days.hidden=view==="day";
   status.textContent="Loading calendar…";
   try{
    const [appointments,slots]=await Promise.all([
@@ -121,19 +141,23 @@ export function mountMECalendar(sb,user,host,clientSelect){
    ].sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
    days.replaceChildren();list.replaceChildren();
    if(view==="month")for(let i=0;i<(next(from,0).getUTCDay()+6)%7;i++)element("span","",days);
+   const todayKey=localDate.format(new Date());
    if(view!=="day")for(let day=from;day<to;day=ymd(next(day,1))){
     const cell=btn(String(next(day,0).getUTCDate()),days,()=>{selected=day;date.value=day;void load()});
     cell.setAttribute("aria-label",fullLabel.format(next(day,0)));
     cell.setAttribute("aria-pressed",String(day===selected));
+    if(day===todayKey)cell.setAttribute("aria-current","date");
     const count=items.filter(item=>localDate.format(new Date(item.starts_at))===day).length;
-    if(count)element("small",count===1?"1 item":count+" items",cell);
+    if(count){const badge=element("small",String(count),cell);badge.setAttribute("aria-hidden","true");cell.setAttribute("aria-label",fullLabel.format(next(day,0))+", "+count+(count===1?" item":" items"));}
    }
    element("h3",fullLabel.format(next(selected,0)),list);
    const today=items.filter(item=>localDate.format(new Date(item.starts_at))===selected);
-   if(!today.length)element("p","No appointments or available times for this date.",list);
+   if(!today.length)element("p","Nothing scheduled for this date.",list).className="me-calendar-empty";
    for(const item of today){
     const row=element("article","",list);
-    element("strong",timeLabel.format(new Date(item.starts_at))+" · "+item.label,row);
+    row.dataset.kind=item.slot?(item.active?"available":"paused"):item.status;
+    element("time",timeLabel.format(new Date(item.starts_at)),row).dateTime=item.starts_at;
+    element("strong",item.label,row);
     element("p",item.duration_minutes+" min",row);
     if(item.slot&&Date.parse(item.starts_at)>Date.now()){
      const toggle=btn(item.active?"Pause booking":"Reopen booking",row,async()=>{
