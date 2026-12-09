@@ -64,7 +64,7 @@ function renderProgress(log){
 }
 async function loadSaved(){
  api=window.v30NutritionTargetApi||api;if(!api)return;
- try{const saved=await api.load();if(!saved)return;
+ try{const saved=await api.load();if(!saved)return;if(!saved.age_years||!saved.weight_kg||!saved.height_cm||!saved.ree_kcal||!saved.activity_level||!saved.goal_type){status.textContent="Your earlier diary goals are still saved. Enter your details to calculate a personal target.";return}
   for(const key of ["age_years","weight_kg","height_cm","sex_equation","activity_level","goal_type"])form.elements[key].value=saved[key]??(key==="activity_level"?"moderate":key==="goal_type"?"maintain":"");
   form.elements.measured_ree.value=saved.ree_source==="measured"?saved.ree_kcal:"";
   render({ree_kcal:saved.ree_kcal,ree_source:saved.ree_source,maintenance:saved.ree_kcal*activityFactors[saved.activity_level],...saved},"saved");
