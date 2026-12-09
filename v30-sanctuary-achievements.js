@@ -1,1 +1,41 @@
-export function mountAchievements(root){const panel=document.createElement("section");panel.className="v30-companion-care";const h=document.createElement("h4");h.textContent="Evolution trophy room";const list=document.createElement("div");panel.append(h,list);root.append(panel);return (xp,completed)=>{list.replaceChildren();for(const [name,earned,description] of [["First steps",xp>=10,"10 XP"],["Golden beginnings",xp>=50,"50 XP"],["Dedicated explorer",xp>=100,"100 XP"],["Journey finisher",completed>=1,"Complete a challenge"],["Sanctuary guardian",xp>=350,"350 XP"],["Evolution legend",xp>=750,"750 XP"]]){const p=document.createElement("p");p.textContent=(earned?"★ ":"○ ")+name+" · "+description+(earned?" · Earned":"");list.append(p)}}}
+const trophies=[
+ {name:"First steps",xp:10,label:"10 XP",symbol:"✦",colour:"sage"},
+ {name:"Golden beginnings",xp:50,label:"50 XP",symbol:"☀",colour:"gold"},
+ {name:"Dedicated explorer",xp:100,label:"100 XP",symbol:"✧",colour:"sky"},
+ {name:"Journey finisher",challenges:1,label:"Complete a challenge",symbol:"❋",colour:"rose"},
+ {name:"Sanctuary guardian",xp:350,label:"350 XP",symbol:"❧",colour:"emerald"},
+ {name:"Evolution legend",xp:750,label:"750 XP",symbol:"♛",colour:"violet"}
+];
+function element(tag,className,text){
+ const node=document.createElement(tag);
+ if(className)node.className=className;
+ if(text)node.textContent=text;
+ return node;
+}
+export function mountAchievements(root){
+ const panel=element("section","v30-companion-care");
+ const heading=element("h4","","Evolution trophy room");
+ const summary=element("p","muted");
+ const list=element("div","v30-sanctuary-collectibles v43-trophy-grid");
+ panel.append(heading,summary,list);
+ root.append(panel);
+ return (xp,completed)=>{
+  list.replaceChildren();
+  let earnedCount=0;
+  for(const trophy of trophies){
+   const earned=trophy.challenges?completed>=trophy.challenges:xp>=trophy.xp;
+   if(earned)earnedCount++;
+   const card=element("article","v30-sanctuary-item-card v43-trophy-card");
+   card.dataset.earned=String(earned);
+   card.dataset.colour=trophy.colour;
+   const art=element("div","v43-trophy-art");
+   art.setAttribute("aria-hidden","true");
+   const medal=element("span","v43-trophy-medal",trophy.symbol);
+   art.append(medal);
+   card.append(art,element("strong","",trophy.name),
+    element("small","",trophy.label),element("small","v43-trophy-status",earned?"Earned":"Locked"));
+   list.append(card);
+  }
+  summary.textContent=earnedCount+" of "+trophies.length+" trophies earned";
+ };
+}

@@ -1,0 +1,19 @@
+.v43-catalog-filters { display:flex; flex-wrap:wrap; gap:.6rem; margin:.65rem 0; }
+.v43-catalog-filters select { width:auto; max-width:100%; }
+#sanctuary .v43-trophy-art { display:grid; place-items:center; min-height:6rem; border-radius:.75rem; background:radial-gradient(ellipse at 50% 48%,var(--medal-glow),#14241f 72%); }
+.v43-trophy-card { --medal-light:#ddf4ba; --medal-dark:#678551; --medal-glow:#3a604c; }
+.v43-trophy-card[data-colour=gold] { --medal-light:#ffe7a1; --medal-dark:#a3652b; --medal-glow:#6a522e; }
+.v43-trophy-card[data-colour=sky] { --medal-light:#d3efff; --medal-dark:#467f9b; --medal-glow:#2e546b; }
+.v43-trophy-card[data-colour=rose] { --medal-light:#ffdced; --medal-dark:#a65c78; --medal-glow:#683d53; }
+.v43-trophy-card[data-colour=emerald] { --medal-light:#d8ffe0; --medal-dark:#2b7c62; --medal-glow:#245d4c; }
+.v43-trophy-card[data-colour=violet] { --medal-light:#eedcff; --medal-dark:#73529b; --medal-glow:#53456f; }
+.v43-trophy-medal { position:relative; isolation:isolate; display:grid; place-items:center; width:3.3rem; height:3.3rem; margin-bottom:.55rem; border-radius:50%; border:.18rem double var(--medal-dark); color:#14201a; font-size:2rem; font-family:Georgia,serif; font-weight:bold; background:radial-gradient(circle at 30% 23%,var(--medal-light) 0 55%,var(--medal-dark)); box-shadow:0 0 0 .15rem var(--medal-light),0 .4rem .7rem #03110b7d; }
+.v43-trophy-medal::before,.v43-trophy-medal::after { content:""; position:absolute; z-index:-1; top:80%; width:35%; height:49%; background:var(--medal-dark); clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); }
+.v43-trophy-medal::before { left:9%; transform:rotate(16deg); }
+.v43-trophy-medal::after { right:9%; transform:rotate(-16deg); }
+.v43-trophy-card[data-earned=false] .v43-trophy-art { filter:saturate(.42); }
+#sanctuary .v43-trophy-card[data-earned=true] .v43-trophy-status { color:#e7cd88; }
+#sanctuary .v30-sanctuary-item-art[data-collection=lagoon] { background:radial-gradient(ellipse at 50% 74%,#467982,#17383e 70%); }
+#sanctuary .v30-sanctuary-item-art[data-collection=woodland] { background:radial-gradient(ellipse at 50% 74%,#63764b,#263721 70%); }
+#sanctuary .v30-sanctuary-item-art[data-collection=botanical] { background:radial-gradient(ellipse at 50% 74%,#7a5a6b,#302536 70%); }
+#sanctuary .v30-sanctuary-item-art[data-collection=celestial] { background:radial-gradient(ellipse at 50% 74%,#76679d,#272543 70%); }
