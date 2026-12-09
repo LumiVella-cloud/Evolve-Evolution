@@ -1,19 +1,23 @@
+import {rewardExpansion,shopExpansion} from "./v43-sanctuary-catalog.js";
 export const collectibleIcons={
   seedling:"🌱",sunstone:"☀️",moonflower:"🌙",phoenix:"🔥",rainbow:"🌈",
   windchime:"🎐",pond:"🪷",greenhouse:"🪴",gazebo:"🏛️",waterfall:"💧"
 };
 
+const expansion=new Map([...rewardExpansion,...shopExpansion].map(([id,,,icon,collection])=>[id,{icon,collection}]));
 export function decorateCollectible(art,id){
-  const icon=collectibleIcons[id];
+  const item=expansion.get(id);
+  const icon=item?.icon||collectibleIcons[id];
   if(!icon)return false;
   art.classList.add("v34-collectible-icon");
   art.dataset.collectible=id;
+  if(item)art.dataset.collection=item.collection;
   art.textContent=icon;
   return true;
 }
 
 export function placeCollectible(scene,id,name,visible){
-  if(!scene||!collectibleIcons[id])return;
+  if(!scene||(!collectibleIcons[id]&&!expansion.has(id)))return;
   let shelf=scene.querySelector(".v34-garden-collectibles");
   if(!shelf){
     if(!visible)return;
