@@ -1,3 +1,4 @@
+import {mountMemberActions} from "./v38-action-inbox.js";
 import {mountWeekTools} from "./v32-week.js";
 import {loadMemberBookings,mountToday} from "./v31-today.js?v=36";
 import {mediaArtwork} from "./v30-media-art.mjs";
@@ -11,7 +12,8 @@ try{
 const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2");
 const sb=createClient("https://hcatisdfrdnbnsjfgycm.supabase.co","sb_publishable_sURs5KvRZzJwEPKmtgmp4Q_mhUO1DnP");
 const {data:{user},error}=await sb.auth.getUser();
-if(error||!user||!user.email_confirmed_at){$("gate").hidden=false;status("A verified member account is required.");}
+if(user?.app_metadata?.managed_password_reset){location.replace("./managed-password.html");}
+else if(error||!user||!user.email_confirmed_at){$("gate").hidden=false;status("A verified member account is required.");}
 else{
 $("portal").hidden=false;$("logout").hidden=false;$("email").textContent=user.app_metadata?.managed_member?(user.app_metadata.member_profile_type==="me_admin"?"M.E course admin":user.app_metadata.member_profile_type==="me"?"M.E member":"Evolve–Evolution member")+" · "+user.app_metadata.member_username:user.email||"";$("welcome").textContent="Welcome to your evolution.";
 $("logout").onclick=async()=>{const {error}=await sb.auth.signOut();if(error)status("Sign out failed. Try again.");else location.replace("./index.html")};
@@ -152,6 +154,7 @@ window.v30PlannerApi={
 };
 window.dispatchEvent(new Event("v30-planner-ready"));
 mountToday(sb,user.id,window.v30PlannerApi);
+mountMemberActions(sb,user.id);
 mountWeekTools(window.v30PlannerApi,user.id);
 window.v30NutritionTargetApi={
  load:async()=>{const {data,error}=await sb.from("evolve_food_goals").select("age_years,weight_kg,height_cm,sex_equation,ree_kcal,ree_source,activity_level,goal_type,kcal,protein,carbs,fat").eq("user_id",user.id).maybeSingle();if(error)throw error;return data},
