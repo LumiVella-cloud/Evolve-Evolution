@@ -76,7 +76,7 @@ form.addEventListener("submit",async event=>{
  let target;try{target=compute()}catch(error){status.textContent=error.message;return}
  if(!api){status.textContent="Sign in to save your nutrition targets.";return}
  busy=true;form.querySelector('button[type="submit"]').disabled=true;
- try{await api.save(target);render(target,"saved");document.dispatchEvent(new CustomEvent("v30-nutrition-targets-saved",{detail:target}))}
+ try{await api.save(target);render(target,"calculated");document.dispatchEvent(new CustomEvent("v30-nutrition-targets-saved",{detail:target}))}
  catch{status.textContent="Your targets could not be saved. Please try again."}
  finally{busy=false;form.querySelector('button[type="submit"]').disabled=false}
 });
