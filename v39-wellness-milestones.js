@@ -1,9 +1,11 @@
-import {resetTitle,resetTask} from "./v39-guided-reset.js";
+import {mountGardenBloom,bloomPreview} from "./v40-reset-bloom.js";
+import {resetTitle,resetTask} from "./v39-guided-reset.js?v=40";
 
 export function mountWellnessMilestones(sb,user,parent){
  const shelf=document.createElement("div");
  shelf.className="v30-sanctuary-collectibles v39-milestones";
  parent.append(shelf);
+ const updateBloom=mountGardenBloom(sb,user,parent.closest(".v30-sanctuary-root"));
  let revision=0;
  async function refresh(){
   const version=++revision;
@@ -15,6 +17,7 @@ export function mountWellnessMilestones(sb,user,parent){
   ]);
   if(version!==revision)return;
   const completed=new Set(reset.data?.[0]?.evolve_challenge_days.map(item=>item.day_number).filter(day=>day>=1&&day<=7));
+  updateBloom(reset.error?null:completed.size);
   shelf.replaceChildren();
   for(const [image,title,goal,earned,error] of [
    ["🎟️","First Class Ticket","Confirm your first paid online group class.",!!groups.data?.length,groups.error],
@@ -25,7 +28,8 @@ export function mountWellnessMilestones(sb,user,parent){
    tile.className="v30-sanctuary-item-card";
    const art=document.createElement("span");
    art.className="v30-sanctuary-item-art v34-collectible-icon";
-   art.textContent=image;art.setAttribute("aria-hidden","true");
+   if(title==="Reset Bloom"){art.append(bloomPreview(completed.size));}
+   else{art.textContent=image;art.setAttribute("aria-hidden","true");}
    const label=document.createElement("strong");label.textContent=title;
    const detail=document.createElement("small");detail.textContent=error?"Status unavailable":earned?"Unlocked":goal;
    tile.dataset.unlocked=String(earned);
@@ -36,3 +40,4 @@ export function mountWellnessMilestones(sb,user,parent){
   window.addEventListener(event,()=>{if(parent.isConnected)void refresh().catch(()=>{})});
  void refresh().catch(()=>{});
 }
+

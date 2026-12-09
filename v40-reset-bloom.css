@@ -1,0 +1,36 @@
+.v40-bloom { position:relative; display:block; inline-size:5.75rem; block-size:5.75rem; flex:none; isolation:isolate; --stem:0; --leaf:0; --flower:0; --spread:.18; --lift:0px; }
+.v40-bloom[data-stage="1"] { --stem:.28; --leaf:.4; --lift:1px; }
+.v40-bloom[data-stage="2"] { --stem:.47; --leaf:.65; --lift:3px; }
+.v40-bloom[data-stage="3"] { --stem:.66; --leaf:.85; --lift:5px; }
+.v40-bloom[data-stage="4"] { --stem:.79; --leaf:.92; --flower:.48; --lift:7px; }
+.v40-bloom[data-stage="5"] { --stem:.9; --leaf:1; --flower:.72; --spread:.48; --lift:9px; }
+.v40-bloom[data-stage="6"] { --stem:.96; --leaf:1; --flower:.88; --spread:.75; --lift:11px; }
+.v40-bloom[data-stage="7"] { --stem:1; --leaf:1; --flower:1; --spread:1; --lift:13px; }
+.v40-bloom span { position:absolute; display:block; }
+.v40-bloom-soil { inset:auto 13% 2% 13%; height:12%; border-radius:50%; background:radial-gradient(ellipse,#ad8863,#3e3425 75%); z-index:1; }
+.v40-bloom-seed { left:45%; bottom:10%; inline-size:10%; block-size:8%; transform:rotate(-36deg); border-radius:60% 35%; background:#e4ba75; }
+.v40-bloom-stem { left:48%; bottom:10%; inline-size:5%; block-size:55%; transform-origin:bottom; transform:scaleY(var(--stem)); background:linear-gradient(#b3cb7b,#617d48); border-radius:1rem; }
+.v40-bloom-leaf-a,.v40-bloom-leaf-b { bottom:24%; inline-size:22%; block-size:12%; background:linear-gradient(120deg,#b6d79c,#4e8f65); opacity:var(--leaf); }
+.v40-bloom-leaf-a { right:50%; transform-origin:right; transform:rotate(22deg) scale(var(--leaf)); border-radius:90% 10% 85% 18%; }
+.v40-bloom-leaf-b { left:50%; bottom:32%; transform-origin:left; transform:rotate(-26deg) scale(var(--leaf)); border-radius:10% 90% 18% 85%; }
+.v40-bloom-petals { left:50%; bottom:calc(46% + var(--lift)); inline-size:38%; block-size:38%; transform:translate(-50%,50%) scale(var(--flower)); }
+.v40-bloom-petals i { position:absolute; inset:0; display:block; }
+.v40-bloom-petals i:nth-child(2) { transform:rotate(72deg); }
+.v40-bloom-petals i:nth-child(3) { transform:rotate(144deg); }
+.v40-bloom-petals i:nth-child(4) { transform:rotate(216deg); }
+.v40-bloom-petals i:nth-child(5) { transform:rotate(288deg); }
+.v40-bloom-petals i::before { content:""; position:absolute; inset:0 24% 42%; border-radius:60% 60% 50% 50%; transform:translateY(calc(-23% * var(--spread))); background:linear-gradient(#ffe2d8,#f0a2b2 70%,#bd6b93); box-shadow:inset 0 0 0 1px #ffddcf7a; }
+.v40-bloom-centre { left:46%; bottom:calc(42% + var(--lift)); inline-size:8%; block-size:8%; transform:scale(var(--flower)); border-radius:50%; background:#ffe3a4; box-shadow:0 0 .5rem #ffd99087; }
+#guidedResetTools .v40-bloom { margin:.35rem 0; background:radial-gradient(ellipse,#96c98a30,transparent 70%); }
+#sanctuary .v30-garden-scene { position:relative; }
+.v40-garden-bloom { position:absolute; inset:auto auto 6% 10%; z-index:3; pointer-events:none; }
+.v40-garden-bloom[data-spot=water] { left:44%; bottom:12%; }
+.v40-garden-bloom[data-spot=grove] { left:72%; bottom:20%; }
+.v40-garden-bloom .v40-bloom { inline-size:clamp(2.8rem,9vw,5.25rem); block-size:auto; aspect-ratio:1; }
+.v40-bloom-panel { padding:.8rem 1rem; border:1px solid #c4a87966; border-radius:1rem; }
+.v40-bloom-panel h4,.v40-bloom-panel p { margin:.25rem 0; }
+.v40-bloom-panel form { display:flex; align-items:end; flex-wrap:wrap; gap:.7rem; margin:.6rem 0; }
+.v40-bloom-panel form[hidden] { display:none; }
+@media(prefers-reduced-motion:no-preference) { .v40-garden-bloom { transition:left .28s ease,bottom .28s ease; } }
+
+.v40-bloom[data-stage="1"] .v40-bloom-leaf-b { opacity:0; }
