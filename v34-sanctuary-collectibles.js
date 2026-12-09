@@ -1,7 +1,8 @@
-import {rewardExpansion,shopExpansion} from "./v43-sanctuary-catalog.js";
+import {sanctuaryArt} from "./v60-sanctuary-art.js";
+import {rewardExpansion,shopExpansion} from "./v43-sanctuary-catalog.js?v=60";
 export const collectibleIcons={
-  seedling:"🌱",sunstone:"☀️",moonflower:"🌙",phoenix:"🔥",rainbow:"🌈",
-  windchime:"🎐",pond:"🪷",greenhouse:"🪴",gazebo:"🏛️",waterfall:"💧"
+  seedling:"leaf",sunstone:"sun",moonflower:"moon",phoenix:"flame",rainbow:"arch",
+  windchime:"chime",pond:"pool",greenhouse:"planter",gazebo:"tower",waterfall:"drop"
 };
 
 const expansion=new Map([...rewardExpansion,...shopExpansion].map(([id,,,icon,collection])=>[id,{icon,collection}]));
@@ -12,7 +13,7 @@ export function decorateCollectible(art,id){
   art.classList.add("v34-collectible-icon");
   art.dataset.collectible=id;
   if(item)art.dataset.collection=item.collection;
-  art.textContent=icon;
+  art.replaceChildren(sanctuaryArt(icon));
   return true;
 }
 

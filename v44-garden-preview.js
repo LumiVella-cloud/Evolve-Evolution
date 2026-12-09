@@ -1,4 +1,4 @@
-import {placeGardenOrnament} from "./v34-sanctuary-collectibles.js?v=59";
+import {placeGardenOrnament} from "./v34-sanctuary-collectibles.js?v=60";
 
 const previews=new WeakMap();
 

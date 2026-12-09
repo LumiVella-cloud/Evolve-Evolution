@@ -1,3 +1,4 @@
+import {sanctuaryArt} from "./v60-sanctuary-art.js";
 import {mountGardenBloom,bloomPreview} from "./v40-reset-bloom.js?v=45";
 import {resetTitle,resetTask} from "./v39-guided-reset.js?v=40";
 
@@ -20,16 +21,16 @@ export function mountWellnessMilestones(sb,user,parent){
   updateBloom(reset.error?null:completed.size);
   shelf.replaceChildren();
   for(const [image,title,goal,earned,error] of [
-   ["🎟️","First Class Ticket","Confirm your first paid online group class.",!!groups.data?.length,groups.error],
-   ["🎓","First Course Medal","Finish your first M.E course.",!!courses.data?.length,courses.error],
-   ["🌸","Reset Bloom","Complete all seven days of the Wellness Reset.",completed.size===7,reset.error]
+   ["ticket","First Class Ticket","Confirm your first paid online group class.",!!groups.data?.length,groups.error],
+   ["medal","First Course Medal","Finish your first M.E course.",!!courses.data?.length,courses.error],
+   ["flower","Reset Bloom","Complete all seven days of the Wellness Reset.",completed.size===7,reset.error]
   ]){
    const tile=document.createElement("article");
    tile.className="v30-sanctuary-item-card";
    const art=document.createElement("span");
    art.className="v30-sanctuary-item-art v34-collectible-icon";
    if(title==="Reset Bloom"){art.append(bloomPreview(completed.size));}
-   else{art.textContent=image;art.setAttribute("aria-hidden","true");}
+   else{art.append(sanctuaryArt(image));art.setAttribute("aria-hidden","true");}
    const label=document.createElement("strong");label.textContent=title;
    const detail=document.createElement("small");detail.textContent=error?"Status unavailable":earned?"Unlocked":goal;
    tile.dataset.unlocked=String(earned);

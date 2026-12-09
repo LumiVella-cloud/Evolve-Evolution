@@ -1,11 +1,12 @@
-import {gardenPreviewButton} from "./v44-garden-preview.js?v=59";
+import {sanctuaryArt} from "./v60-sanctuary-art.js";
+import {gardenPreviewButton} from "./v44-garden-preview.js?v=60";
 const trophies=[
- {name:"First steps",xp:10,label:"10 XP",symbol:"✦",colour:"sage"},
- {name:"Golden beginnings",xp:50,label:"50 XP",symbol:"☀",colour:"gold"},
- {name:"Dedicated explorer",xp:100,label:"100 XP",symbol:"✧",colour:"sky"},
- {name:"Journey finisher",challenges:1,label:"Complete a challenge",symbol:"❋",colour:"rose"},
- {name:"Sanctuary guardian",xp:350,label:"350 XP",symbol:"❧",colour:"emerald"},
- {name:"Evolution legend",xp:750,label:"750 XP",symbol:"♛",colour:"violet"}
+ {name:"First steps",xp:10,label:"10 XP",symbol:"star",colour:"sage"},
+ {name:"Golden beginnings",xp:50,label:"50 XP",symbol:"sun",colour:"gold"},
+ {name:"Dedicated explorer",xp:100,label:"100 XP",symbol:"gem",colour:"sky"},
+ {name:"Journey finisher",challenges:1,label:"Complete a challenge",symbol:"flower",colour:"rose"},
+ {name:"Sanctuary guardian",xp:350,label:"350 XP",symbol:"leaf",colour:"emerald"},
+ {name:"Evolution legend",xp:750,label:"750 XP",symbol:"crown",colour:"violet"}
 ];
 function element(tag,className,text){
  const node=document.createElement(tag);
@@ -32,7 +33,8 @@ export function mountAchievements(root){
    const art=element("div","v43-trophy-art");
    art.dataset.colour=trophy.colour;
    art.setAttribute("aria-hidden","true");
-   const medal=element("span","v43-trophy-medal",trophy.symbol);
+   const medal=element("span","v43-trophy-medal");
+   medal.append(sanctuaryArt(trophy.symbol));
    art.append(medal);
    card.append(art,element("strong","",trophy.name),
     element("small","",trophy.label),element("small","v43-trophy-status",earned?"Earned":"Locked"),gardenPreviewButton(root,trophy.name,art));
