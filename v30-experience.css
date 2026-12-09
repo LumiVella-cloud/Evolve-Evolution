@@ -250,3 +250,22 @@ body[data-experience="member"] #overview #goal + a:focus-visible {
     transform: none;
   }
 }
+
+
+/* Food search picker: searchable, keyboard-friendly and nutrient-forward. */
+.portal #v30FoodDiary .v30-food-search-wrap{position:relative;z-index:4}
+.portal #v30FoodDiary .v30-food-suggestions:not([hidden]){position:absolute;inset-inline:0;top:calc(100% + .25rem);display:grid;gap:7px;max-height:min(58vh,460px);overflow:auto;padding:9px;border:1px solid #dfbf76aa;border-radius:14px;background:#0b1913;box-shadow:0 18px 44px #0009;overscroll-behavior:contain}
+.portal #v30FoodDiary .v30-food-suggestion{display:grid;width:100%;gap:5px;padding:12px 14px;text-align:left;white-space:normal;color:#f8f2e5;background:linear-gradient(115deg,#17382b,#10251e);border:1px solid #3e5442;border-radius:11px}
+.portal #v30FoodDiary .v30-food-suggestion:hover,.portal #v30FoodDiary .v30-food-suggestion:focus-visible{border-color:#dfbf76;background:linear-gradient(115deg,#244b38,#123426)}
+.portal #v30FoodDiary .v30-food-suggestion strong{font-size:1rem;line-height:1.35}
+.portal #v30FoodDiary .v30-food-suggestion small{color:#c4d3c8;overflow-wrap:anywhere}
+.portal #v30FoodDiary .v30-food-energy{font-weight:750;color:#f0d59c}
+.portal #v30FoodDiary .v30-food-profile{font-size:.84rem;line-height:1.5;color:#e3eadf;overflow-wrap:anywhere}
+.portal.v30-light #v30FoodDiary .v30-food-suggestions:not([hidden]){background:#fffdf8;border-color:#b8aa89;box-shadow:0 18px 44px #1d2a2040}
+.portal.v30-light #v30FoodDiary .v30-food-suggestion{color:#172c23;background:#fffdf8;border-color:#c9c5b7}
+.portal.v30-light #v30FoodDiary .v30-food-suggestion:hover,.portal.v30-light #v30FoodDiary .v30-food-suggestion:focus-visible{background:#f1ead8;border-color:#70551e}
+.portal.v30-light #v30FoodDiary .v30-food-suggestion small{color:#47574e}
+.portal.v30-light #v30FoodDiary .v30-food-energy{color:#70551e}
+.portal.v30-light #v30FoodDiary .v30-food-profile{color:#31483a}
+@media(max-width:600px){.portal #v30FoodDiary .v30-food-suggestions:not([hidden]){max-height:55vh;padding:7px}.portal #v30FoodDiary .v30-food-suggestion{padding:10px}}
+@media(prefers-reduced-motion:reduce){.portal #v30FoodDiary .v30-food-suggestion{transition:none!important}}
