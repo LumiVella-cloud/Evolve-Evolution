@@ -1,6 +1,9 @@
 const types={"video/mp4":"video","audio/mpeg":"audio","audio/mp4":"audio","image/jpeg":"image","image/png":"image","image/webp":"image","application/pdf":"pdf"};
 const icons={video:"▶",audio:"♫",image:"▧",pdf:"▤"};
 const bucketName="evolve-me-media";
+const categories={general:"General",confidence:"Confidence",mindset:"Mindset",workshops:"Workshop Replays",activities:"Exercises & Activities"};
+const covers={forest:["Forest","sanctuary-forest.webp"],movement:["Movement","fitness-studio.webp"],nourishment:["Nourishment","nutrition-centre.webp"]};
+const mediaFields="title,description,media_type,object_path,category,cover,featured";
 
 function el(tag,text,parent){
  const node=document.createElement(tag);
@@ -28,13 +31,22 @@ async function read(query){
  if(error)throw Error(error.message);
  return data;
 }
+function choices(parent,label,options,value){
+ const select=field(parent,label,"select");
+ for(const [key,name] of Object.entries(options))select.add(new Option(Array.isArray(name)?name[0]:name,key));
+ if(value)select.value=value;
+ return select;
+}
 function resourceCard(row,parent){
  const card=el("article","",parent);
  card.className="me-resource card";
  const icon=el("span",icons[row.media_type]||"✧",card);
- icon.className="me-resource-icon";
+ icon.className="me-resource-icon me-collection-cover";
+ const image=el("img","",icon);image.src="./assets/"+(covers[row.cover]||covers.forest)[1];image.alt="";image.loading="lazy";
+ const symbol=el("span",icons[row.media_type]||"✧",icon);symbol.className="me-cover-symbol";
+ icon.firstChild?.nodeType===3&&icon.firstChild.remove();
  icon.setAttribute("aria-hidden","true");
- el("small",row.media_type.toUpperCase(),card);
+ el("small",(row.featured?"Start here · ":"")+(categories[row.category]||categories.general)+" · "+row.media_type.toUpperCase(),card);
  el("h3",row.title,card);
  if(row.description)el("p",row.description,card);
  return card;
@@ -71,6 +83,9 @@ export function mountMEMediaStudio(sb,user,host){
  title.required=true;title.maxLength=150;
  const description=field(form,"Description","textarea");
  description.maxLength=2000;
+ const category=choices(form,"Collection",categories,"general");
+ const cover=choices(form,"Cover image",covers,"forest");
+ const featured=field(form,"Pin in Start here","input");featured.type="checkbox";
  const audience=field(form,"Who can see it?","select");
  audience.add(new Option("All members","members"));
  audience.add(new Option("One assigned client","client"));
@@ -85,6 +100,10 @@ export function mountMEMediaStudio(sb,user,host){
  const file=field(form,"Media file (up to 20 MB)","input");
  file.type="file";file.accept=Object.keys(types).join(",");file.required=true;
  const upload=el("button","Upload draft",form);
+ window.addEventListener("me-share-with-client",event=>{
+  if(!section.isConnected||!labels.has(event.detail))return;
+  audience.value="client";audience.onchange();client.value=event.detail;title.focus();
+ });
  const status=el("p","",form);status.setAttribute("role","status");
  const library=el("div","",grid);
  library.className="me-owned-library";
@@ -103,7 +122,7 @@ export function mountMEMediaStudio(sb,user,host){
 
  function applyFilters(){
   const term=search.value.trim().toLowerCase();
-  const filtered=resources.filter(row=>row.audience===view.value&&(!term||row.title.toLowerCase().includes(term)||row.description?.toLowerCase().includes(term)));
+  const filtered=[...resources].sort((a,b)=>Number(b.featured)-Number(a.featured)).filter(row=>row.audience===view.value&&(!term||row.title.toLowerCase().includes(term)||row.description?.toLowerCase().includes(term)));
   rows.replaceChildren();
   summary.textContent=filtered.length?filtered.length+" resource"+(filtered.length===1?"":"s"):view.value==="client"?"No matching private resources.":"No matching shared resources.";
   for(const row of filtered){
@@ -115,17 +134,21 @@ export function mountMEMediaStudio(sb,user,host){
     const updated=await read(sb.from("evolve_me_media").update({published:!row.published}).eq("id",row.id).select("id"));
     if(!updated.length)throw Error("Unable to change publication status.");
     await load();
+    window.dispatchEvent(new Event("me-media-changed"));
     status.textContent=row.published?"Resource unpublished.":"Resource published.";
    }),status);
    const edit=el("details","",card);
    el("summary","Edit title and description",edit);
    const editTitle=field(edit,"Title","input");editTitle.maxLength=150;editTitle.value=row.title;
    const editDesc=field(edit,"Description","textarea");editDesc.maxLength=2000;editDesc.value=row.description||"";
+   const editCategory=choices(edit,"Collection",categories,row.category);
+   const editCover=choices(edit,"Cover image",covers,row.cover);
+   const editFeatured=field(edit,"Pin in Start here","input");editFeatured.type="checkbox";editFeatured.checked=row.featured;
    action("Save details",edit,button=>mutate(button,async()=>{
     if(!editTitle.value.trim())throw Error("Enter a title.");
-    const updated=await read(sb.from("evolve_me_media").update({title:editTitle.value.trim(),description:editDesc.value.trim()}).eq("id",row.id).select("id"));
+    const updated=await read(sb.from("evolve_me_media").update({title:editTitle.value.trim(),description:editDesc.value.trim(),category:editCategory.value,cover:editCover.value,featured:editFeatured.checked}).eq("id",row.id).select("id"));
     if(!updated.length)throw Error("Unable to save changes.");
-    await load();status.textContent="Details saved.";
+    await load();window.dispatchEvent(new Event("me-media-changed"));status.textContent="Details saved.";
    }),status);
    if(!row.published)action("Delete draft",buttons,button=>mutate(button,async()=>{
     if(!confirm("Permanently delete this unpublished resource?"))return;
@@ -133,7 +156,7 @@ export function mountMEMediaStudio(sb,user,host){
     if(!deleted.length)throw Error("Could not delete the draft.");
     const cleanup=await sb.storage.from(bucketName).remove([row.object_path]);
     await load();
-    status.textContent=cleanup.error?"Draft removed. File cleanup needs owner attention.":"Draft deleted.";
+    window.dispatchEvent(new Event("me-media-changed"));status.textContent=cleanup.error?"Draft removed. File cleanup needs owner attention.":"Draft deleted.";
    }),status);
   }
  }
@@ -148,7 +171,7 @@ export function mountMEMediaStudio(sb,user,host){
  async function load(){
   const token=++revision;
   const [media,assignments]=await Promise.all([
-   read(sb.from("evolve_me_media").select("id,title,description,media_type,object_path,published,audience,client_id").eq("coach_id",user.id).order("created_at",{ascending:false}).limit(100)),
+   read(sb.from("evolve_me_media").select("id,published,audience,client_id,"+mediaFields).eq("coach_id",user.id).order("created_at",{ascending:false}).limit(100)),
    read(sb.from("evolve_me_assignments").select("client_id,client_label").eq("coach_id",user.id).eq("active",true).order("client_label"))
   ]);
   if(token!==revision)return;
@@ -175,7 +198,7 @@ export function mountMEMediaStudio(sb,user,host){
    try{
     const path=user.id+"/"+crypto.randomUUID();
     const record={title:title.value.trim(),description:description.value.trim(),
-     object_path:path,media_type:types[uploadFile.type],audience:target,client_id:target==="client"?client.value:null};
+     object_path:path,media_type:types[uploadFile.type],category:category.value,cover:cover.value,featured:featured.checked,audience:target,client_id:target==="client"?client.value:null};
     await read(sb.storage.from(bucketName).upload(path,uploadFile,{contentType:uploadFile.type,upsert:false}));
     const result=await sb.from("evolve_me_media").insert(record);
     if(result.error){
@@ -184,7 +207,7 @@ export function mountMEMediaStudio(sb,user,host){
     }
     form.reset();clientLabel.hidden=true;client.required=false;
     view.value=target;
-    await load();status.textContent="Draft uploaded. Publish it when you’re ready.";
+    await load();window.dispatchEvent(new Event("me-media-changed"));status.textContent="Draft uploaded. Publish it when you’re ready.";
    }catch(error){status.textContent=error.message||"Could not upload the file."}
   });
  };
@@ -200,21 +223,29 @@ export function mountMEMediaLibrary(sb,tile){
   area.className="me-client-library";
   el("h3",audience==="members"?"M.E Library":"Shared privately with you",area);
   const status=el("p","",area);status.setAttribute("role","status");
+  const filter=choices(area,"Browse collections",{all:"All collections",...categories},"all");
+  const featured=el("div","",area);featured.className="me-media-cards";
   const rows=el("div","",area);rows.className="me-media-cards";
-  return {audience,status,rows};
+  return {audience,status,rows,featured,filter};
  });
  let revision=0;
  async function load(){
   const token=++revision;
   if(!tile.open)return;
-  await Promise.all(libraries.map(async({audience,status,rows})=>{
-   rows.replaceChildren();status.textContent="Loading…";
+  await Promise.all(libraries.map(async({audience,status,rows,featured,filter})=>{
+   rows.replaceChildren();featured.replaceChildren();status.textContent="Loading…";
    try{
-    const media=await read(sb.from("evolve_me_media").select("title,description,media_type,object_path")
+    const media=await read(sb.from("evolve_me_media").select(mediaFields)
      .eq("published",true).eq("audience",audience).order("created_at",{ascending:false}).limit(100));
     if(token!==revision||!tile.open)return;
-    status.textContent=media.length?"":audience==="members"?"No shared resources yet.":"No private resources have been shared with you yet.";
-    for(const row of media)openResource(sb,row,resourceCard(row,rows),status);
+    function render(){
+     rows.replaceChildren();featured.replaceChildren();
+     const matches=media.filter(row=>filter.value==="all"||row.category===filter.value);
+     status.textContent=matches.length?"":"No resources in this collection.";
+     if(!media.length)status.textContent=audience==="members"?"No shared resources yet.":"No private resources have been shared with you yet.";
+     for(const row of matches)openResource(sb,row,resourceCard(row,row.featured?featured:rows),status);
+    }
+    filter.onchange=render;render();
    }catch{if(token===revision)status.textContent="Unable to load this library."}
   }));
  }

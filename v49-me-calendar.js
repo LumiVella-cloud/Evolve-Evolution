@@ -56,6 +56,36 @@ export function mountMECalendar(sb,user,host,clientSelect){
   finally{save.disabled=false}
  };
 
+ const recurring=element("details","",root);
+ element("summary","Add weekly availability",recurring);
+ const repeatForm=element("form","",recurring);
+ const recurringField=(label,type,value,min,max)=>{
+  const field=element("input","",element("label",label,repeatForm));field.type=type;field.required=true;
+  if(value!==undefined)field.value=value;
+  if(min!==undefined)field.min=min;
+  if(max!==undefined)field.max=max;
+  return field;
+ };
+ const first=recurringField("First date","date",selected,localDate.format(new Date()));
+ const begin=recurringField("Start time (SAST)","time","14:00");
+ const end=recurringField("End time (SAST)","time","17:00");
+ const length=recurringField("Session minutes","number",45,15,120);
+ const pause=recurringField("Break between sessions (minutes)","number",15,0,120);
+ const weeks=recurringField("Number of weeks","number",4,1,12);
+ element("p","Times repeat on the weekday you choose. Pause individual slots on dates you’ll be away.",repeatForm);
+ const repeatButton=element("button","Add weekly times",repeatForm);
+ const repeatStatus=element("p","",repeatForm);repeatStatus.setAttribute("role","status");
+ repeatForm.onsubmit=async event=>{
+  event.preventDefault();repeatButton.disabled=true;
+  try{
+   const count=await get(sb.rpc("evolve_me_add_weekly_slots",{p_first:first.value,p_start:begin.value,p_end:end.value,
+    p_minutes:Number(length.value),p_break:Number(pause.value),p_weeks:Number(weeks.value)}));
+   selected=first.value;date.value=selected;
+   repeatStatus.textContent=count?count+" new times added. Existing or overlapping times were skipped.":"No new times added. These times may already exist or overlap.";
+   await load();
+  }catch(error){repeatStatus.textContent=error.message||"Could not add weekly availability."}
+  finally{repeatButton.disabled=false}
+ };
  function range(){
   if(view==="day")return [selected,ymd(next(selected,1))];
   const picked=next(selected,0);
