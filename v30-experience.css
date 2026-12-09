@@ -341,3 +341,10 @@ body[data-experience="member"] #overview #goal + a:focus-visible {
 .portal .v30-target-method>summary{cursor:pointer;color:var(--gold);font-weight:650}
 .portal .v30-target-method a{color:var(--gold)}
 @media(max-width:600px){.portal #v30TargetForm>.grid{grid-template-columns:1fr}.portal .v30-target-summary{grid-template-columns:1fr}.portal .v30-target-progress-grid{grid-template-columns:1fr}}
+
+/* Online group session and provider scheduling cards */
+.v30-online-session-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.v30-online-session-card h3,.v30-online-session-card p{margin:.2rem 0}
+.v30-online-session-card>a.outline{display:inline-flex;padding:10px 15px;border-radius:7px;text-decoration:none}
+.v30-online-session-request{width:100%;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+#onlineGroupAdmin .card,#providerSchedule .card{margin:12px 0}
