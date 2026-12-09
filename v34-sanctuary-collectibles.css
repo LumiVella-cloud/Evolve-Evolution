@@ -1,0 +1,37 @@
+
+.v30-sanctuary-item-art.v34-collectible-icon {
+  display:grid;
+  place-items:center;
+  font-size:clamp(2.3rem,5vw,4rem);
+  background:radial-gradient(ellipse at 50% 75%, #375640, #142b25 65%, #101e18);
+}
+.v34-collectible-icon[data-collectible="sunstone"],
+.v34-collectible-icon[data-collectible="phoenix"],
+.v34-collectible-icon[data-collectible="windchime"] {
+  background:radial-gradient(ellipse at 50% 75%, #694b2b, #2f2920 65%, #191914);
+}
+.v34-collectible-icon[data-collectible="moonflower"],
+.v34-collectible-icon[data-collectible="waterfall"] {
+  background:radial-gradient(ellipse at 50% 75%, #2d5060, #202e45 65%, #172231);
+}
+.v34-garden-collectibles {
+  position:absolute;
+  inset:auto .65rem .65rem auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:.25rem;
+  max-width:50%;
+  pointer-events:none;
+}
+.v34-garden-collectibles:empty { display:none; }
+.v34-garden-collectibles .v34-collectible-icon {
+  display:grid;
+  place-items:center;
+  width:clamp(1.35rem,4vw,2.2rem);
+  aspect-ratio:1;
+  font-size:clamp(.85rem,2.4vw,1.3rem);
+  border-radius:50%;
+  background:#17382be8;
+  border:1px solid #bda56e;
+}
