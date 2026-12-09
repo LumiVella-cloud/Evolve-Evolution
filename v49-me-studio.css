@@ -36,3 +36,16 @@
 .me-calendar-list article{padding:.65rem .8rem;border-left:3px solid #d0af6f;background:#11271e;border-radius:.4rem}
 .me-calendar-controls button[aria-pressed=true]{background:#e6c789;color:#14231b}
 @media(max-width:680px){.me-studio-library-grid{grid-template-columns:1fr}.me-calendar-grid button{padding:.32rem .18rem;font-size:.82rem}.me-studio-shell nav{gap:.5rem .85rem}}
+
+.me-studio-shell #meToday{order:-4}
+.me-studio-shell #meAssignedClients{order:-3}
+.me-studio-shell #meClientWorkspace{order:-2}
+.me-studio-shell #meMediaStudio{order:-1}
+.me-studio-shell #studio nav{order:-5}
+.me-studio-shell #meClientWorkspace>p{font-weight:650}
+.me-staff-notes{margin-top:1rem;padding:.8rem;border:1px solid #b7cbae50;border-radius:.75rem}
+.me-collection-cover{position:relative;isolation:isolate;overflow:hidden;min-height:5.25rem}
+.me-collection-cover img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.66;z-index:-1}
+.me-cover-symbol{color:#ffe1a7;padding:.2rem .7rem;background:#0c281ebf;border-radius:.5rem}
+.me-client-library .me-media-cards+.me-media-cards{margin-top:.7rem}
+.me-studio-shell input[type=checkbox]{width:auto;justify-self:start;accent-color:#e5c389}
