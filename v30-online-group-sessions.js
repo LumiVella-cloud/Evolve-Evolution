@@ -60,6 +60,11 @@ function render(sessions){
    });
    card.append(form);
   }
+  if(["awaiting_payment","payment_expired","booked"].includes(session.my_status)){
+   const help=card.appendChild(node("a","I need help with this booking"));
+   help.href="#v30Support";
+   help.className="v54-booking-help";
+  }
   list.append(card);
  }
 }
