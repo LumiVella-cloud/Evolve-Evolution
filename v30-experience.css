@@ -269,3 +269,54 @@ body[data-experience="member"] #overview #goal + a:focus-visible {
 .portal.v30-light #v30FoodDiary .v30-food-profile{color:#31483a}
 @media(max-width:600px){.portal #v30FoodDiary .v30-food-suggestions:not([hidden]){max-height:55vh;padding:7px}.portal #v30FoodDiary .v30-food-suggestion{padding:10px}}
 @media(prefers-reduced-motion:reduce){.portal #v30FoodDiary .v30-food-suggestion{transition:none!important}}
+
+
+/* Planner: date views, colour-coded personal events and the daily reflection prompt. */
+.portal #planner .v30-planner-view-switch{display:flex;gap:.45rem;margin:0 0 1rem;padding:.35rem;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.portal #planner .v30-planner-view-switch button{min-height:42px;padding:.55rem 1rem;background:transparent;color:var(--ivory);border:0;border-radius:999px}
+.portal #planner .v30-planner-view-switch button[aria-pressed=true]{background:var(--gold);color:#14251b}
+.portal #planner .v30-planner-calendar{padding:clamp(14px,3vw,24px)}
+.portal #planner .v30-planner-calendar>.planner-head{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.portal #planner .v30-planner-calendar>.planner-head h3{flex:1;margin:0;text-align:center}
+.portal #planner .v30-planner-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;margin-top:16px;align-items:start}
+.portal #planner .v30-planner-agenda,.portal #planner .v30-daily-plan-card{min-width:0}
+.portal #planner .v30-calendar-grid:not(.v30-calendar-labels){gap:6px}
+.portal #planner .v30-calendar-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:6px 2px}
+.portal #planner .v30-calendar-day[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
+.portal #planner .v30-planner-dots{display:flex;gap:3px;min-height:6px;justify-content:center}
+.portal #planner .v30-planner-dots i{width:6px;height:6px;border-radius:50%;background:var(--event-color)}
+.portal #planner [data-category=appointment]{--event-color:#c6a8e8}
+.portal #planner [data-category=task]{--event-color:#90b1e2}
+.portal #planner [data-category=workout]{--event-color:#8ec49e}
+.portal #planner [data-category=meal]{--event-color:#e1c276}
+.portal #planner [data-category=selfcare]{--event-color:#87c5ce}
+.portal #planner [data-category=personal]{--event-color:#e4a673}
+.portal #planner .v30-planner-layout .v30-calendar-legend{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin:.6rem 0 1rem}
+.portal #planner .v30-calendar-legend span{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--muted)}
+.portal #planner .v30-calendar-legend span:before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--event-color)}
+.portal #planner .v30-planner-events{display:grid;gap:.55rem}
+.portal #planner .v30-planner-event{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--event-color);border-radius:12px;background:linear-gradient(110deg,#ffffff08,transparent 75%),var(--panel)}
+.portal #planner .v30-planner-event-info{display:grid;grid-template-columns:minmax(65px,auto) minmax(0,1fr);align-items:baseline;gap:.15rem .7rem;min-width:0}
+.portal #planner .v30-planner-event-info strong{overflow-wrap:anywhere}
+.portal #planner .v30-planner-event-info>small{grid-row:span 2;color:var(--gold);font-weight:650}
+.portal #planner .v30-planner-category{font-size:.78rem;color:var(--muted)}
+.portal #planner .v30-planner-event-actions{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}
+.portal #planner .v30-planner-event-actions button{min-height:40px;padding:.45rem .7rem;background:transparent;color:var(--ivory);border:1px solid var(--line)}
+.portal #planner .v30-planner-add{margin-top:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.portal #planner .v30-planner-add>summary{padding:12px;cursor:pointer;color:var(--gold);font-weight:650}
+.portal #planner .v30-planner-add form{display:grid;gap:.75rem;padding:12px;border-top:1px solid var(--line)}
+.portal #planner .v30-planner-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.portal #planner .v30-planner-day-view{padding:1rem;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#dfbf7618,transparent)}
+.portal #planner .v30-planner-day-summary{display:grid;gap:.25rem}.portal #planner .v30-planner-day-summary strong{font:1.35rem Georgia,serif;color:var(--gold)}
+.portal #planner .v30-planner-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.portal #planner .v30-week-day{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:145px;padding:10px;text-align:left;background:var(--panel);color:var(--ivory);border:1px solid var(--line);border-radius:12px;white-space:normal}
+.portal #planner .v30-week-day[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.portal #planner .v30-week-day[data-today=true]{background:linear-gradient(145deg,#dfbf7620,var(--panel))}
+.portal #planner .v30-week-day-items{display:grid;gap:4px;width:100%;margin-top:4px}
+.portal #planner .v30-planner-chip{display:block;overflow:hidden;padding:3px 5px;border-left:3px solid var(--event-color);border-radius:4px;background:#ffffff0b;font-size:.68rem;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.portal #planner .v30-daily-prompt{padding:14px;margin:1rem 0;border:1px solid #c4a66b70;border-radius:14px;background:linear-gradient(130deg,#c4a66b18,transparent)}
+.portal #planner .v30-daily-prompt>p{font:1.2rem/1.45 Georgia,serif;color:var(--gold);margin:.35rem 0 .8rem}
+.portal #planner .v30-daily-prompt textarea{min-height:110px}
+@media(max-width:900px){.portal #planner .v30-planner-layout{grid-template-columns:1fr}.portal #planner .v30-planner-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.portal #planner .v30-planner-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal #planner .v30-week-day{min-height:115px}.portal #planner .v30-calendar-day{min-height:52px}.portal #planner .v30-planner-event{align-items:flex-start;flex-direction:column}.portal #planner .v30-planner-event-info{grid-template-columns:minmax(58px,auto) minmax(0,1fr);width:100%}.portal #planner .v30-planner-event-actions{width:100%;justify-content:flex-start}.portal #planner .v30-planner-view-switch{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.portal #planner .v30-planner-view-switch button{padding-inline:.5rem}}
+@media(prefers-reduced-motion:reduce){.portal #planner .v30-planner-event,.portal #planner .v30-week-day{transition:none!important}}
