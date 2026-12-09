@@ -1,0 +1,13 @@
+body { background:#0c1913; color:#f7f3e9; font:1rem/1.5 system-ui,sans-serif; }
+main { max-width:54rem; margin:auto; padding:1.5rem; }
+h1,h2,h3 { font-family:Georgia,serif; }
+a { color:#e0c487; }
+section,article { background:#15281e; border:1px solid #74917b; border-radius:1rem; margin:1rem 0; padding:1rem; }
+form { display:grid; gap:.65rem; margin:1rem 0; }
+label { display:grid; gap:.25rem; }
+input,textarea,button { font:inherit; border:1px solid #74917b; border-radius:.5rem; padding:.55rem .75rem; max-width:100%; }
+input,textarea { color:inherit; background:#101d16; }
+button { color:#15281e; background:#e0c487; width:fit-content; cursor:pointer; }
+button:disabled { opacity:.55; cursor:wait; }
+p,output,li { overflow-wrap:anywhere; }
+[hidden] { display:none !important; }
