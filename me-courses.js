@@ -4,6 +4,7 @@ const sb=createClient("https://hcatisdfrdnbnsjfgycm.supabase.co","sb_publishable
 const bucket=sb.storage.from("evolve-me-courses");
 const el=id=>document.getElementById(id);
 const status=el("courseStatus");
+const selectedLesson=new URLSearchParams(location.search).get("lesson");
 
 function node(tag,text,parent){
   const element=document.createElement(tag);
@@ -34,12 +35,12 @@ function field(form,title,name,type){
   input.required=true;
   return input;
 }
-async function files(course,container){
+async function files(path,container){
   const list=node("ul","",container);
   try{
     const entries=[];
     for(let offset=0;;offset+=100){
-      const page=await result(bucket.list(course.id,{limit:100,offset,sortBy:{column:"name",order:"asc"}}));
+      const page=await result(bucket.list(path,{limit:100,offset,sortBy:{column:"name",order:"asc"}}));
       entries.push(...page);
       if(page.length<100)break;
     }
@@ -48,10 +49,27 @@ async function files(course,container){
       if(!file.id)continue;
       const button=node("button","Download "+file.name,node("li","",list));
       button.type="button";
+      if(/\.(mp4|webm)$/i.test(file.name)){
+        const play=node("button","Play video",button.parentElement);
+        play.type="button";
+        play.onclick=async()=>{
+          play.disabled=true;
+          try{
+            const {signedUrl}=await result(bucket.createSignedUrl(path+"/"+file.name,3600));
+            const video=node("video","",play.parentElement);
+            video.src=signedUrl;
+            video.controls=true;
+            video.playsInline=true;
+            video.style.maxWidth="100%";
+            video.preload="metadata";
+            play.remove();
+          }catch{status.textContent="This video could not be opened.";play.disabled=false}
+        };
+      }
       button.onclick=async()=>{
         button.disabled=true;
         try{
-          const data=await result(bucket.download(course.id+"/"+file.name));
+          const data=await result(bucket.download(path+"/"+file.name));
           const objectUrl=URL.createObjectURL(data);
           const link=node("a","",null);
           link.href=objectUrl;
@@ -64,7 +82,91 @@ async function files(course,container){
     }
   }catch{node("li","Files are temporarily unavailable.",list)}
 }
-async function render(isAdmin){
+function uploadFiles(path,container,fileList){
+  const upload=node("form","",container);
+  const uploadInput=field(upload,"Course file (up to 50 MB)","file","file");
+  node("button","Upload file",upload);
+  submit(upload,async()=>{
+    const file=uploadInput.files[0];
+    if(!file||file.size>50*1024*1024)throw Error("Choose a file up to 50 MB.");
+    const name=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,120);
+    if(!name||name==="."||name==="..")throw Error("Enter a valid filename.");
+    await result(bucket.upload(path+"/"+name,file,{upsert:false}));
+    upload.reset();
+    fileList.replaceChildren();
+    await files(path,fileList);
+    status.textContent="File uploaded.";
+  });
+
+}
+
+async function lessons(course,card,isAdmin){
+  const section=node("section","",card);
+  node("h4","Lessons",section);
+  const list=await result(sb.from("evolve_me_course_lessons").select("id,position,title,instructions")
+    .eq("course_id",course.id).order("position"));
+  const progress=!isAdmin&&list.length
+    ?await result(sb.from("evolve_me_lesson_progress").select("lesson_id").in("lesson_id",list.map(lesson=>lesson.id))):[];
+  const completed=new Set(progress.map(item=>item.lesson_id));
+  if(!list.length)node("p","No lessons have been added yet.",section);
+  if(!isAdmin&&list.length){
+    node("p",completed.size+" of "+list.length+" lessons completed",section);
+    node("p","Finish every lesson to earn an M.E course collectible in your Sanctuary.",section);
+  }
+  for(const lesson of list){
+    const details=node("details","",section);
+    details.id="lesson-"+lesson.id;
+    node("summary",lesson.position+". "+lesson.title+(completed.has(lesson.id)?" · Completed":""),details);
+    if(lesson.instructions)node("p",lesson.instructions,details);
+    const path=course.id+"/"+lesson.id;
+    const resources=node("div","",details);
+    let loaded=false;
+    function loadResources(){
+      if(loaded)return;
+      loaded=true;
+      void files(path,resources);
+    }
+    details.addEventListener("toggle",()=>{if(details.open)loadResources()});
+    if(isAdmin)uploadFiles(path,details,resources);
+    else if(!completed.has(lesson.id)){
+      const form=node("form","",details);
+      node("button","Mark lesson complete",form);
+      submit(form,async()=>{
+        await result(sb.rpc("evolve_me_complete_lesson",{p_lesson:lesson.id}));
+        completed.add(lesson.id);
+        const next=list.find(item=>!completed.has(item.id));
+        const url=new URL(location.href);
+        if(next)url.searchParams.set("lesson",next.id);
+        else url.searchParams.delete("lesson");
+        history.replaceState(null,"",url);
+        await render(false,next?.id);
+        status.textContent=next?"Lesson complete. Your progress is saved.":"Course complete. Your Sanctuary collectible is ready.";
+      });
+    }
+  }
+  if(!isAdmin) return;
+  const form=node("form","",section);
+  const order=field(form,"Lesson order","position","number");
+  order.min=1;
+  order.max=9999;
+  order.value=String((list.at(-1)?.position||0)+1);
+  const title=field(form,"Lesson title","title","text");
+  title.maxLength=150;
+  const instructions=node("textarea","",node("label","Lesson instructions or activity",form));
+  instructions.name="instructions";
+  instructions.maxLength=12000;
+  node("button","Add lesson",form);
+  submit(form,async()=>{
+    const lesson=await result(sb.from("evolve_me_course_lessons").insert({
+      course_id:course.id,position:Number(order.value),title:title.value.trim(),
+      instructions:instructions.value.trim()
+    }).select("id").single());
+    await render(true,lesson.id);
+    status.textContent="Lesson added. You can now upload its resources.";
+  });
+}
+
+async function render(isAdmin,openLesson=selectedLesson){
   const rows=el(isAdmin?"courseAdminRows":"courseMemberRows");
   const courses=await result(sb.from("evolve_me_courses").select("id,title,description,listed,price_note").order("title"));
   rows.replaceChildren();
@@ -74,22 +176,10 @@ async function render(isAdmin){
     node("h3",course.title,card);
     if(course.description)node("p",course.description,card);
     const fileList=node("div","",card);
-    void files(course,fileList);
+    void files(course.id,fileList);
+    await lessons(course,card,isAdmin);
     if(!isAdmin) continue;
-    const upload=node("form","",card);
-    const uploadInput=field(upload,"Course file (up to 50 MB)","file","file");
-    node("button","Upload file",upload);
-    submit(upload,async()=>{
-      const file=uploadInput.files[0];
-      if(!file||file.size>50*1024*1024)throw Error("Choose a file up to 50 MB.");
-      const name=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,120);
-      if(!name||name==="."||name==="..")throw Error("Enter a valid filename.");
-      await result(bucket.upload(course.id+"/"+name,file,{upsert:false}));
-      upload.reset();
-      fileList.replaceChildren();
-      await files(course,fileList);
-      status.textContent="Course file uploaded.";
-    });
+    uploadFiles(course.id,card,fileList);
     const listing=node("form","",card);
     const note=field(listing,"Price or payment instructions","priceNote","text");
     note.required=false;
@@ -105,28 +195,52 @@ async function render(isAdmin){
         listed:visibility.value==="listed",price_note:note.value.trim()}).eq("id",course.id));
       status.textContent="Listing updated.";
     });
-    const bookings=node("div","",card);
-    node("h4","Booking requests",bookings);
-    const roster=await result(sb.rpc("evolve_me_course_roster",{p_course:course.id}));
-    if(!roster.length)node("p","No requests yet.",bookings);
-    for(const member of roster){
-      const form=node("form","",bookings);
-      node("p",member.display_name+" ("+member.login+") · "+(member.paid?"Paid":"Awaiting payment"),form);
-      node("button",member.paid?"Generate access code":"Mark payment received",form);
+
+  }
+  if(openLesson){
+    const target=el("lesson-"+openLesson);
+    if(target){target.open=true;target.scrollIntoView({block:"start"});}
+  }
+}
+
+async function bookingDashboard(){
+  const root=el("bookingDashboard");
+  const bookings=await result(sb.rpc("evolve_me_bookings_dashboard"));
+  root.replaceChildren();
+  const filter=node("select","",node("label","Booking status",root));
+  const stages=["Awaiting payment","Ready for code","Code generated","Unlocked"];
+  node("option","All bookings",filter).value="";
+  for(const stage of stages)node("option",stage+" ("+bookings.filter(row=>row.stage===stage).length+")",filter).value=stage;
+  const rows=node("div","",root);
+  function draw(){
+    rows.replaceChildren();
+    const matches=bookings.filter(row=>!filter.value||row.stage===filter.value);
+    if(!matches.length)node("p","No matching requests.",rows);
+    for(const booking of matches){
+      const form=node("form","",rows);
+      node("strong",booking.course_title+" · "+booking.display_name,form);
+      node("span",booking.login+" · "+booking.stage,form);
+      if(booking.stage==="Unlocked")continue;
+      const awaiting=booking.stage==="Awaiting payment";
+      node("button",awaiting?"Mark payment received":booking.stage==="Ready for code"?"Generate access code":"Replace access code",form);
       const output=node("output","",form);
       submit(form,async()=>{
-        if(!member.paid){
-          await result(sb.rpc("evolve_me_record_course_payment",{p_course:course.id,p_member:member.member_id}));
-          await render(true);
-          status.textContent="Payment recorded. You can now generate the access code.";
-          return;
+        if(awaiting){
+          await result(sb.rpc("evolve_me_record_course_payment",{p_course:booking.course_id,p_member:booking.member_id}));
+          booking.stage="Ready for code";
+          filter.value="";
+          draw();
+          status.textContent="Payment recorded. The access code can now be generated.";
+        }else{
+          const code=await result(sb.rpc("evolve_me_assign_course",{p_course:booking.course_id,p_login:booking.login}));
+          output.textContent=code;
+          status.textContent="Share this code privately with "+booking.display_name+".";
         }
-        const code=await result(sb.rpc("evolve_me_assign_course",{p_course:course.id,p_login:member.login}));
-        output.textContent="Code for "+member.display_name+": "+code;
-        status.textContent="Share the code privately with the member. Generating a new code replaces the previous code.";
       });
     }
   }
+  filter.onchange=draw;
+  draw();
 }
 
 async function catalogue(){
@@ -158,6 +272,8 @@ async function start(){
   const isAdmin=await result(sb.rpc("evolve_me_course_admin"));
   el(isAdmin?"courseAdmin":"courseMember").hidden=false;
   if(isAdmin){
+    await bookingDashboard();
+    el("refreshCourseBookings").onclick=()=>bookingDashboard().catch(error=>{status.textContent=error.message});
     submit(el("createCourse"),async fields=>{
       await result(sb.from("evolve_me_courses").insert({title:fields.title.value.trim(),
         description:fields.description.value.trim(),price_note:fields.priceNote.value.trim(),created_by:user.id}));
