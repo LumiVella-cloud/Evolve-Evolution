@@ -16,11 +16,11 @@ export async function loadMemberBookings(sb,userId) {
     read(sb.rpc("evolve_online_group_catalog"))
   ]);
   const items=[];
-  function add(id,title,start,status,href) {
+  function add(id,title,start,status,href,joinUrl,duration) {
     const date=new Date(start);
     if(!start || !Number.isFinite(date.getTime())) return;
     items.push({id,title,status,href,category:"appointment",day:dayKey(date),
-      start_time:date.toTimeString().slice(0,5),timestamp:date.getTime()});
+      joinUrl,duration,start_time:date.toTimeString().slice(0,5),timestamp:date.getTime()});
   }
   for(const session of privateRows.value||[]) {
     let status="Waiting for payment link";
@@ -30,7 +30,7 @@ export async function loadMemberBookings(sb,userId) {
     add(session.id,session.service,session.requested_at,status,"#privateSessions");
   }
   for(const session of groupRows.value||[]) {
-    if(session.my_status==="booked") add(session.id,session.title,session.starts_at,"Confirmed","#onlineGroupSessions");
+    if(session.my_status==="booked") add(session.id,session.title,session.starts_at,"Confirmed","#onlineGroupSessions",session.join_url,session.duration_minutes);
     if(session.my_status==="awaiting_payment") add(session.id,session.title,session.starts_at,"Waiting for payment verification","#onlineGroupSessions");
   }
   return {items:items.sort((a,b)=>a.timestamp-b.timestamp),
@@ -112,8 +112,29 @@ export function mountToday(sb,userId,planner) {
       .eq("user_id",userId).eq("day",day).maybeSingle()),plan=>
       plan?.reflection?.trim()?"Today's reflection is saved.":"Today's prompt is ready for you.");
   }
-  for(const event of ["focus","hashchange","member-bookings-changed"]) window.addEventListener(event,()=>{
+  for(const event of ["focus","hashchange","member-bookings-changed","member-week-changed"]) window.addEventListener(event,()=>{
     if(!location.hash||location.hash==="#overview") refresh();
   });
   refresh();
+}
+
+export function bookingReminder(item) {
+  const start=new Date(item.timestamp);
+  const format=date=>date.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const escape=value=>String(value).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+  const portal=new URL(item.href,location.href).href;
+  const join=/^https:\/\//i.test(item.joinUrl||"")?item.joinUrl:portal;
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Evolve-Evolution//Bookings//EN",
+    "BEGIN:VEVENT","UID:"+escape(item.id)+"@evolve-evolution.co.za","DTSTAMP:"+format(new Date()),
+    "DTSTART:"+format(start),"SUMMARY:"+escape(item.title),"URL:"+join,
+    "DESCRIPTION:"+escape("Open your session: "+join)];
+  if(Number(item.duration)>0) lines.push("DTEND:"+format(new Date(item.timestamp+item.duration*60000)));
+  lines.push("BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:Your Evolve-Evolution session starts in 30 minutes.",
+    "END:VALARM","END:VEVENT","END:VCALENDAR","");
+  const url=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="evolve-session.ics";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
