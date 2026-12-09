@@ -31,7 +31,7 @@ Deno.serve(async request=>{
   const password=typeof input?.password==="string"?input.password:"";
   const profileType=input?.profileType;
   if(!name||name.length>100||!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(username)||
-    password.length<12||password.length>72||!["member","me","me_admin"].includes(profileType)){
+    password.length<12||password.length>72||!["member","me","me_admin","me_staff"].includes(profileType)){
     return reply(400,{error:"Enter a display name, valid username, profile type and a password of 12 to 72 characters."});
   }
   const admin=createClient(url,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{

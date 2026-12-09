@@ -271,6 +271,11 @@ async function start(){
   if(user?.app_metadata?.managed_password_reset){location.replace("./managed-password.html");return}
   if(!user?.email_confirmed_at){status.textContent="Sign in to view M.E Courses.";return}
   const isAdmin=await result(sb.rpc("evolve_me_course_admin"));
+  if(!isAdmin&&user.app_metadata?.member_profile_type==="me_staff"){
+    const assurance=await result(sb.auth.mfa.getAuthenticatorAssuranceLevel());
+    if(assurance.currentLevel!=="aal2"){status.textContent="Verify your authenticator in Account security to open Course Admin.";return}
+    status.textContent="M.E staff access is unavailable. Contact the Evolve–Evolution administrator.";return;
+  }
   el(isAdmin?"courseAdmin":"courseMember").hidden=false;
   if(isAdmin){
     await bookingDashboard();
