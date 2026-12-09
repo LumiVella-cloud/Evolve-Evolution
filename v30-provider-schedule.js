@@ -81,7 +81,7 @@ function renderStaffDashboard(root,requests,openSlots,groups){
     const next=groups.data?.find(group=>new Date(group.starts_at).toDateString()!==today);
     if(next)line(schedule,"Next group class: "+next.title+" · "+format(next.starts_at));
   }
-  const action=card("Requests to review","Open private requests","#providerPrivateRequests");
+  const action=card("Action Needed","Open private requests","#providerPrivateRequests");
   const pending=requests.filter(item=>item.status==="requested"&&new Date(item.requested_at)>=now);
   const ready=pending.filter(item=>item.payment_status==="paid"&&item.payment_url).length;
   line(action,ready+" ready for your confirmation");

@@ -268,6 +268,7 @@ async function catalogue(){
 }
 async function start(){
   const {data:{user}}=await sb.auth.getUser();
+  if(user?.app_metadata?.managed_password_reset){location.replace("./managed-password.html");return}
   if(!user?.email_confirmed_at){status.textContent="Sign in to view M.E Courses.";return}
   const isAdmin=await result(sb.rpc("evolve_me_course_admin"));
   el(isAdmin?"courseAdmin":"courseMember").hidden=false;
