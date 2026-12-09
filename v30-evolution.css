@@ -352,7 +352,7 @@ body[data-experience="member"] #sanctuary .v30-sanctuary-item-art {
   aspect-ratio: 1 / 1;
   border-radius: .75rem;
   background-color: #193328;
-  background-image: url("./assets/sanctuary-collectibles.png");
+  background-image: url("./assets/sanctuary-collectibles.svg");
   background-repeat: no-repeat;
   background-size: 400% 300%;
   background-position: var(--collectible-position, 0% 0%);
