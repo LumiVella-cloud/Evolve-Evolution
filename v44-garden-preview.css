@@ -1,8 +1,7 @@
 .v45-garden-stage { position:relative; isolation:isolate; width:100%; max-width:720px; margin-inline:auto; }
 .v45-garden-stage > .v30-garden-scene { display:block; width:100%; margin:0; }
 .v56-preview-placement {
- position:absolute; z-index:8; bottom:13.5%; left:37.5%; transform:translateX(-50%);
- width:12%; max-width:4.5rem; pointer-events:none;
+ z-index:8; pointer-events:none;
 }
 #sanctuary .v56-preview-placement > :is(.v30-sanctuary-item-art,.v43-trophy-art) {
  display:grid; place-items:center; width:100%; min-height:0; height:auto; aspect-ratio:1;
@@ -13,7 +12,7 @@
  background:none; box-shadow:none;
 }
 #sanctuary .v56-preview-placement > .v34-collectible-icon {
- font-size:clamp(1.1rem,8vw,3.5rem); line-height:1;
+ font-size:clamp(1rem,5vw,2.7rem); line-height:1;
 }
 .v44-garden-preview {
  position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
