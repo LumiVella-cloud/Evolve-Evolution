@@ -320,3 +320,24 @@ body[data-experience="member"] #overview #goal + a:focus-visible {
 @media(max-width:900px){.portal #planner .v30-planner-layout{grid-template-columns:1fr}.portal #planner .v30-planner-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.portal #planner .v30-planner-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal #planner .v30-week-day{min-height:115px}.portal #planner .v30-calendar-day{min-height:52px}.portal #planner .v30-planner-event{align-items:flex-start;flex-direction:column}.portal #planner .v30-planner-event-info{grid-template-columns:minmax(58px,auto) minmax(0,1fr);width:100%}.portal #planner .v30-planner-event-actions{width:100%;justify-content:flex-start}.portal #planner .v30-planner-view-switch{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.portal #planner .v30-planner-view-switch button{padding-inline:.5rem}}
 @media(prefers-reduced-motion:reduce){.portal #planner .v30-planner-event,.portal #planner .v30-week-day{transition:none!important}}
+
+
+/* Personal nutrition target planner: approachable inputs and readable daily targets. */
+.portal #v30TargetForm{display:grid;gap:1rem;margin:1rem 0}
+.portal #v30TargetForm>.grid{gap:12px}
+.portal .v30-target-results{padding:16px 0 0}
+.portal .v30-target-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.portal .v30-target-summary>div{display:grid;gap:6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#d8bc801a,transparent),var(--panel)}
+.portal .v30-target-summary span,.portal .v30-target-macro small{color:var(--muted);font-size:.86rem}
+.portal .v30-target-summary strong{font:1.35rem Georgia,serif;color:var(--gold)}
+.portal .v30-target-macro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:10px 0 16px}
+.portal .v30-target-macro{display:grid;gap:5px;padding:14px;border:1px solid #c4a66b66;border-radius:14px;background:linear-gradient(145deg,#c4a66b18,transparent),var(--panel)}
+.portal .v30-target-macro strong{font-size:1.15rem;color:var(--gold)}
+.portal .v30-target-progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.portal .v30-target-progress-row{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.portal .v30-target-progress-label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.portal .v30-target-progress-row progress{width:100%;accent-color:var(--gold)}
+.portal .v30-target-method{margin-top:1rem;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.portal .v30-target-method>summary{cursor:pointer;color:var(--gold);font-weight:650}
+.portal .v30-target-method a{color:var(--gold)}
+@media(max-width:600px){.portal #v30TargetForm>.grid{grid-template-columns:1fr}.portal .v30-target-summary{grid-template-columns:1fr}.portal .v30-target-progress-grid{grid-template-columns:1fr}}
