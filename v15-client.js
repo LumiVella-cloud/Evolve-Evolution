@@ -1,3 +1,4 @@
+import {mountGuidedReset} from "./v39-guided-reset.js";
 import {mountMemberActions} from "./v38-action-inbox.js";
 import {mountWeekTools} from "./v32-week.js";
 import {loadMemberBookings,mountToday} from "./v31-today.js?v=36";
@@ -76,7 +77,7 @@ async function refreshPrivacy(){const [e,q]=await Promise.all([sb.from("evolve_p
 $("portal").classList.add("v30-onboarding-pending");await refreshPrivacy().catch(()=>{msg.textContent="Privacy controls temporarily unavailable. Please refresh."});
 let lastWellnessAccess=await checkWellnessAccess();
 if(lastWellnessAccess){try{const {mountMemberTools}=await import("./portal-tools.mjs");await mountMemberTools(sb,user)}catch{status("Member tools could not load.")}}
-if(lastWellnessAccess){try{const {mountEngagement}=await import("./v30-engagement.js?v=36");mountEngagement(sb,user)}catch{const c=$("v30Engagement");if(c)c.textContent="Engagement centre unavailable."}}
+if(lastWellnessAccess){try{const {mountEngagement}=await import("./v30-engagement.js?v=39");mountEngagement(sb,user)}catch{const c=$("v30Engagement");if(c)c.textContent="Engagement centre unavailable."}}
 if(lastWellnessAccess){try{const {mountWellnessCentres}=await import("./v30-wellness-centres.js");mountWellnessCentres(sb,user)}catch{const c=$("v30WellnessCentres");if(c)c.textContent="Wellness centres unavailable."}}
 if(lastWellnessAccess){try{const {mountPersonalCentres}=await import("./v30-personal-centres.js");mountPersonalCentres(sb,user)}catch{const c=$("v30PersonalCentres");if(c)c.textContent="Personal centres unavailable."}}
 if(lastWellnessAccess){try{const {mountSavedProgramme}=await import("./v30-fitness.js");mountSavedProgramme(sb,user)}catch{}}
@@ -156,6 +157,7 @@ window.dispatchEvent(new Event("v30-planner-ready"));
 mountToday(sb,user.id,window.v30PlannerApi);
 mountMemberActions(sb,user.id);
 mountWeekTools(window.v30PlannerApi,user.id);
+void mountGuidedReset(sb,user,window.v30PlannerApi);
 window.v30NutritionTargetApi={
  load:async()=>{const {data,error}=await sb.from("evolve_food_goals").select("age_years,weight_kg,height_cm,sex_equation,ree_kcal,ree_source,activity_level,goal_type,kcal,protein,carbs,fat").eq("user_id",user.id).maybeSingle();if(error)throw error;return data},
  save:async t=>{const row={user_id:user.id,age_years:t.age_years,weight_kg:t.weight_kg,height_cm:t.height_cm,sex_equation:t.sex_equation,ree_kcal:t.ree_kcal,ree_source:t.ree_source,activity_level:t.activity_level,goal_type:t.goal_type,kcal:t.kcal,protein:t.protein,carbs:t.carbs,fat:t.fat,updated_at:new Date().toISOString()};const {error}=await sb.from("evolve_food_goals").upsert(row,{onConflict:"user_id"});if(error)throw error}

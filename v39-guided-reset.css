@@ -1,0 +1,13 @@
+#guidedResetTools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; margin-top:.85rem; }
+#guidedResetTools .card { margin:0; min-width:0; }
+#guidedResetTools summary { font-weight:700; cursor:pointer; }
+#guidedResetTools progress { width:100%; }
+#guidedResetTools :is(button,a) { margin:.3rem .4rem .3rem 0; }
+.v39-reset-trail { display:flex; flex-wrap:wrap; list-style:none; gap:.4rem; padding:0; margin:.85rem 0; }
+.v39-reset-trail li { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; border:1px solid #93a98b; }
+.v39-reset-trail li[data-complete=true] { color:#12241a; background:#b6d19d; border-color:#b6d19d; }
+.v39-reset-trail li[aria-current=step] { outline:2px solid #debc74; outline-offset:2px; }
+.v39-milestones { margin-top:.85rem; }
+.v39-milestones [data-unlocked=true] { border-color:#d9bd82; }
+.v39-milestones [data-unlocked=false] .v30-sanctuary-item-art { filter:saturate(.4); }
+@media(max-width:700px){ #guidedResetTools { grid-template-columns:1fr; } }
