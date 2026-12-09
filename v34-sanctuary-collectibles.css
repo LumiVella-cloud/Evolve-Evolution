@@ -14,24 +14,24 @@
 .v34-collectible-icon[data-collectible="waterfall"] {
   background:radial-gradient(ellipse at 50% 75%, #2d5060, #202e45 65%, #172231);
 }
-.v34-garden-collectibles {
-  position:absolute;
-  inset:auto .65rem .65rem auto;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  gap:.25rem;
-  max-width:50%;
-  pointer-events:none;
+.v59-garden-beds {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,3rem),1fr)); gap:.35rem;
+  padding:.45rem; border:1px solid #5d7155; border-radius:.85rem;
+  background:#193a2c;
 }
-.v34-garden-collectibles:empty { display:none; }
-.v34-garden-collectibles .v34-collectible-icon {
-  display:grid;
-  place-items:center;
-  width:clamp(1.35rem,4vw,2.2rem);
-  aspect-ratio:1;
-  font-size:clamp(.85rem,2.4vw,1.3rem);
+.v59-garden-beds:empty { display:none; }
+.v59-garden-ornament, .v59-garden-beds > .v56-preview-placement {
+  display:grid; place-items:center; min-width:0; aspect-ratio:1;
   border-radius:50%;
-  background:#17382be8;
-  border:1px solid #bda56e;
 }
+#sanctuary .v59-garden-ornament {
+  font-size:clamp(.9rem,4vw,2rem); line-height:1; background:none;
+  filter:drop-shadow(0 2px 2px #07130e99);
+}
+.v59-garden-beds > * { background:radial-gradient(ellipse at 50% 76%,#947051 0 22%,transparent 25%); }
+.v45-garden-stage > [data-garden-plot] {
+  position:absolute; left:var(--garden-left); bottom:var(--garden-bottom); transform:translateX(-50%);
+  width:9%; max-width:4rem; pointer-events:none;
+}
+.v45-garden-stage > .v59-garden-ornament { z-index:4; }
+.v59-garden-beds > .v56-preview-placement { position:relative; }

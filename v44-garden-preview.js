@@ -1,3 +1,5 @@
+import {placeGardenOrnament} from "./v34-sanctuary-collectibles.js?v=59";
+
 const previews=new WeakMap();
 
 export function clearGardenPreview(root){
@@ -10,7 +12,7 @@ export function clearGardenPreview(root){
  previews.delete(root);
 }
 
-export function gardenPreviewButton(root,name,art){
+export function gardenPreviewButton(root,name,art,key=name){
  const button=document.createElement("button");
  button.type="button";
  button.className="outline";
@@ -56,7 +58,7 @@ export function gardenPreviewButton(root,name,art){
   };
   caption.append(label,note);
   panel.append(caption,close);
-  stage.append(placement);
+  placeGardenOrnament(stage,placement,key);
   stage.after(panel);
   previews.set(root,{button,panel,placement});
   button.textContent="End garden preview";
@@ -65,7 +67,7 @@ export function gardenPreviewButton(root,name,art){
    if(parent.tagName==="DETAILS")parent.open=true;
   }
   close.focus({preventScroll:true});
-  stage.scrollIntoView({block:"center"});
+  placement.scrollIntoView({block:"center"});
  };
  return button;
 }
