@@ -2,7 +2,7 @@ export async function mountOnlineGroupAdmin(sb,trainers){
  const $=id=>document.getElementById(id),form=$("onlineGroupSessionForm"),sessionsEl=$("onlineGroupSessionsAdmin"),bookingsEl=$("onlineGroupBookingsAdmin"),status=$("onlineGroupAdminStatus");
  if(!form||!sessionsEl||!bookingsEl)return;
  const options=form.elements.trainer_id,prior=options.value;options.replaceChildren();
- for(const t of trainers){const o=document.createElement("option");o.value=t.id;o.textContent=t.email+" · "+t.provider_role;options.append(o)}
+ for(const t of trainers.filter(x=>x.trainer)){const o=document.createElement("option");o.value=t.id;o.textContent=t.email+" · trainer";options.append(o)}
  if([...options.options].some(x=>x.value===prior))options.value=prior;
  async function result(p){const r=await p;if(r.error)throw Error(r.error.message);return r.data}
  if(!form.dataset.bound){form.dataset.bound="1";form.addEventListener("submit",async e=>{
