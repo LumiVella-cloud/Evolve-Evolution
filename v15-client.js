@@ -1,4 +1,4 @@
-import {mountGuidedReset} from "./v39-guided-reset.js";
+import {mountGuidedReset} from "./v39-guided-reset.js?v=40";
 import {mountMemberActions} from "./v38-action-inbox.js";
 import {mountWeekTools} from "./v32-week.js";
 import {loadMemberBookings,mountToday} from "./v31-today.js?v=36";
@@ -77,7 +77,7 @@ async function refreshPrivacy(){const [e,q]=await Promise.all([sb.from("evolve_p
 $("portal").classList.add("v30-onboarding-pending");await refreshPrivacy().catch(()=>{msg.textContent="Privacy controls temporarily unavailable. Please refresh."});
 let lastWellnessAccess=await checkWellnessAccess();
 if(lastWellnessAccess){try{const {mountMemberTools}=await import("./portal-tools.mjs");await mountMemberTools(sb,user)}catch{status("Member tools could not load.")}}
-if(lastWellnessAccess){try{const {mountEngagement}=await import("./v30-engagement.js?v=39");mountEngagement(sb,user)}catch{const c=$("v30Engagement");if(c)c.textContent="Engagement centre unavailable."}}
+if(lastWellnessAccess){try{const {mountEngagement}=await import("./v30-engagement.js?v=40");mountEngagement(sb,user)}catch{const c=$("v30Engagement");if(c)c.textContent="Engagement centre unavailable."}}
 if(lastWellnessAccess){try{const {mountWellnessCentres}=await import("./v30-wellness-centres.js");mountWellnessCentres(sb,user)}catch{const c=$("v30WellnessCentres");if(c)c.textContent="Wellness centres unavailable."}}
 if(lastWellnessAccess){try{const {mountPersonalCentres}=await import("./v30-personal-centres.js");mountPersonalCentres(sb,user)}catch{const c=$("v30PersonalCentres");if(c)c.textContent="Personal centres unavailable."}}
 if(lastWellnessAccess){try{const {mountSavedProgramme}=await import("./v30-fitness.js");mountSavedProgramme(sb,user)}catch{}}

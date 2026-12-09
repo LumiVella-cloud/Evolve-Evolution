@@ -1,4 +1,4 @@
-import {mountSanctuaryRewards} from "./v30-sanctuary-rewards.js?v=39";
+import {mountSanctuaryRewards} from "./v30-sanctuary-rewards.js?v=40";
 import {mountSanctuaryAdventures} from "./v30-sanctuary-adventures.js";
 import {mountWorlds} from "./v30-sanctuary-worlds.js";
 import {mountAchievements} from "./v30-sanctuary-achievements.js";

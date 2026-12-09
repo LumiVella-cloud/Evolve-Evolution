@@ -1,3 +1,4 @@
+import {bloomPreview} from "./v40-reset-bloom.js";
 export const resetTitle="7-day wellness reset";
 export const resetTask="Guided reset: movement, one habit and a reflection";
 const reset=[
@@ -68,7 +69,8 @@ export async function mountGuidedReset(sb,user,planner){
   content.replaceChildren();
   message.textContent="";
   if(!run){
-   node("p","A short activity, one habit and a reflection each day. Complete the reset at your pace.",content);
+   content.append(bloomPreview(0));
+   node("p","Your Reset Bloom starts as a seed. Complete each day to help it grow, then plant it in the Sanctuary.",content);
    action("Start my reset",content,async()=>{
 
      const existing=await data(sb.from("evolve_challenge_runs").select("id").eq("user_id",user.id)
@@ -95,11 +97,12 @@ export async function mountGuidedReset(sb,user,planner){
    if(done.has(index+1))step.dataset.complete="true";
    if(index===day)step.setAttribute("aria-current","step");
   }
+  content.append(bloomPreview(done.size));
   node("p",done.size+" of 7 days complete · "+done.size*10+" challenge XP",content);
   const bar=node("progress","",content);
   bar.max=7;bar.value=done.size;bar.setAttribute("aria-label","Reset days completed");
   if(day<0){
-   node("p","You finished the reset. Your Reset Bloom is in the Sanctuary collection.",content);
+   node("p","You finished the reset. Open the Sanctuary to choose where to plant your Reset Bloom.",content);
    node("a","Open Sanctuary",content).href="#sanctuary";
    return;
   }
