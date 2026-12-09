@@ -56,7 +56,8 @@ export function gardenPreviewButton(root,name,art){
   };
   caption.append(label,note);
   panel.append(caption,close);
-  stage.append(placement,panel);
+  stage.append(placement);
+  stage.after(panel);
   previews.set(root,{button,panel,placement});
   button.textContent="End garden preview";
   button.setAttribute("aria-pressed","true");

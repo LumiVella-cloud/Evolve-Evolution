@@ -1,14 +1,20 @@
-.v45-garden-stage { position:relative; isolation:isolate; }
+.v45-garden-stage { position:relative; isolation:isolate; width:100%; max-width:720px; margin-inline:auto; }
 .v45-garden-stage > .v30-garden-scene { display:block; width:100%; margin:0; }
 .v56-preview-placement {
- position:absolute; z-index:8; top:49%; left:50%; transform:translateX(-50%);
- width:clamp(3rem,18%,7rem); pointer-events:none;
+ position:absolute; z-index:8; bottom:13.5%; left:37.5%; transform:translateX(-50%);
+ width:12%; max-width:4.5rem; pointer-events:none;
 }
 #sanctuary .v56-preview-placement > :is(.v30-sanctuary-item-art,.v43-trophy-art) {
  display:grid; place-items:center; width:100%; min-height:0; height:auto; aspect-ratio:1;
- margin:0; border-radius:.65rem; box-shadow:0 4px 15px #07130ecc,0 0 0 2px #f0d59b;
+ margin:0; border-radius:0; filter:drop-shadow(0 3px 2px #07130e99);
 }
-.v56-preview-placement .v34-collectible-icon { font-size:clamp(1.6rem,7vw,3.5rem); }
+#sanctuary .v56-preview-placement > .v30-sanctuary-item-art.v34-collectible-icon,
+#sanctuary .v56-preview-placement > .v43-trophy-art {
+ background:none; box-shadow:none;
+}
+#sanctuary .v56-preview-placement > .v34-collectible-icon {
+ font-size:clamp(1.1rem,8vw,3.5rem); line-height:1;
+}
 .v44-garden-preview {
  position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
  gap:.45rem .75rem; margin-top:.45rem; padding:.45rem .65rem;
@@ -17,7 +23,7 @@
 .v44-preview-caption { display:grid; min-width:0; overflow-wrap:anywhere; }
 .v44-preview-caption small { color:#e0cba4; }
 #sanctuary .v44-garden-preview button { margin:0; }
-.v56-preview-placement .v43-trophy-medal { width:2rem;height:2rem;font-size:1.2rem; }
+.v56-preview-placement .v43-trophy-medal { width:2rem;height:2rem;font-size:1.2rem; margin-bottom:0; }
 .v56-preview-placement [data-colour=sage] { --medal-light:#ddf4ba; --medal-dark:#678551; --medal-glow:#3a604c; }
 .v56-preview-placement [data-colour=gold] { --medal-light:#ffe7a1; --medal-dark:#a3652b; --medal-glow:#6a522e; }
 .v56-preview-placement [data-colour=sky] { --medal-light:#d3efff; --medal-dark:#467f9b; --medal-glow:#2e546b; }

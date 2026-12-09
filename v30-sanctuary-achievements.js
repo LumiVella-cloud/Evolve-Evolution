@@ -1,4 +1,4 @@
-import {gardenPreviewButton} from "./v44-garden-preview.js?v=56";
+import {gardenPreviewButton} from "./v44-garden-preview.js?v=57";
 const trophies=[
  {name:"First steps",xp:10,label:"10 XP",symbol:"✦",colour:"sage"},
  {name:"Golden beginnings",xp:50,label:"50 XP",symbol:"☀",colour:"gold"},
