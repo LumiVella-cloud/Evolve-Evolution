@@ -46,7 +46,7 @@ managedProfileForm.onsubmit=async event=>{
   }
   managedProfileForm.reset();
   await load().catch(()=>{});
-  message.textContent=(data.profileType==="me_admin"?"M.E course admin":data.profileType==="me"?"M.E":"Evolve–Evolution")+" profile created. Sign-in username: "+data.username;
+  message.textContent=(data.profileType==="me_staff"?"M.E staff (media and courses)":data.profileType==="me_admin"?"M.E course admin":data.profileType==="me"?"M.E":"Evolve–Evolution")+" profile created. Sign-in username: "+data.username;
  }catch(error){message.textContent=error.message||"Profile creation failed."}
  finally{button.disabled=false}
 };
