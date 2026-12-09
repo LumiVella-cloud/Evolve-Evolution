@@ -1,4 +1,4 @@
-import {mountGardenBloom,bloomPreview} from "./v40-reset-bloom.js";
+import {mountGardenBloom,bloomPreview} from "./v40-reset-bloom.js?v=45";
 import {resetTitle,resetTask} from "./v39-guided-reset.js?v=40";
 
 export function mountWellnessMilestones(sb,user,parent){

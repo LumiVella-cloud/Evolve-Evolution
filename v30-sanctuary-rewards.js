@@ -1,7 +1,7 @@
-import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js";
+import {gardenPreviewButton,clearGardenPreview} from "./v44-garden-preview.js?v=45";
 import {rewardExpansion} from "./v43-sanctuary-catalog.js";
-import {mountWellnessMilestones} from "./v39-wellness-milestones.js?v=40";
-import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=43";
+import {mountWellnessMilestones} from "./v39-wellness-milestones.js?v=45";
+import {decorateCollectible,placeCollectible} from "./v34-sanctuary-collectibles.js?v=45";
 const artPositions={bow:"0% 0%",lantern:"33.333% 0%",crown:"66.667% 0%",stars:"100% 0%"};
 export const rewards=[{id:"bow",name:"Golden bow",xp:50},{id:"crown",name:"Royal crown",xp:200},{id:"lantern",name:"Garden lantern",xp:100},{id:"stars",name:"Starlight garden",xp:350},
   {id:"seedling",name:"Jade seedling",xp:75},
