@@ -1,8 +1,9 @@
+import {mountMyBookings} from "./v61-my-bookings.js";
 import {mountFirstSteps} from "./v54-first-steps.js";
 import {mountGuidedReset} from "./v39-guided-reset.js?v=40";
 import {mountMemberActions} from "./v38-action-inbox.js";
 import {mountWeekTools} from "./v32-week.js";
-import {loadMemberBookings,mountToday} from "./v31-today.js?v=60";
+import {loadMemberBookings,mountToday} from "./v31-today.js?v=61";
 import {mediaArtwork} from "./v30-media-art.mjs";
 
 const $=id=>document.getElementById(id),status=m=>$("status").textContent=m;
@@ -160,6 +161,7 @@ window.v30PlannerApi={
 };
 window.dispatchEvent(new Event("v30-planner-ready"));
 mountToday(sb,user.id,window.v30PlannerApi);
+mountMyBookings(sb,user.id);
 mountFirstSteps(sb,user);
 mountMemberActions(sb,user.id);
 mountWeekTools(window.v30PlannerApi,user.id);

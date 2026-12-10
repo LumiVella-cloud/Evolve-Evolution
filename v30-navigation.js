@@ -1,7 +1,8 @@
 const portal=document.getElementById("portal"),nav=portal?.querySelector("nav.nav");
 if(nav){
-const groups=[["Move",["fitness","assignedTraining","bookings","onlineGroupSessions"]],["Nourish",["nutrition"]],["Restore",["lifestyle"]],["Evolve",["progress","meCoaching"]],["Explore",["memberLibrary","privateSessions"]],["Profile",["profile","membership","contactPreferences","privacyControls","v30Support"]]];
+const groups=[["Move",["fitness","assignedTraining","bookings","myBookings","onlineGroupSessions"]],["Nourish",["nutrition"]],["Restore",["lifestyle"]],["Evolve",["progress","meCoaching"]],["Explore",["memberLibrary","privateSessions"]],["Profile",["profile","membership","contactPreferences","privacyControls","v30Support"]]];
 const originals=new Map([...nav.querySelectorAll('a[href^="#"]')].map(a=>[a.hash.slice(1),a.textContent.replace(/^\d+\s*/,"")]));
+originals.set("myBookings","My Bookings");
 originals.set("meCoaching","M.E Coaching");
 originals.set("v30Support","Help & Support");
 const link=(id,label)=>{const a=document.createElement("a");a.href="#"+id;a.textContent=label;return a};

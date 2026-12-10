@@ -9,32 +9,42 @@ async function read(query) {
   if(error) throw error;
   return data;
 }
-export async function loadMemberBookings(sb,userId) {
-  const [privateRows,groupRows]=await Promise.allSettled([
-    read(sb.from("evolve_private_sessions").select("id,service,requested_at,status,payment_status,payment_url")
-      .eq("user_id",userId).in("status",["requested","confirmed"])),
-    read(sb.rpc("evolve_online_group_catalog"))
-  ]);
+export async function loadMemberBookings(sb,userId,{includeInactive=false}={}) {
+  let privateQuery=sb.from("evolve_private_sessions").select("*").eq("user_id",userId);
+  if(!includeInactive)privateQuery=privateQuery.in("status",["requested","confirmed"]);
+  const sources=await Promise.allSettled([read(privateQuery),read(sb.rpc("evolve_online_group_catalog"))]);
   const items=[];
-  function add(id,title,start,status,href,joinUrl,duration) {
+  function add({id,title,start,status,href,joinUrl,paymentUrl,duration,provider,type,platform,confirmed,inactive}) {
     const date=new Date(start);
-    if(!start || !Number.isFinite(date.getTime())) return;
-    items.push({id,title,status,href,category:"appointment",day:dayKey(date),
-      joinUrl,duration,start_time:date.toTimeString().slice(0,5),timestamp:date.getTime()});
+    if(!start||!Number.isFinite(date.getTime())||(!includeInactive&&inactive))return;
+    items.push({id,calendarId:type+"-"+id,title,status,href,category:"appointment",day:dayKey(date),
+      joinUrl,paymentUrl,duration,provider,type,platform,confirmed,inactive,
+      start_time:date.toTimeString().slice(0,5),timestamp:date.getTime()});
   }
-  for(const session of privateRows.value||[]) {
-    let status="Waiting for payment link";
-    if(session.status==="confirmed") status="Confirmed";
-    else if(session.payment_status==="paid") status="Waiting for provider confirmation";
-    else if(session.payment_url) status="Waiting for payment verification";
-    add(session.id,session.service,session.requested_at,status,"#privateSessions");
+  for(const session of sources[0].value||[]) {
+    const confirmed=session.status==="confirmed";
+    const inactive=!["requested","confirmed"].includes(session.status);
+    const paymentUrl=!inactive&&!confirmed&&session.payment_status!=="paid"?session.payment_url:null;
+    const status=inactive?(session.status==="cancelled"?"Cancelled":session.status==="declined"?"Declined":"Closed request"):
+      confirmed?"Confirmed":session.payment_status==="paid"?"Awaiting provider confirmation":
+      paymentUrl?"Payment required":"Waiting for payment link";
+    add({id:session.id,title:session.service,start:session.requested_at,status,href:"#privateSessions",
+      type:"private",provider:session.provider_name,joinUrl:confirmed?session.join_url:null,
+      paymentUrl,duration:session.duration_minutes,confirmed,inactive});
   }
-  for(const session of groupRows.value||[]) {
-    if(session.my_status==="booked") add(session.id,session.title,session.starts_at,"Confirmed","#onlineGroupSessions",session.join_url,session.duration_minutes);
-    if(session.my_status==="awaiting_payment") add(session.id,session.title,session.starts_at,"Waiting for payment verification","#onlineGroupSessions");
+  for(const session of sources[1].value||[]) {
+    const confirmed=session.my_status==="booked";
+    const pending=session.my_status==="awaiting_payment";
+    const expired=session.my_status==="payment_expired";
+    if(!confirmed&&!pending&&!expired&&session.my_status!=="cancelled")continue;
+    add({id:session.id,title:session.title,start:session.starts_at,href:"#onlineGroupSessions",
+      status:confirmed?"Confirmed":pending?"Payment hold active":expired?"Payment hold expired":"Cancelled",
+      type:"group",provider:session.trainer_name,platform:session.platform,
+      joinUrl:confirmed?session.join_url:null,paymentUrl:pending?session.payment_url:null,
+      duration:session.duration_minutes,confirmed,inactive:!confirmed&&!pending});
   }
   return {items:items.sort((a,b)=>a.timestamp-b.timestamp),
-    partial:[privateRows,groupRows].some(result=>result.status==="rejected")};
+    partial:sources.some(result=>result.status==="rejected")};
 }
 
 export function mountToday(sb,userId,planner) {
@@ -53,7 +63,7 @@ export function mountToday(sb,userId,planner) {
     root.append(article);
     return {detail,link};
   }
-  const next=card("Next session","Open planner","#planner");
+  const next=card("Next session","Open My Bookings","#myBookings");
   const tasks=card("Today's tasks","Open today's plan","#planner");
   const food=card("Food diary","Open nutrition","#nutrition");
   const reflection=card("Daily reflection","Open daily prompt","#planner");
@@ -88,8 +98,8 @@ export function mountToday(sb,userId,planner) {
     }
     show(next,planner.bookings(),({items,partial})=>{
       const item=items.find(booking=>booking.timestamp>=Date.now());
-      next.link.href=item?.href||"#planner";
-      next.link.textContent=item?"View booking":"Open planner";
+      next.link.href="#myBookings";
+      next.link.textContent=item?"View My Bookings":"Open My Bookings";
       if(!item) return partial?"Some bookings are temporarily unavailable.":"No upcoming sessions on your schedule.";
       return item.title+" · "+new Date(item.timestamp).toLocaleString(undefined,{weekday:"short",
         month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" · "+item.status;
@@ -125,7 +135,7 @@ export function bookingReminder(item) {
   const portal=new URL(item.href,location.href).href;
   const join=/^https:\/\//i.test(item.joinUrl||"")?item.joinUrl:portal;
   const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Evolve-Evolution//Bookings//EN",
-    "BEGIN:VEVENT","UID:"+escape(item.id)+"@evolve-evolution.co.za","DTSTAMP:"+format(new Date()),
+    "BEGIN:VEVENT","UID:"+escape(item.calendarId||item.id)+"@evolve-evolution.co.za","DTSTAMP:"+format(new Date()),
     "DTSTART:"+format(start),"SUMMARY:"+escape(item.title),"URL:"+join,
     "DESCRIPTION:"+escape("Open your session: "+join)];
   if(Number(item.duration)>0) lines.push("DTEND:"+format(new Date(item.timestamp+item.duration*60000)));
